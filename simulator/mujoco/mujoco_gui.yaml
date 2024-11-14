@@ -3,6 +3,6 @@ mujoco:
   camera_width: 1280
   camera_height: 640
   simulation_hz: 250
-  observation_hz: 60
+  observation_hz: 30
 
 data_output_dir: null

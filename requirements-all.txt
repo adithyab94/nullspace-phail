@@ -23,6 +23,8 @@ anyio==4.8.0
     #   jupyter-server
     #   starlette
     #   watchfiles
+anywidget==0.9.18
+    # via rerun-notebook
 argon2-cffi==23.1.0
     # via jupyter-server
 argon2-cffi-bindings==21.2.0
@@ -158,6 +160,8 @@ filelock==3.17.0
     #   torch
 fire==0.7.0
     # via positronic (pyproject.toml)
+flake8==7.2.0
+    # via positronic (pyproject.toml)
 fonttools==4.56.0
     # via matplotlib
 fqdn==1.5.1
@@ -199,6 +203,7 @@ huggingface-hub==0.29.3
     #   positronic (pyproject.toml)
     #   datasets
     #   diffusers
+    #   timm
 idna==3.10
     # via
     #   anyio
@@ -227,10 +232,13 @@ ipython==9.0.1
     #   ipykernel
     #   ipywidgets
     #   jupyter-console
+    #   jupyter-ui-poll
 ipython-pygments-lexers==1.1.1
     # via ipython
 ipywidgets==8.1.5
-    # via jupyter
+    # via
+    #   anywidget
+    #   jupyter
 isoduration==20.11.0
     # via jsonschema
 jedi==0.19.2
@@ -288,6 +296,8 @@ jupyter-server==2.15.0
     #   notebook-shim
 jupyter-server-terminals==0.5.3
     # via jupyter-server
+jupyter-ui-poll==1.0.0
+    # via rerun-notebook
 jupyterlab==4.3.5
     # via
     #   jupyter
@@ -320,6 +330,8 @@ matplotlib-inline==0.1.7
     # via
     #   ipykernel
     #   ipython
+mccabe==0.7.0
+    # via flake8
 mergedeep==1.3.4
     # via draccus
 mistune==3.1.2
@@ -481,6 +493,8 @@ psutil==7.0.0
     # via
     #   imageio
     #   ipykernel
+psygnal==0.13.0
+    # via anywidget
 ptyprocess==0.7.0
     # via
     #   pexpect
@@ -493,12 +507,16 @@ pyarrow==19.0.1
     #   rerun-sdk
 pyaudio==0.2.14
     # via positronic (pyproject.toml)
+pycodestyle==2.13.0
+    # via flake8
 pycparser==2.22
     # via cffi
 pydantic==2.10.6
     # via fastapi
 pydantic-core==2.27.2
     # via pydantic
+pyflakes==3.3.2
+    # via flake8
 pygame==2.5.2
     # via positronic (pyproject.toml)
 pygments==2.19.1
@@ -543,11 +561,13 @@ pytz==2025.1
     # via pandas
 pyyaml==6.0.2
     # via
+    #   positronic (pyproject.toml)
     #   datasets
     #   draccus
     #   huggingface-hub
     #   jupyter-events
     #   pyyaml-include
+    #   timm
     #   uvicorn
 pyyaml-include==1.4.1
     # via draccus
@@ -572,6 +592,8 @@ requests==2.32.3
     #   dm-control
     #   huggingface-hub
     #   jupyterlab-server
+rerun-notebook==0.23.1
+    # via rerun-sdk
 rerun-sdk==0.23.1
     # via positronic (pyproject.toml)
 rfc3339-validator==0.1.4
@@ -589,7 +611,9 @@ rpds-py==0.23.1
 ruckig==0.14.0
     # via positronic (pyproject.toml)
 safetensors==0.5.3
-    # via diffusers
+    # via
+    #   diffusers
+    #   timm
 scipy==1.15.2
     # via
     #   positronic (pyproject.toml)
@@ -630,6 +654,8 @@ terminado==0.18.1
     #   jupyter-server-terminals
 threadpoolctl==3.5.0
     # via positronic (pyproject.toml)
+timm==1.0.15
+    # via positronic (pyproject.toml)
 tinycss2==1.4.0
     # via bleach
 toml==0.10.2
@@ -637,9 +663,12 @@ toml==0.10.2
 torch==2.6.0
     # via
     #   positronic (pyproject.toml)
+    #   timm
     #   torchvision
 torchvision==0.21.0
-    # via positronic (pyproject.toml)
+    # via
+    #   positronic (pyproject.toml)
+    #   timm
 tornado==6.4.2
     # via
     #   ipykernel
@@ -676,6 +705,7 @@ types-python-dateutil==2.9.0.20241206
 typing-extensions==4.12.2
     # via
     #   anyio
+    #   anywidget
     #   beautifulsoup4
     #   etils
     #   fastapi

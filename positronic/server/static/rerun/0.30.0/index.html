@@ -29,7 +29,7 @@
       }
 
       body {
-        background: transparent;
+        background: #0d1011;
       }
 
       /* Allow canvas to fill entire web page: */
@@ -351,6 +351,8 @@
           enable_history: true,
           notebook: get_query_bool(query, "notebook", false),
           persist: get_query_bool(query, "persist", true),
+          fallback_token: query.get("token"),
+          theme: query.get("theme") || "dark",
         };
 
         let handle = new wasm_bindgen.WebHandle(options);
@@ -421,6 +423,11 @@
         console.debug("App started.");
         hide_center_html();
         show_canvas();
+
+        if (window.location !== window.parent.location) {
+          window.parent.postMessage("READY", "*");
+        }
+
         window._handle = handle;
 
         const query = new URLSearchParams(window.location.search);

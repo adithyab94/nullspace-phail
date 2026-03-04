@@ -8,7 +8,10 @@ from positronic.policy import Policy
 
 
 def _detect_device() -> str:
-    """Select the best available torch device unless one is provided."""
+    """Select the best available torch device.
+
+    Duplicated across lerobot vendors because torch is not a base dependency.
+    """
     if torch.cuda.is_available():
         return 'cuda'
 
@@ -55,7 +58,6 @@ class LerobotPolicy(Policy):
 
     def close(self):
         if self._policy is not None:
-            self._policy.to('cpu')
             del self._policy
             self._policy = None
             if self._device.startswith('cuda'):

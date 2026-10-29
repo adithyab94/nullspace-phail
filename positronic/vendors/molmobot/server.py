@@ -1,0 +1,52 @@
+import logging
+
+import configuronic as cfn
+
+from pimm.logging import init_logging
+from positronic.offboard.server import serve
+from positronic.offboard.server_utils import warmup
+from positronic.offboard.spec import Model, PolicyDeployment
+from positronic.policy import Codec, Sequential
+from positronic.policy.codecs import ResizeMode, TransformImages
+from positronic.policy.processors import ChunkedSchedule
+from positronic.vendors.molmobot import codecs as molmobot_codecs
+from positronic.vendors.molmobot.policy import DEFAULT_MAX_JOINT_DELTA, MolmoBotModel, warm_observation
+
+logger = logging.getLogger(__name__)
+
+DEFAULT_CHECKPOINT_DIR = '/opt/molmobot-droid'
+
+
+@cfn.config(checkpoint_dir=DEFAULT_CHECKPOINT_DIR, num_flow_steps=None, max_joint_delta=DEFAULT_MAX_JOINT_DELTA)
+def molmobot_model(checkpoint_dir: str, num_flow_steps: int | None, max_joint_delta: float) -> Model:
+    """One MolmoBot checkpoint directory (``config.yaml`` + ``model.pt``), in process."""
+    logger.info(f'Loading MolmoBot checkpoint {checkpoint_dir}')
+    policy = MolmoBotModel(checkpoint_dir, num_flow_steps=num_flow_steps, max_joint_delta=max_joint_delta)
+    warmup(policy, warm_observation())
+    return policy
+
+
+# The checkpoint predicts 16 steps and reads the frames 8 steps back; the upstream eval executes 8 of each chunk.
+@cfn.config(codec=molmobot_codecs.droid)
+def pipeline(codec: Codec, fps: float = 15.0, horizon_sec: float | None = 8 / 15, compress_images: bool = False):
+    return PolicyDeployment(
+        Sequential(ChunkedSchedule(fps, horizon_sec), TransformImages(640, 640, mode=ResizeMode.BOUND)),
+        codec,
+        compress_images=compress_images,
+    )
+
+
+droid = pipeline
+droid_exterior_2 = pipeline.override(codec=molmobot_codecs.droid_exterior_2)
+
+
+# The empty key is the default command, so a no-argument launch starts the server.
+COMMANDS = {
+    **{k: serve.override(model=molmobot_model, pipeline=droid) for k in ('', 'serve', 'droid')},
+    'droid_exterior_2': serve.override(model=molmobot_model, pipeline=droid_exterior_2),
+}
+
+
+if __name__ == '__main__':
+    init_logging()
+    cfn.cli(COMMANDS)

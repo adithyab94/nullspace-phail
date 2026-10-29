@@ -1,6 +1,7 @@
 import logging
 
 import configuronic as cfn
+import torch
 
 from pimm.logging import init_logging
 from positronic.offboard.server import serve
@@ -33,7 +34,9 @@ def molmobot_model(
     ``side_backbone=None`` serves the first shoulder view the codec sends.
     """
     logger.info(f'Loading MolmoBot checkpoint {checkpoint_dir}')
-    side = ShoulderSide(side_backbone, device='cuda') if side_backbone is not None else None
+    # Without CUDA the model refuses to load, and says so; the side head must not fail first.
+    device = 'cuda' if torch.cuda.is_available() else 'cpu'
+    side = ShoulderSide(side_backbone, device=device) if side_backbone is not None else None
     policy = MolmoBotModel(
         checkpoint_dir, num_flow_steps=num_flow_steps, max_joint_delta=max_joint_delta, shoulder_side=side
     )

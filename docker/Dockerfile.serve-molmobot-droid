@@ -67,13 +67,14 @@ COPY model_server/pyproject.toml model_server/
 COPY vocabulary/pyproject.toml vocabulary/
 COPY evals/pyproject.toml evals/
 RUN uv sync --locked --python 3.11 --extra molmoact2 --no-dev --no-install-workspace && uv cache clean
-# The packages `olmo` imports beyond the `molmoact2` extra, at MolmoBot's lock versions. The lock of the extra
-# constrains them, so they move no package it installed.
-RUN uv export --frozen --extra molmoact2 --no-dev --no-hashes --no-emit-workspace -o /tmp/constraints.txt \
+# The packages `olmo` imports beyond the `molmoact2` extra. The lock of the extra constrains them, so they move no
+# package it installed, but for rich: every cached-path release caps it below the 14 the lock pins.
+RUN uv export --frozen --extra molmoact2 --no-dev --no-hashes --no-emit-workspace \
+  | grep -v '^rich==' > /tmp/constraints.txt \
  && uv pip install --constraint /tmp/constraints.txt \
       --extra-index-url https://download.pytorch.org/whl/cu128 --index-strategy unsafe-best-match \
       fiddle==0.3.0 omegaconf==2.3.0 cached-path==1.8.10 einops-exts==0.0.4 torchmetrics==1.9.0 \
-      datasets decord==0.6.0 av==17.0.0 rich absl-py cached_property imageio \
+      datasets==4.1.1 decord==0.6.0 av rich absl-py cached_property imageio \
  && rm /tmp/constraints.txt && uv cache clean
 
 # The workspace installs from its manifests and package stubs, which records each package's metadata.

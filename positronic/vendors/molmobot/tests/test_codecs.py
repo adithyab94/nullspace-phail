@@ -5,7 +5,7 @@ from positronic import keys
 from positronic.drivers.roboarm import command
 from positronic.policy.codecs import ACTION
 from positronic.vendors import molmobot
-from positronic.vendors.molmobot.codecs import GRIPPER_QPOS_CLOSED, droid, droid_exterior_2
+from positronic.vendors.molmobot.codecs import GRIPPER_QPOS_CLOSED, droid, droid_exterior, droid_exterior_2
 
 
 def _obs() -> dict:
@@ -19,17 +19,36 @@ def _obs() -> dict:
     }
 
 
-def test_droid_sends_the_first_exterior_view_then_the_wrist():
+def _shoulders(encoded: dict) -> list[int]:
+    return [int(img[0, 0, 0]) for img in encoded[molmobot.SHOULDERS]]
+
+
+def test_droid_sends_both_exterior_views_as_shoulder_candidates_and_the_wrist():
     encoded = droid.instantiate().encode(_obs())
 
-    assert [int(img[0, 0, 0]) for img in encoded[molmobot.IMAGES]] == [1, 3]
+    assert _shoulders(encoded) == [1, 2]
+    assert int(encoded[molmobot.WRIST][0, 0, 0]) == 3
     assert encoded[molmobot.TASK] == 'pick up the mug'
 
 
-def test_droid_exterior_2_sends_the_second_exterior_view_then_the_wrist():
-    encoded = droid_exterior_2.instantiate().encode(_obs())
+def test_droid_sends_the_one_exterior_view_an_observation_carries():
+    obs = _obs()
+    del obs[keys.EXTERIOR_IMAGE_2]
 
-    assert [int(img[0, 0, 0]) for img in encoded[molmobot.IMAGES]] == [2, 3]
+    assert _shoulders(droid.instantiate().encode(obs)) == [1]
+
+
+def test_droid_refuses_an_observation_without_a_shoulder_view():
+    obs = _obs()
+    del obs[keys.EXTERIOR_IMAGE], obs[keys.EXTERIOR_IMAGE_2]
+
+    with pytest.raises(KeyError, match='No shoulder view'):
+        droid.instantiate().encode(obs)
+
+
+@pytest.mark.parametrize(('codec', 'expected'), [(droid_exterior, [1]), (droid_exterior_2, [2])])
+def test_the_pinned_codecs_send_one_exterior_view(codec, expected):
+    assert _shoulders(codec.instantiate().encode(_obs())) == expected
 
 
 def test_the_state_carries_the_finger_joint_position_of_the_grip():

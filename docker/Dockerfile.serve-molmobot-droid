@@ -20,7 +20,8 @@ ARG MODEL_REVISION=cbe6ec358958d07ddfb20d3aa54e560e9e1b18c9
 ARG TOKENIZER=Qwen/Qwen3-4B-Instruct-2507
 ARG TOKENIZER_REVISION=cdbee75f17c01a7cc42f958dc650907174af0554
 ARG MOLMOBOT_COMMIT=33c0ca77bf6062a23d60ffd4a6859334c4a46d30
-# `droid` reads the left shoulder camera from `image.exterior`; `droid_exterior_2` reads it from `image.exterior_2`.
+# `droid` serves whichever exterior view looks like the left shoulder camera, which the checkpoint was trained on;
+# `droid_exterior` and `droid_exterior_2` pin it to `image.exterior` or `image.exterior_2`.
 ARG PIPELINE=droid
 
 # The weights stage does not build on the base, so a new base reuses the downloaded weights. Its own base is
@@ -44,6 +45,9 @@ RUN hf download "$TOKENIZER" tokenizer.json tokenizer_config.json vocab.json mer
       --revision "$TOKENIZER_REVISION" > /dev/null \
  && refs="$HF_HOME/hub/models--$(echo "$TOKENIZER" | sed 's|/|--|g')/refs" \
  && mkdir -p "$refs" && printf %s "$TOKENIZER_REVISION" > "$refs/main"
+# The ImageNet ResNet-18 of torchvision, whose features the shoulder side head reads.
+ADD --checksum=sha256:f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec \
+    https://download.pytorch.org/models/resnet18-f37072fd.pth /opt/resnet18/resnet18-f37072fd.pth
 
 FROM ${BASE_IMAGE}
 # robosuite, a positronic dependency, pulls in opencv-python, and its cv2 loads libGL at import.
@@ -105,6 +109,7 @@ COPY --link . /positronic
 # For a fine-tuned checkpoint of your own, `COPY` its directory (`config.yaml` + `model.pt`) to /opt/molmobot-droid.
 COPY --link --from=weights /opt/molmobot-droid /opt/molmobot-droid
 COPY --link --from=weights /opt/hf /opt/hf
+COPY --link --from=weights /opt/resnet18 /opt/resnet18
 
 # A fetch the build did not make fails at once on the denied network.
 ENV HF_HUB_OFFLINE=1 \

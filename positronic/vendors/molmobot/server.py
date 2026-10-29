@@ -10,18 +10,33 @@ from positronic.policy import Codec, Sequential
 from positronic.policy.codecs import ResizeMode, TransformImages
 from positronic.policy.processors import ChunkedSchedule
 from positronic.vendors.molmobot import codecs as molmobot_codecs
-from positronic.vendors.molmobot.policy import DEFAULT_MAX_JOINT_DELTA, MolmoBotModel, warm_observation
+from positronic.vendors.molmobot.policy import DEFAULT_MAX_JOINT_DELTA, MolmoBotModel, ShoulderSide, warm_observation
 
 logger = logging.getLogger(__name__)
 
 DEFAULT_CHECKPOINT_DIR = '/opt/molmobot-droid'
+# The ImageNet ResNet-18 of torchvision, which the shoulder side head reads the features of.
+DEFAULT_SIDE_BACKBONE = '/opt/resnet18/resnet18-f37072fd.pth'
 
 
-@cfn.config(checkpoint_dir=DEFAULT_CHECKPOINT_DIR, num_flow_steps=None, max_joint_delta=DEFAULT_MAX_JOINT_DELTA)
-def molmobot_model(checkpoint_dir: str, num_flow_steps: int | None, max_joint_delta: float) -> Model:
-    """One MolmoBot checkpoint directory (``config.yaml`` + ``model.pt``), in process."""
+@cfn.config(
+    checkpoint_dir=DEFAULT_CHECKPOINT_DIR,
+    num_flow_steps=None,
+    max_joint_delta=DEFAULT_MAX_JOINT_DELTA,
+    side_backbone=DEFAULT_SIDE_BACKBONE,
+)
+def molmobot_model(
+    checkpoint_dir: str, num_flow_steps: int | None, max_joint_delta: float, side_backbone: str | None
+) -> Model:
+    """One MolmoBot checkpoint directory (``config.yaml`` + ``model.pt``), in process.
+
+    ``side_backbone=None`` serves the first shoulder view the codec sends.
+    """
     logger.info(f'Loading MolmoBot checkpoint {checkpoint_dir}')
-    policy = MolmoBotModel(checkpoint_dir, num_flow_steps=num_flow_steps, max_joint_delta=max_joint_delta)
+    side = ShoulderSide(side_backbone, device='cuda') if side_backbone is not None else None
+    policy = MolmoBotModel(
+        checkpoint_dir, num_flow_steps=num_flow_steps, max_joint_delta=max_joint_delta, shoulder_side=side
+    )
     warmup(policy, warm_observation())
     return policy
 
@@ -37,12 +52,14 @@ def pipeline(codec: Codec, fps: float = 15.0, horizon_sec: float | None = 8 / 15
 
 
 droid = pipeline
+droid_exterior = pipeline.override(codec=molmobot_codecs.droid_exterior)
 droid_exterior_2 = pipeline.override(codec=molmobot_codecs.droid_exterior_2)
 
 
 # The empty key is the default command, so a no-argument launch starts the server.
 COMMANDS = {
     **{k: serve.override(model=molmobot_model, pipeline=droid) for k in ('', 'serve', 'droid')},
+    'droid_exterior': serve.override(model=molmobot_model, pipeline=droid_exterior),
     'droid_exterior_2': serve.override(model=molmobot_model, pipeline=droid_exterior_2),
 }
 

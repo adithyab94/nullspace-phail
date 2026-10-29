@@ -7,7 +7,7 @@ import pytest
 from positronic.policy.codecs import ACTION
 from positronic.vendors import molmobot
 from positronic.vendors.molmobot import policy
-from positronic.vendors.molmobot.policy import MolmoBotModel, limit_joint_steps
+from positronic.vendors.molmobot.policy import MolmoBotModel, ShoulderSide, limit_joint_steps
 
 
 class _FakeAgent:
@@ -21,18 +21,38 @@ class _FakeAgent:
         return self.chunk
 
 
+class _FakeSide:
+    """Scores a view by its first pixel, so the brightest candidate is the left one."""
+
+    def __init__(self):
+        self.calls = 0
+
+    def scores(self, views):
+        self.calls += 1
+        return np.array([float(v[0, 0, 0]) for v in views])
+
+
 @pytest.fixture
-def model(monkeypatch):
+def side():
+    return _FakeSide()
+
+
+@pytest.fixture
+def model(monkeypatch, side):
     wrapper = types.ModuleType('olmo.models.molmobot.inference_wrapper')
     wrapper.SynthManipMolmoInferenceWrapper = _FakeAgent
     monkeypatch.setitem(sys.modules, 'olmo.models.molmobot.inference_wrapper', wrapper)
     monkeypatch.setattr(policy.torch.cuda, 'is_available', lambda: True)
-    return MolmoBotModel('/opt/molmobot-droid', max_joint_delta=0.2)
+    return MolmoBotModel('/opt/molmobot-droid', max_joint_delta=0.2, shoulder_side=side)
 
 
-def _obs(shoulder: int, wrist: int) -> dict:
+def _obs(shoulder: int, wrist: int, other_shoulder: int | None = None) -> dict:
+    shoulders = [np.full((2, 2, 3), shoulder, np.uint8)]
+    if other_shoulder is not None:
+        shoulders.append(np.full((2, 2, 3), other_shoulder, np.uint8))
     return {
-        molmobot.IMAGES: [np.full((2, 2, 3), shoulder, np.uint8), np.full((2, 2, 3), wrist, np.uint8)],
+        molmobot.SHOULDERS: shoulders,
+        molmobot.WRIST: np.full((2, 2, 3), wrist, np.uint8),
         molmobot.STATE: np.zeros(8, dtype=np.float32),
         molmobot.TASK: 'pick up the mug',
     }
@@ -42,7 +62,7 @@ def test_the_model_refuses_to_load_without_cuda(monkeypatch):
     monkeypatch.setattr(policy.torch.cuda, 'is_available', lambda: False)
 
     with pytest.raises(RuntimeError, match='no CUDA GPU'):
-        MolmoBotModel('/opt/molmobot-droid', max_joint_delta=0.2)
+        MolmoBotModel('/opt/molmobot-droid', max_joint_delta=0.2, shoulder_side=None)
 
 
 def test_the_first_call_sends_the_current_frames_and_later_calls_add_the_previous_ones(model):
@@ -66,6 +86,36 @@ def test_an_ended_session_starts_again_from_the_current_frames(model):
     model(_obs(3, 4), session_id='a')
 
     assert model._agent.calls[-1] == [3, 4]
+
+
+@pytest.mark.parametrize(('first', 'second', 'served'), [(9, 1, 9), (1, 9, 9)])
+def test_the_model_serves_the_shoulder_view_scored_left(model, first, second, served):
+    model(_obs(first, 2, other_shoulder=second), session_id='a')
+
+    assert model._agent.calls == [[served, 2]]
+
+
+def test_a_session_keeps_the_shoulder_slot_its_first_call_chose(model, side):
+    model(_obs(1, 2, other_shoulder=9), session_id='a')
+    model(_obs(8, 4, other_shoulder=3), session_id='a')
+
+    assert side.calls == 1
+    assert model._agent.calls[-1] == [9, 3, 2, 4]
+
+
+def test_an_ended_session_chooses_its_shoulder_again(model, side):
+    model(_obs(1, 2, other_shoulder=9), session_id='a')
+    model.end_session('a')
+    model(_obs(8, 4, other_shoulder=3), session_id='a')
+
+    assert side.calls == 2
+    assert model._agent.calls[-1] == [8, 4]
+
+
+def test_one_shoulder_view_is_served_without_scoring(model, side):
+    model(_obs(1, 2), session_id='a')
+
+    assert side.calls == 0
 
 
 def test_the_gripper_closes_above_the_actuator_midpoint(model):
@@ -98,3 +148,10 @@ def test_the_upstream_wrapper_gets_the_checkpoint_and_the_state_mode(model):
         'num_flow_steps': None,
         'states_mode': 'cross_attn',
     }
+
+
+def test_the_shipped_shoulder_side_head_scores_each_view():
+    side = ShoulderSide(backbone_path=None)
+    views = [np.zeros((368, 640, 3), np.uint8), np.full((368, 640, 3), 255, np.uint8)]
+
+    assert side.scores(views).shape == (2,)

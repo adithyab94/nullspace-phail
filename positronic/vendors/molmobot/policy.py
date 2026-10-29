@@ -1,7 +1,10 @@
+import logging
+from pathlib import Path
 from typing import Any
 
 import numpy as np
 import torch
+import torchvision
 
 from positronic.offboard.spec import Model
 from positronic.policy import keys as policy_keys
@@ -9,8 +12,9 @@ from positronic.policy.base import Obs
 from positronic.policy.codecs import ACTION
 from positronic.vendors import molmobot
 
+logger = logging.getLogger(__name__)
+
 # MolmoBot-DROID takes the left shoulder view and the wrist view, as MolmoSpaces renders them.
-_NUM_VIEWS = 2
 _IMAGE_SIZE = (368, 640)
 STATE_DIM = 8  # [joint_positions(7), gripper finger qpos(1)]
 _ARM_DOF = 7
@@ -18,12 +22,14 @@ _ARM_DOF = 7
 _GRIPPER_CLOSE_THRESHOLD = 128.0
 # The upstream eval scales each step's joint motion down to at most this many radians on any joint.
 DEFAULT_MAX_JOINT_DELTA = 0.2
+SHOULDER_SIDE_HEAD = Path(__file__).with_name('shoulder_side.npz')
 
 
 def warm_observation() -> dict[str, Any]:
     """Zero-filled inputs one inference can run on, so the model's first-call cost is paid before it serves."""
     return {
-        molmobot.IMAGES: [np.zeros((*_IMAGE_SIZE, 3), dtype=np.uint8) for _ in range(_NUM_VIEWS)],
+        molmobot.SHOULDERS: [np.zeros((*_IMAGE_SIZE, 3), dtype=np.uint8) for _ in range(2)],
+        molmobot.WRIST: np.zeros((*_IMAGE_SIZE, 3), dtype=np.uint8),
         molmobot.STATE: np.zeros(STATE_DIM, dtype=np.float32),
         molmobot.TASK: '',
     }
@@ -41,15 +47,64 @@ def limit_joint_steps(joints: np.ndarray, start: np.ndarray, max_delta: float) -
     return out
 
 
+class ShoulderSide:
+    """Scores how much a view looks like the left shoulder camera rather than the right one.
+
+    The right shoulder camera is the left one's pose mirrored across the robot, so its view looks like a left view
+    flipped left to right: the robot base sits at the other bottom corner. A linear head on a 3x5 grid of ImageNet
+    ResNet-18 features tells the two apart; ``shoulder_side_fit.py`` fits it on MolmoBot-Data left shoulder frames
+    and their mirror images. A higher score is more left.
+    """
+
+    INPUT_SIZE = (176, 312)
+    _MEAN = (0.485, 0.456, 0.406)
+    _STD = (0.229, 0.224, 0.225)
+
+    def __init__(self, backbone_path: str | None, head_path: Path | None = SHOULDER_SIDE_HEAD, device: str = 'cpu'):
+        net = torchvision.models.resnet18()
+        if backbone_path is not None:
+            net.load_state_dict(torch.load(backbone_path, map_location='cpu', weights_only=True))
+        grid = torch.nn.Sequential(torch.nn.AdaptiveAvgPool2d((3, 5)), torch.nn.Flatten())
+        self._net = torch.nn.Sequential(*list(net.children())[:-2], grid).eval().to(device)
+        self._device = device
+        self._mean = torch.tensor(self._MEAN, device=device).view(1, 3, 1, 1)
+        self._std = torch.tensor(self._STD, device=device).view(1, 3, 1, 1)
+        self._coef = self._intercept = None
+        if head_path is not None:
+            head = np.load(head_path)
+            self._coef = head['coef'].astype(np.float32).reshape(-1)
+            self._intercept = float(head['intercept'])
+
+    @torch.inference_mode()
+    def features(self, views: list[np.ndarray]) -> np.ndarray:
+        x = torch.from_numpy(np.stack([np.ascontiguousarray(v) for v in views])).to(self._device)
+        x = x.permute(0, 3, 1, 2).float() / 255
+        x = torch.nn.functional.interpolate(x, size=self.INPUT_SIZE, mode='bilinear', antialias=True)
+        return self._net((x - self._mean) / self._std).cpu().numpy()
+
+    def scores(self, views: list[np.ndarray]) -> np.ndarray:
+        return self.features(views) @ self._coef + self._intercept
+
+
 class MolmoBotModel(Model):
     """MolmoBot-DROID through its upstream ``SynthManipMolmoInferenceWrapper``.
 
     The checkpoint reads two frames of each view, the current one and the one ``obs_step_delta`` steps before. The
     client executes ``obs_step_delta`` steps of each chunk, so the frames of a session's previous call are those
     frames. The first call of a session sends the current frames alone, as the upstream eval does.
+
+    With two candidate shoulder views, the first call of a session serves the one ``shoulder_side`` scores more left,
+    and the session keeps it.
     """
 
-    def __init__(self, checkpoint_dir: str, *, num_flow_steps: int | None = None, max_joint_delta: float):
+    def __init__(
+        self,
+        checkpoint_dir: str,
+        *,
+        num_flow_steps: int | None = None,
+        max_joint_delta: float,
+        shoulder_side: ShoulderSide | None,
+    ):
         # The wrapper falls back to the CPU without CUDA, and a 5B model there serves too slowly to act.
         if not torch.cuda.is_available():
             raise RuntimeError('MolmoBot found no CUDA GPU.')
@@ -60,6 +115,8 @@ class MolmoBotModel(Model):
             checkpoint_path=checkpoint_dir, num_flow_steps=num_flow_steps, states_mode='cross_attn'
         )
         self._max_joint_delta = max_joint_delta
+        self._shoulder_side = shoulder_side
+        self._shoulder: dict[str, int] = {}
         self._previous_frames: dict[str, list[np.ndarray]] = {}
         checkpoint_id = checkpoint_dir.rstrip('/').split('/')[-1]
         self._meta = {
@@ -68,8 +125,19 @@ class MolmoBotModel(Model):
             policy_keys.CHECKPOINT_ID: checkpoint_id,
         }
 
+    def _left_shoulder(self, shoulders: list[np.ndarray], session_id: str) -> int:
+        if session_id not in self._shoulder:
+            if len(shoulders) == 1 or self._shoulder_side is None:
+                self._shoulder[session_id] = 0
+            else:
+                scores = self._shoulder_side.scores(shoulders)
+                left = self._shoulder[session_id] = int(np.argmax(scores))
+                logger.info(f'Session {session_id}: left shoulder is view {left}, scores {scores}')
+        return self._shoulder[session_id]
+
     def __call__(self, obs: Obs, *, session_id: str) -> list[dict[str, Any]]:
-        frames = list(obs[molmobot.IMAGES])
+        shoulders = list(obs[molmobot.SHOULDERS])
+        frames = [shoulders[self._left_shoulder(shoulders, session_id)], obs[molmobot.WRIST]]
         previous = self._previous_frames.get(session_id)
         # Upstream order: per view, oldest frame first.
         images = [f for pair in zip(previous, frames, strict=True) for f in pair] if previous else frames
@@ -83,6 +151,7 @@ class MolmoBotModel(Model):
 
     def end_session(self, session_id: str) -> None:
         self._previous_frames.pop(session_id, None)
+        self._shoulder.pop(session_id, None)
 
     def meta(self) -> dict[str, Any]:
         return self._meta
@@ -92,5 +161,6 @@ class MolmoBotModel(Model):
             del self._agent
             self._agent = None
             self._previous_frames.clear()
+            self._shoulder.clear()
             if torch.cuda.is_available():
                 torch.cuda.empty_cache()

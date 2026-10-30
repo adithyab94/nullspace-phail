@@ -105,8 +105,10 @@ it imports `platform_client` and reads the API key from the config file, without
 | `221a6f83206899e1` | `molmobot-v2` | 0.431 | 61 | 63 | 0 | 0 | 14 |
 | `58c5eb8789d8012e` | `molmobot-v3-flow20` | 0.322 | 53 | 37 | 0 | 1 | 12 |
 | `7440b8a8e4299b51` | `molmobot-v3-replan4` | 0.203 | 41 | 12 | 0 | 1 | 11 |
+| `116fd788ff9b01fc` | `molmobot-v4-lead4` | 0.475 | 64 | 68 | 0 | 5 | 15 |
+| `5bef2a0664f702a5` | `molmobot-v4-flow5` | **0.531** | 71 | 82 | 0 | 2 | 15 |
 
-The leaderboard on 2026-10-30: Null Space 5th, the leader at 0.59.
+The leaderboard on 2026-10-30, evening: Null Space 3rd with 0.531 (tied with 2nd, who submitted earlier); the leader at 0.591.
 
 ## What we know
 

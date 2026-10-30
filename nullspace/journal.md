@@ -114,10 +114,10 @@ while it thinks.
 
 | Variant | Change | Submission | Score |
 |---|---|---|---|
-| lead4 | requests each chunk 4 steps before the one in play ends, and drops the 4 steps that chunk covers | `116fd788ff9b01fc` | pending |
-| flow5 | 5 flow steps instead of 10: each call about half as long | `5bef2a0664f702a5` | pending |
+| lead4 | requests each chunk 4 steps before the one in play ends, and drops the 4 steps that chunk covers | `116fd788ff9b01fc` | 0.475 |
+| flow5 | 5 flow steps instead of 10: each call about half as long | `5bef2a0664f702a5` | **0.531** |
 
-Both images log each episode's inference mean and max, the first measurement of the latency.
+Both images log each session's model-call time, the first measurement of the latency (see below).
 
 ## Day 2: reading every rule, and the per-episode data
 
@@ -150,6 +150,23 @@ Reduced over all 320 episodes of each run (`tools/episode_stats.py`):
 - So the levers are: execute more steps of each chunk (the model predicts 16, we ran 8), compute less per call,
   and batch the waiting calls into one forward pass. Asking for a chunk early (lead4) cannot help much while
   the queue is saturated.
+
+### The latency variants score, and correct the model
+
+| Run | Model call, median of session means | Wait per call | Arm's moving share | Score | pick | pick-and-place |
+|---|---|---|---|---|---|---|
+| v2 | not logged | 1.04 s | 34% | 0.431 | 61 | 63 |
+| lead4 | 488 ms | 0.91 s | 36% | 0.475 | 64 | 68 |
+| flow5 | 333 ms | 0.65 s | 45% | **0.531** | 71 | 82 |
+
+flow5 took us from 5th to 3rd, tied with 2nd on score. Every gain is in pick and pick-and-place, as the
+leader's breakdown predicted.
+
+The logged model-call times correct the estimate above: a call computes for about **490 ms** with 10 flow steps
+and **330 ms** with 5, so each flow step costs about 31 ms and the rest of the call about 180 ms. The wait per
+call is about twice the compute, not twelve times: the queue matters, but compute is most of it. That makes
+fewer flow steps, fewer images (nohist) and fewer calls per second (h12, h16) the right levers, in that
+order of certainty. lead4 hid about 0.13 s of each wait, worth 0.044.
 
 Next variants, built: `h16_flow5` and `h12_flow5` (execute 16 or 12 steps, 5 flow steps), and
 `h16_flow5_nohist` (the same without the previous frames, which are now 16 steps old, not the 8 of training).

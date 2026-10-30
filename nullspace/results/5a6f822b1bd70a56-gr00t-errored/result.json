@@ -1,0 +1,10 @@
+{
+  "artifact_location": "s3://pp-artifacts/users/39a56be9e0ffe77e/submissions/5a6f822b1bd70a56/",
+  "attempt_location": "s3://pp-artifacts/users/39a56be9e0ffe77e/submissions/5a6f822b1bd70a56/attempts/1/",
+  "error": "not ready before the provisioning deadline: the policy VM's image pull recorded no outcome",
+  "reason_code": "provision_wedged",
+  "run_id": "764cae39b5c3302",
+  "scores": null,
+  "started_at": "2026-10-29T13:09:37.311759Z",
+  "state": "failed"
+}

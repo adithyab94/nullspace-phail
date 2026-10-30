@@ -34,7 +34,8 @@ nebius profile create           # name phai, federation, tenant-<id>, project-<i
 | `molmobot-v3-replan4` | `sha256:dc648f019e64e3a7d355250692297285db1f25b58b7cedca0468e2f15caf3d05` | replans after 4 steps |
 | `molmobot-v3-flow20` | `sha256:6d36f1b27c7283a2010c6510253d64aae1be7d57c840bb3e693003053cae0e62` | 20 flow-matching steps |
 
-All are `docker.io/adibrao/nullspace-policy:<tag>`. GR00T N1.7 DROID baseline:
+All are `docker.io/adibrao/nullspace-policy:<tag>`. Each scored submission's `result.json` and `policy.log`
+are in `nullspace/results/<submission id>-<image>/`. GR00T N1.7 DROID baseline:
 `sha256:b3055a6ccc373b4806f922a656d72aeb22b4e2f6d8e7bdc2f1e8fa035eec7183`, scored 0.225.
 
 ## Make a new variant on the Mac
@@ -80,3 +81,24 @@ positronic eval list
 Always pin by digest. `episodes 0/0` is normal for an image submission. The status links (result, policy_log,
 diagnostics) expire after 15 minutes: run `status` again for fresh ones. The policy log shows lines
 `Session ...: left shoulder is view N, scores [...]`.
+
+## Scores
+
+| Submission | Image | Primary | pick /116 | pick-and-place /128 | next-to /16 | open /30 | close /30 |
+|---|---|---|---|---|---|---|---|
+| `134867ae31339759` | GR00T N1.7 DROID | 0.225 | 30 | 15 | 3 | 3 | 21 |
+| `221a6f83206899e1` | `molmobot-v2` | 0.431 | 61 | 63 | 0 | 0 | 14 |
+
+The leaderboard on 2026-10-30: Null Space 5th, the leader at 0.59.
+
+## What we know
+
+- The two shoulder cameras come in an order drawn per episode. v2's detector chose view 0 in 215 episodes and
+  view 1 in 106, each with a score margin of about 30, so a pinned slot would be wrong a third of the time.
+- MolmoBot-Data has no Franka open or close data, and AllenAI publishes no Franka checkpoint for them: only
+  RBY1 door opening. Next-to data exists and its task wording matches the eval's, so next-to 0/16 is the model.
+- Other AllenAI Franka checkpoints: `MolmoBot-Pi0-DROID`, `MolmoBot-Img-DROID`, `MolmoBot-SPOC-DROID`.
+- Routing open and close to GR00T in one image was set aside: GR00T needs its own Python environment, sends
+  its client stack before the task is known, and the two models would be near the 24 GB GPU limit.
+- The upside left is in open, close and next-to: 76 episodes, 14 of them won. Fine-tuning MolmoBot on scripted
+  MolmoSpaces open and close demos is the work for the next weeks.

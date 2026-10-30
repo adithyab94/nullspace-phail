@@ -1,0 +1,1181 @@
+{
+  "artifact_location": "s3://pp-artifacts/users/39a56be9e0ffe77e/submissions/221a6f83206899e1/",
+  "attempt_location": "s3://pp-artifacts/users/39a56be9e0ffe77e/submissions/221a6f83206899e1/attempts/1/",
+  "error": null,
+  "reason_code": null,
+  "run_id": "27c17187365ce81c",
+  "scores": {
+    "episodes": 320,
+    "per_task": {
+      "Pick up the black digital music player and place it in or on the light blue bowl": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "Pick up the blue birthday card with fox and rabbit and place it in or on the green ashtray": {
+        "mean_subtask_score": null,
+        "success_rate": 1.0,
+        "successes": 1,
+        "trials": 1
+      },
+      "Pick up the blue patterned cat and place it next to the gold pump bottle": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "Pick up the curve and place it in or on the green dish": {
+        "mean_subtask_score": null,
+        "success_rate": 1.0,
+        "successes": 1,
+        "trials": 1
+      },
+      "Pick up the dark metal frying pan and place it next to the bulbous shiny gold metallic vase": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "Pick up the dark wand with red crystal and place it in or on the light blue bowl": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "Pick up the denture and place it next to the red lighthouse with framework": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "Pick up the garden hose nozzle and place it next to the bulbous shiny gold vase": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "Pick up the glossy orange bell pepper with stem and place it next to the irish potato": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "Pick up the gray dragon pipe with scales and place it in or on the purple bowl": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "Pick up the gray metal rod with perforated top and place it next to the angular dark stealth aircraft with wings": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "Pick up the green gemstone and place it next to the red spaceship": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "Pick up the green grenade with metal lever and base and place it next to the gray rectangular ethernet transceiver": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "Pick up the hexagonal dark stone platform and place it next to the stylized orange butterfly with brown body": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "Pick up the light wooden bridge with arches and place it next to the purple and yellow pixelated knife": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "Pick up the lighter and place it in or on the white decorative box": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "Pick up the low-poly brown acorn and place it in or on the black bowl": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "Pick up the medallion with crown and shields and place it next to the dark gray bowl": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "Pick up the orange cylindrical medicine bottle with label and place it next to the octagonal translucent soap bottle": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "Pick up the polished metal shuriken with four blades and place it in or on the blue bowl": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "Pick up the red teardrop keychain holder with button and place it in or on the tan ceramic bowl": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "Pick up the red wall-mounted fire connection with caps and place it in or on the blue decorative bowl": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "Pick up the red white striped teacup and place it in or on the purple ceramic bowl": {
+        "mean_subtask_score": null,
+        "success_rate": 1.0,
+        "successes": 1,
+        "trials": 1
+      },
+      "Pick up the reddish metal brooch with swirl and place it in or on the white decorative bowl": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "Pick up the root vegetable and place it next to the medium round red tomato with stem": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "Pick up the sleek black spinning top and place it next to the gold metallic phone": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "Pick up the smooth brown chicken egg and place it next to the transparent soap bottle with bronze pump": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "Pick up the standard playing card with clubs and place it in or on the tan mug": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "Pick up the vintage bird-shaped metal nutcracker and place it in or on the blue bowl": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "Pick up the wooden humanoid puzzle piece and place it next to the shiny gold vase": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "Pick up the worn white metal paint can and place it in or on the green bowl": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "Pick up the yellow flower with leaf and place it in or on the light yellow bowl": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "close the brown wooden desk.": {
+        "mean_subtask_score": null,
+        "success_rate": 0.5,
+        "successes": 1,
+        "trials": 2
+      },
+      "close the cabinet.": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 2
+      },
+      "close the dark dresser.": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "close the desk.": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "close the drawer.": {
+        "mean_subtask_score": null,
+        "success_rate": 0.5,
+        "successes": 4,
+        "trials": 8
+      },
+      "close the dresser.": {
+        "mean_subtask_score": null,
+        "success_rate": 0.4,
+        "successes": 2,
+        "trials": 5
+      },
+      "close the light brown table.": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "close the oven.": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "close the table.": {
+        "mean_subtask_score": null,
+        "success_rate": 0.6666666666666666,
+        "successes": 4,
+        "trials": 6
+      },
+      "close the white dresser.": {
+        "mean_subtask_score": null,
+        "success_rate": 1.0,
+        "successes": 1,
+        "trials": 1
+      },
+      "close the white table.": {
+        "mean_subtask_score": null,
+        "success_rate": 1.0,
+        "successes": 1,
+        "trials": 1
+      },
+      "close the white wooden dresser.": {
+        "mean_subtask_score": null,
+        "success_rate": 1.0,
+        "successes": 1,
+        "trials": 1
+      },
+      "open the cabinet.": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "open the dark fridge.": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "open the dark table.": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "open the desk.": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 2
+      },
+      "open the dishwasher.": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "open the drawer.": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 5
+      },
+      "open the dresser.": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 6
+      },
+      "open the large wooden dresser.": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "open the oven.": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 2
+      },
+      "open the refrigerator.": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 3
+      },
+      "open the table.": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 2
+      },
+      "open the tall dark refrigerator.": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "open the tall wooden shelf.": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "open the wooden table.": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 3
+      },
+      "pick up the album.": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "pick up the apple and place it on the bowl.": {
+        "mean_subtask_score": null,
+        "success_rate": 0.3333333333333333,
+        "successes": 1,
+        "trials": 3
+      },
+      "pick up the apple.": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 4
+      },
+      "pick up the bark and place it on the bowl.": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "pick up the bee and place it on the gray bowl.": {
+        "mean_subtask_score": null,
+        "success_rate": 1.0,
+        "successes": 1,
+        "trials": 1
+      },
+      "pick up the black moka.": {
+        "mean_subtask_score": null,
+        "success_rate": 1.0,
+        "successes": 1,
+        "trials": 1
+      },
+      "pick up the black ribbed cap.": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "pick up the black webcam.": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "pick up the blue die and place it on the bowl.": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "pick up the blue pan.": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "pick up the bottle and place it on the basin.": {
+        "mean_subtask_score": null,
+        "success_rate": 1.0,
+        "successes": 1,
+        "trials": 1
+      },
+      "pick up the bottle and place it on the bowl.": {
+        "mean_subtask_score": null,
+        "success_rate": 0.625,
+        "successes": 5,
+        "trials": 8
+      },
+      "pick up the bottle and place it on the glossy white bowl.": {
+        "mean_subtask_score": null,
+        "success_rate": 1.0,
+        "successes": 1,
+        "trials": 1
+      },
+      "pick up the bottle.": {
+        "mean_subtask_score": null,
+        "success_rate": 0.6,
+        "successes": 6,
+        "trials": 10
+      },
+      "pick up the bowl and place it on the bowl.": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "pick up the bowl and place it on the dish.": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "pick up the bowl and place it on the mug.": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "pick up the bowl.": {
+        "mean_subtask_score": null,
+        "success_rate": 1.0,
+        "successes": 5,
+        "trials": 5
+      },
+      "pick up the box.": {
+        "mean_subtask_score": null,
+        "success_rate": 0.6,
+        "successes": 3,
+        "trials": 5
+      },
+      "pick up the bridge.": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "pick up the brown cat figurine and place it on the gray bowl.": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "pick up the brown egg.": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "pick up the brown pinecone keychain.": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "pick up the brown potato.": {
+        "mean_subtask_score": null,
+        "success_rate": 1.0,
+        "successes": 1,
+        "trials": 1
+      },
+      "pick up the brush and place it on the bowl.": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "pick up the butter knife and place it on the bowl.": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "pick up the butter knife.": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "pick up the calculator and place it on the round gray bowl.": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "pick up the camcorder and place it on the bowl.": {
+        "mean_subtask_score": null,
+        "success_rate": 1.0,
+        "successes": 1,
+        "trials": 1
+      },
+      "pick up the candle and place it on the bowl.": {
+        "mean_subtask_score": null,
+        "success_rate": 1.0,
+        "successes": 1,
+        "trials": 1
+      },
+      "pick up the candle and place it on the gray bowl.": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "pick up the card and place it on the bowl.": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "pick up the ceramic bowl and place it on the mug.": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "pick up the colorful mosaic and place it on the bowl.": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "pick up the comb.": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "pick up the cream candle.": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "pick up the croissant.": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "pick up the cup and place it on the bowl.": {
+        "mean_subtask_score": null,
+        "success_rate": 1.0,
+        "successes": 3,
+        "trials": 3
+      },
+      "pick up the cup and place it on the container.": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "pick up the cup.": {
+        "mean_subtask_score": null,
+        "success_rate": 0.75,
+        "successes": 3,
+        "trials": 4
+      },
+      "pick up the digital wristband and place it on the round gray bowl.": {
+        "mean_subtask_score": null,
+        "success_rate": 1.0,
+        "successes": 1,
+        "trials": 1
+      },
+      "pick up the dish.": {
+        "mean_subtask_score": null,
+        "success_rate": 1.0,
+        "successes": 1,
+        "trials": 1
+      },
+      "pick up the dog statue.": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "pick up the egg and place it on the bowl.": {
+        "mean_subtask_score": null,
+        "success_rate": 0.5,
+        "successes": 1,
+        "trials": 2
+      },
+      "pick up the egg.": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "pick up the fork and place it on the bowl.": {
+        "mean_subtask_score": null,
+        "success_rate": 1.0,
+        "successes": 6,
+        "trials": 6
+      },
+      "pick up the fork and place it on the round blue bowl.": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "pick up the fork.": {
+        "mean_subtask_score": null,
+        "success_rate": 1.0,
+        "successes": 4,
+        "trials": 4
+      },
+      "pick up the futuristic black key and place it on the tin.": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "pick up the glossy golden musical note and place it on the bowl.": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "pick up the goggles and place it on the bowl.": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "pick up the gold watch and place it on the bowl.": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "pick up the golden bottle and place it on the bowl.": {
+        "mean_subtask_score": null,
+        "success_rate": 1.0,
+        "successes": 1,
+        "trials": 1
+      },
+      "pick up the grapefruit and place it on the bowl.": {
+        "mean_subtask_score": null,
+        "success_rate": 1.0,
+        "successes": 1,
+        "trials": 1
+      },
+      "pick up the gray container.": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "pick up the gray metal ring and place it on the bowl.": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "pick up the gray shackle and place it on the pink geometric box.": {
+        "mean_subtask_score": null,
+        "success_rate": 1.0,
+        "successes": 1,
+        "trials": 1
+      },
+      "pick up the green battery.": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "pick up the green floral invitation.": {
+        "mean_subtask_score": null,
+        "success_rate": 1.0,
+        "successes": 1,
+        "trials": 1
+      },
+      "pick up the green tissue and place it on the blue bottle.": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "pick up the grenade.": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "pick up the hammer.": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "pick up the juicer.": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "pick up the kettle.": {
+        "mean_subtask_score": null,
+        "success_rate": 1.0,
+        "successes": 2,
+        "trials": 2
+      },
+      "pick up the kitchen spatula and place it on the rustic wooden bowl.": {
+        "mean_subtask_score": null,
+        "success_rate": 1.0,
+        "successes": 1,
+        "trials": 1
+      },
+      "pick up the knife and place it on the ashtray.": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "pick up the knife and place it on the bowl.": {
+        "mean_subtask_score": null,
+        "success_rate": 0.3333333333333333,
+        "successes": 1,
+        "trials": 3
+      },
+      "pick up the knife.": {
+        "mean_subtask_score": null,
+        "success_rate": 1.0,
+        "successes": 1,
+        "trials": 1
+      },
+      "pick up the ladle and place it on the bowl.": {
+        "mean_subtask_score": null,
+        "success_rate": 1.0,
+        "successes": 2,
+        "trials": 2
+      },
+      "pick up the ladle.": {
+        "mean_subtask_score": null,
+        "success_rate": 1.0,
+        "successes": 2,
+        "trials": 2
+      },
+      "pick up the leather-wrapped brass telescope and place it on the box.": {
+        "mean_subtask_score": null,
+        "success_rate": 1.0,
+        "successes": 1,
+        "trials": 1
+      },
+      "pick up the marble rook.": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "pick up the mechanism.": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "pick up the metal component and place it on the metal tin.": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "pick up the metal fork.": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "pick up the metallic multi-tool.": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "pick up the metallic sleek blade.": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "pick up the micrometer.": {
+        "mean_subtask_score": null,
+        "success_rate": 1.0,
+        "successes": 1,
+        "trials": 1
+      },
+      "pick up the mug and place it on the bowl.": {
+        "mean_subtask_score": null,
+        "success_rate": 1.0,
+        "successes": 4,
+        "trials": 4
+      },
+      "pick up the mug and place it on the shallow green bowl.": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "pick up the mug.": {
+        "mean_subtask_score": null,
+        "success_rate": 1.0,
+        "successes": 1,
+        "trials": 1
+      },
+      "pick up the newspaper and place it on the white ceramic bowl.": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "pick up the notebook.": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "pick up the onion and place it on the bowl.": {
+        "mean_subtask_score": null,
+        "success_rate": 1.0,
+        "successes": 1,
+        "trials": 1
+      },
+      "pick up the pan.": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "pick up the pepper shaker and place it on the box.": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "pick up the pepper.": {
+        "mean_subtask_score": null,
+        "success_rate": 1.0,
+        "successes": 1,
+        "trials": 1
+      },
+      "pick up the pin.": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "pick up the plump red tomato.": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "pick up the pointed metal awl and place it on the white bowl.": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "pick up the pot.": {
+        "mean_subtask_score": null,
+        "success_rate": 0.75,
+        "successes": 3,
+        "trials": 4
+      },
+      "pick up the potato and place it on the bowl.": {
+        "mean_subtask_score": null,
+        "success_rate": 0.6666666666666666,
+        "successes": 2,
+        "trials": 3
+      },
+      "pick up the potato.": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "pick up the projector and place it on the pot.": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "pick up the puck.": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "pick up the purple bottle and place it on the ceramic bowl with rice.": {
+        "mean_subtask_score": null,
+        "success_rate": 1.0,
+        "successes": 1,
+        "trials": 1
+      },
+      "pick up the raw meat and place it on the pot.": {
+        "mean_subtask_score": null,
+        "success_rate": 1.0,
+        "successes": 1,
+        "trials": 1
+      },
+      "pick up the red apple and place it on the bowl.": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "pick up the red apple.": {
+        "mean_subtask_score": null,
+        "success_rate": 0.5,
+        "successes": 1,
+        "trials": 2
+      },
+      "pick up the red skull key.": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "pick up the remote and place it on the bowl.": {
+        "mean_subtask_score": null,
+        "success_rate": 1.0,
+        "successes": 2,
+        "trials": 2
+      },
+      "pick up the remote.": {
+        "mean_subtask_score": null,
+        "success_rate": 1.0,
+        "successes": 4,
+        "trials": 4
+      },
+      "pick up the screwdriver and place it on the dark pot.": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "pick up the screwdriver.": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "pick up the shaker and place it on the bowl.": {
+        "mean_subtask_score": null,
+        "success_rate": 1.0,
+        "successes": 4,
+        "trials": 4
+      },
+      "pick up the shaker.": {
+        "mean_subtask_score": null,
+        "success_rate": 1.0,
+        "successes": 4,
+        "trials": 4
+      },
+      "pick up the shiny gold script.": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "pick up the shiny golden chain and place it on the red container.": {
+        "mean_subtask_score": null,
+        "success_rate": 1.0,
+        "successes": 1,
+        "trials": 1
+      },
+      "pick up the silver kettle.": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "pick up the small red potato and place it on the tan decorative bowl.": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "pick up the small red potato.": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "pick up the smart speaker and place it on the rustic brown bowl.": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "pick up the smooth light blue dolphin.": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "pick up the spatula and place it on the bowl.": {
+        "mean_subtask_score": null,
+        "success_rate": 0.75,
+        "successes": 3,
+        "trials": 4
+      },
+      "pick up the spatula and place it on the dish.": {
+        "mean_subtask_score": null,
+        "success_rate": 1.0,
+        "successes": 1,
+        "trials": 1
+      },
+      "pick up the spatula.": {
+        "mean_subtask_score": null,
+        "success_rate": 0.8333333333333334,
+        "successes": 5,
+        "trials": 6
+      },
+      "pick up the spoon and place it on the bowl.": {
+        "mean_subtask_score": null,
+        "success_rate": 1.0,
+        "successes": 3,
+        "trials": 3
+      },
+      "pick up the spoon and place it on the rustic clay bowl.": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "pick up the spoon.": {
+        "mean_subtask_score": null,
+        "success_rate": 1.0,
+        "successes": 3,
+        "trials": 3
+      },
+      "pick up the tape and place it on the bowl.": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "pick up the teal ruler.": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "pick up the terminal and place it on the gray bowl.": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "pick up the tissue and place it on the bowl.": {
+        "mean_subtask_score": null,
+        "success_rate": 1.0,
+        "successes": 4,
+        "trials": 4
+      },
+      "pick up the tissue.": {
+        "mean_subtask_score": null,
+        "success_rate": 1.0,
+        "successes": 7,
+        "trials": 7
+      },
+      "pick up the toilet.": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "pick up the tomato.": {
+        "mean_subtask_score": null,
+        "success_rate": 0.5,
+        "successes": 1,
+        "trials": 2
+      },
+      "pick up the towel and place it on the bowl.": {
+        "mean_subtask_score": null,
+        "success_rate": 0.75,
+        "successes": 3,
+        "trials": 4
+      },
+      "pick up the toy dog and place it on the dish.": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "pick up the watch and place it on the wooden box.": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "pick up the wheel.": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "pick up the white mug and place it on the bowl.": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "pick up the white stopwatch.": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "pick up the wooden fan.": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "pick up the wooden pencil and place it on the bowl.": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "pick up the wooden stamp and place it on the tray.": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "pick up the yellow wooden pencil and place it on the round wooden bowl.": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      }
+    },
+    "primary": 0.43125,
+    "success_rate": 0.43125,
+    "unscored": 0
+  },
+  "started_at": "2026-10-30T10:14:23.347566Z",
+  "state": "succeeded"
+}

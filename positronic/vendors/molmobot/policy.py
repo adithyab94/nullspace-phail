@@ -1,4 +1,5 @@
 import logging
+from collections import deque
 from pathlib import Path
 from typing import Any
 
@@ -89,9 +90,10 @@ class ShoulderSide:
 class MolmoBotModel(Model):
     """MolmoBot-DROID through its upstream ``SynthManipMolmoInferenceWrapper``.
 
-    The checkpoint reads two frames of each view, the current one and the one ``obs_step_delta`` steps before. The
-    client executes ``obs_step_delta`` steps of each chunk, so the frames of a session's previous call are those
-    frames. The first call of a session sends the current frames alone, as the upstream eval does.
+    The checkpoint reads two frames of each view, the current one and the one ``obs_step_delta`` steps before. A
+    client that executes ``obs_step_delta / frame_lag`` steps of each chunk took those frames ``frame_lag`` calls
+    before. The first call of a session sends the current frames alone, as the upstream eval does; until
+    ``frame_lag`` calls have passed, the oldest frames the session has stand in.
 
     With two candidate shoulder views, the first call of a session serves the one ``shoulder_side`` scores more left,
     and the session keeps it.
@@ -104,6 +106,7 @@ class MolmoBotModel(Model):
         num_flow_steps: int | None = None,
         max_joint_delta: float,
         shoulder_side: ShoulderSide | None,
+        frame_lag: int = 1,
     ):
         # The wrapper falls back to the CPU without CUDA, and a 5B model there serves too slowly to act.
         if not torch.cuda.is_available():
@@ -117,7 +120,8 @@ class MolmoBotModel(Model):
         self._max_joint_delta = max_joint_delta
         self._shoulder_side = shoulder_side
         self._shoulder: dict[str, int] = {}
-        self._previous_frames: dict[str, list[np.ndarray]] = {}
+        self._frame_lag = frame_lag
+        self._previous_frames: dict[str, deque[list[np.ndarray]]] = {}
         checkpoint_id = checkpoint_dir.rstrip('/').split('/')[-1]
         self._meta = {
             policy_keys.TYPE: 'molmobot',
@@ -138,12 +142,12 @@ class MolmoBotModel(Model):
     def __call__(self, obs: Obs, *, session_id: str) -> list[dict[str, Any]]:
         shoulders = list(obs[molmobot.SHOULDERS])
         frames = [shoulders[self._left_shoulder(shoulders, session_id)], obs[molmobot.WRIST]]
-        previous = self._previous_frames.get(session_id)
+        history = self._previous_frames.setdefault(session_id, deque(maxlen=self._frame_lag))
         # Upstream order: per view, oldest frame first.
-        images = [f for pair in zip(previous, frames, strict=True) for f in pair] if previous else frames
+        images = [f for pair in zip(history[0], frames, strict=True) for f in pair] if history else frames
         state = np.asarray(obs[molmobot.STATE], dtype=np.float32)
         chunk = self._agent.get_action_chunk(images=images, task_description=obs.get(molmobot.TASK, ''), state=state)
-        self._previous_frames[session_id] = frames
+        history.append(frames)
 
         joints = limit_joint_steps(chunk[:, :_ARM_DOF].astype(np.float64), state[:_ARM_DOF], self._max_joint_delta)
         grip = (chunk[:, _ARM_DOF] > _GRIPPER_CLOSE_THRESHOLD).astype(np.float64)

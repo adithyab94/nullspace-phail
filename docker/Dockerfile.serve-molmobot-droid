@@ -21,7 +21,8 @@ ARG TOKENIZER=Qwen/Qwen3-4B-Instruct-2507
 ARG TOKENIZER_REVISION=cdbee75f17c01a7cc42f958dc650907174af0554
 ARG MOLMOBOT_COMMIT=33c0ca77bf6062a23d60ffd4a6859334c4a46d30
 # `droid` serves whichever exterior view looks like the left shoulder camera, which the checkpoint was trained on;
-# `droid_exterior` and `droid_exterior_2` pin it to `image.exterior` or `image.exterior_2`.
+# `droid_exterior` and `droid_exterior_2` pin it to `image.exterior` or `image.exterior_2`. `droid_replan4` replans
+# after 4 steps of each chunk instead of 8, and `droid_flow20` integrates 20 flow steps instead of 10.
 ARG PIPELINE=droid
 
 # The weights stage does not build on the base, so a new base reuses the downloaded weights. Its own base is

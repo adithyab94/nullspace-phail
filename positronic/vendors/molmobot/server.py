@@ -25,20 +25,26 @@ DEFAULT_SIDE_BACKBONE = '/opt/resnet18/resnet18-f37072fd.pth'
     num_flow_steps=None,
     max_joint_delta=DEFAULT_MAX_JOINT_DELTA,
     side_backbone=DEFAULT_SIDE_BACKBONE,
+    frame_lag=1,
 )
 def molmobot_model(
-    checkpoint_dir: str, num_flow_steps: int | None, max_joint_delta: float, side_backbone: str | None
+    checkpoint_dir: str, num_flow_steps: int | None, max_joint_delta: float, side_backbone: str | None, frame_lag: int
 ) -> Model:
     """One MolmoBot checkpoint directory (``config.yaml`` + ``model.pt``), in process.
 
-    ``side_backbone=None`` serves the first shoulder view the codec sends.
+    ``side_backbone=None`` serves the first shoulder view the codec sends. ``frame_lag`` is how many calls back the
+    frames of ``obs_step_delta`` steps before were taken: 8 divided by the steps the pipeline executes of each chunk.
     """
     logger.info(f'Loading MolmoBot checkpoint {checkpoint_dir}')
     # Without CUDA the model refuses to load, and says so; the side head must not fail first.
     device = 'cuda' if torch.cuda.is_available() else 'cpu'
     side = ShoulderSide(side_backbone, device=device) if side_backbone is not None else None
     policy = MolmoBotModel(
-        checkpoint_dir, num_flow_steps=num_flow_steps, max_joint_delta=max_joint_delta, shoulder_side=side
+        checkpoint_dir,
+        num_flow_steps=num_flow_steps,
+        max_joint_delta=max_joint_delta,
+        shoulder_side=side,
+        frame_lag=frame_lag,
     )
     warmup(policy, warm_observation())
     return policy
@@ -57,6 +63,8 @@ def pipeline(codec: Codec, fps: float = 15.0, horizon_sec: float | None = 8 / 15
 droid = pipeline
 droid_exterior = pipeline.override(codec=molmobot_codecs.droid_exterior)
 droid_exterior_2 = pipeline.override(codec=molmobot_codecs.droid_exterior_2)
+# Replans after 4 steps, so the frames of 8 steps before are those of two calls back.
+droid_replan4 = pipeline.override(horizon_sec=4 / 15)
 
 
 # The empty key is the default command, so a no-argument launch starts the server.
@@ -64,6 +72,8 @@ COMMANDS = {
     **{k: serve.override(model=molmobot_model, pipeline=droid) for k in ('', 'serve', 'droid')},
     'droid_exterior': serve.override(model=molmobot_model, pipeline=droid_exterior),
     'droid_exterior_2': serve.override(model=molmobot_model, pipeline=droid_exterior_2),
+    'droid_replan4': serve.override(model=molmobot_model.override(frame_lag=2), pipeline=droid_replan4),
+    'droid_flow20': serve.override(model=molmobot_model.override(num_flow_steps=20), pipeline=droid),
 }
 
 

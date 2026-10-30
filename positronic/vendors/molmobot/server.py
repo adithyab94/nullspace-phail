@@ -9,7 +9,7 @@ from positronic.offboard.server_utils import warmup
 from positronic.offboard.spec import Model, PolicyDeployment
 from positronic.policy import Codec, Sequential
 from positronic.policy.codecs import ResizeMode, TransformImages
-from positronic.policy.processors import ChunkedSchedule
+from positronic.policy.processors import ChunkedSchedule, ConstantDuration
 from positronic.vendors.molmobot import codecs as molmobot_codecs
 from positronic.vendors.molmobot.policy import DEFAULT_MAX_JOINT_DELTA, MolmoBotModel, ShoulderSide, warm_observation
 
@@ -26,14 +26,21 @@ DEFAULT_SIDE_BACKBONE = '/opt/resnet18/resnet18-f37072fd.pth'
     max_joint_delta=DEFAULT_MAX_JOINT_DELTA,
     side_backbone=DEFAULT_SIDE_BACKBONE,
     frame_lag=1,
+    skip_steps=0,
 )
 def molmobot_model(
-    checkpoint_dir: str, num_flow_steps: int | None, max_joint_delta: float, side_backbone: str | None, frame_lag: int
+    checkpoint_dir: str,
+    num_flow_steps: int | None,
+    max_joint_delta: float,
+    side_backbone: str | None,
+    frame_lag: int,
+    skip_steps: int,
 ) -> Model:
     """One MolmoBot checkpoint directory (``config.yaml`` + ``model.pt``), in process.
 
     ``side_backbone=None`` serves the first shoulder view the codec sends. ``frame_lag`` is how many calls back the
     frames of ``obs_step_delta`` steps before were taken: 8 divided by the steps the pipeline executes of each chunk.
+    ``skip_steps`` drops the steps of each chunk that a pipeline's ``inference_lead_sec`` plays the old chunk over.
     """
     logger.info(f'Loading MolmoBot checkpoint {checkpoint_dir}')
     # Without CUDA the model refuses to load, and says so; the side head must not fail first.
@@ -45,18 +52,26 @@ def molmobot_model(
         max_joint_delta=max_joint_delta,
         shoulder_side=side,
         frame_lag=frame_lag,
+        skip_steps=skip_steps,
     )
     warmup(policy, warm_observation())
     return policy
 
 
 # The checkpoint predicts 16 steps and reads the frames 8 steps back; the upstream eval executes 8 of each chunk.
+# The eval charges inference time to the episode: `inference_lead_sec` requests the next chunk that long before the
+# one in play ends, so the arm keeps moving while the model infers.
 @cfn.config(codec=molmobot_codecs.droid)
-def pipeline(codec: Codec, fps: float = 15.0, horizon_sec: float | None = 8 / 15, compress_images: bool = False):
+def pipeline(
+    codec: Codec,
+    fps: float = 15.0,
+    horizon_sec: float | None = 8 / 15,
+    inference_lead_sec: float = 0.0,
+    compress_images: bool = False,
+):
+    schedule = ChunkedSchedule(fps, horizon_sec, inference_lead=ConstantDuration(inference_lead_sec))
     return PolicyDeployment(
-        Sequential(ChunkedSchedule(fps, horizon_sec), TransformImages(640, 640, mode=ResizeMode.BOUND)),
-        codec,
-        compress_images=compress_images,
+        Sequential(schedule, TransformImages(640, 640, mode=ResizeMode.BOUND)), codec, compress_images=compress_images
     )
 
 
@@ -65,6 +80,8 @@ droid_exterior = pipeline.override(codec=molmobot_codecs.droid_exterior)
 droid_exterior_2 = pipeline.override(codec=molmobot_codecs.droid_exterior_2)
 # Replans after 4 steps, so the frames of 8 steps before are those of two calls back.
 droid_replan4 = pipeline.override(horizon_sec=4 / 15)
+# Requests each chunk 4 steps before the one in play ends, and drops the 4 steps the old chunk covers.
+droid_lead4 = pipeline.override(inference_lead_sec=4 / 15)
 
 
 # The empty key is the default command, so a no-argument launch starts the server.
@@ -74,6 +91,8 @@ COMMANDS = {
     'droid_exterior_2': serve.override(model=molmobot_model, pipeline=droid_exterior_2),
     'droid_replan4': serve.override(model=molmobot_model.override(frame_lag=2), pipeline=droid_replan4),
     'droid_flow20': serve.override(model=molmobot_model.override(num_flow_steps=20), pipeline=droid),
+    'droid_lead4': serve.override(model=molmobot_model.override(skip_steps=4), pipeline=droid_lead4),
+    'droid_flow5': serve.override(model=molmobot_model.override(num_flow_steps=5), pipeline=droid),
 }
 
 

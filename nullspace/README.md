@@ -88,10 +88,17 @@ diagnostics) expire after 15 minutes: run `status` again for fresh ones. The pol
 |---|---|---|---|---|---|---|---|
 | `134867ae31339759` | GR00T N1.7 DROID | 0.225 | 30 | 15 | 3 | 3 | 21 |
 | `221a6f83206899e1` | `molmobot-v2` | 0.431 | 61 | 63 | 0 | 0 | 14 |
+| `58c5eb8789d8012e` | `molmobot-v3-flow20` | 0.322 | 53 | 37 | 0 | 1 | 12 |
+| `7440b8a8e4299b51` | `molmobot-v3-replan4` | 0.203 | 41 | 12 | 0 | 1 | 11 |
 
 The leaderboard on 2026-10-30: Null Space 5th, the leader at 0.59.
 
 ## What we know
+
+- **The eval charges inference time to the episode** (`charge_inference_time`, on by default): while the model
+  infers, the sim clock runs and the arm holds its last target. More calls (replan4) or slower calls (flow20)
+  lost a third to a half of the score. `droid_lead4` requests each chunk before the one in play ends, and
+  every image from it logs each session's inference mean and max: `Session ...: N calls, inference mean ...`.
 
 - The two shoulder cameras come in an order drawn per episode. v2's detector chose view 0 in 215 episodes and
   view 1 in 106, each with a score margin of about 30, so a pinned slot would be wrong a third of the time.

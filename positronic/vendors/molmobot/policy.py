@@ -1,4 +1,5 @@
 import logging
+import time
 from collections import deque
 from pathlib import Path
 from typing import Any
@@ -95,6 +96,9 @@ class MolmoBotModel(Model):
     before. The first call of a session sends the current frames alone, as the upstream eval does; until
     ``frame_lag`` calls have passed, the oldest frames the session has stand in.
 
+    The eval charges inference time to the episode, so a client may request a chunk ``skip_steps`` steps before the
+    one in play ends. The answer then starts that many steps after its observation, and the model drops them.
+
     With two candidate shoulder views, the first call of a session serves the one ``shoulder_side`` scores more left,
     and the session keeps it.
     """
@@ -107,6 +111,7 @@ class MolmoBotModel(Model):
         max_joint_delta: float,
         shoulder_side: ShoulderSide | None,
         frame_lag: int = 1,
+        skip_steps: int = 0,
     ):
         # The wrapper falls back to the CPU without CUDA, and a 5B model there serves too slowly to act.
         if not torch.cuda.is_available():
@@ -121,6 +126,9 @@ class MolmoBotModel(Model):
         self._shoulder_side = shoulder_side
         self._shoulder: dict[str, int] = {}
         self._frame_lag = frame_lag
+        self._skip_steps = skip_steps
+        # Per session: the number of calls and their total and longest seconds, which `end_session` logs.
+        self._latency: dict[str, list[float]] = {}
         self._previous_frames: dict[str, deque[list[np.ndarray]]] = {}
         checkpoint_id = checkpoint_dir.rstrip('/').split('/')[-1]
         self._meta = {
@@ -146,16 +154,29 @@ class MolmoBotModel(Model):
         # Upstream order: per view, oldest frame first.
         images = [f for pair in zip(history[0], frames, strict=True) for f in pair] if history else frames
         state = np.asarray(obs[molmobot.STATE], dtype=np.float32)
+        start = time.monotonic()
         chunk = self._agent.get_action_chunk(images=images, task_description=obs.get(molmobot.TASK, ''), state=state)
+        elapsed = time.monotonic() - start
+        latency = self._latency.setdefault(session_id, [0, 0.0, 0.0])
+        latency[0] += 1
+        latency[1] += elapsed
+        latency[2] = max(latency[2], elapsed)
         history.append(frames)
 
         joints = limit_joint_steps(chunk[:, :_ARM_DOF].astype(np.float64), state[:_ARM_DOF], self._max_joint_delta)
         grip = (chunk[:, _ARM_DOF] > _GRIPPER_CLOSE_THRESHOLD).astype(np.float64)
-        return [{ACTION: np.append(j, g)} for j, g in zip(joints, grip, strict=True)]
+        actions = [{ACTION: np.append(j, g)} for j, g in zip(joints, grip, strict=True)]
+        return actions[self._skip_steps :]
 
     def end_session(self, session_id: str) -> None:
         self._previous_frames.pop(session_id, None)
         self._shoulder.pop(session_id, None)
+        if latency := self._latency.pop(session_id, None):
+            calls, total, longest = latency
+            logger.info(
+                f'Session {session_id}: {calls} calls, inference mean {1000 * total / calls:.0f} ms, '
+                f'max {1000 * longest:.0f} ms'
+            )
 
     def meta(self) -> dict[str, Any]:
         return self._meta
@@ -166,5 +187,6 @@ class MolmoBotModel(Model):
             self._agent = None
             self._previous_frames.clear()
             self._shoulder.clear()
+            self._latency.clear()
             if torch.cuda.is_available():
                 torch.cuda.empty_cache()

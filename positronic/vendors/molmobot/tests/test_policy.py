@@ -140,6 +140,20 @@ def test_the_gripper_closes_above_the_actuator_midpoint(model):
     assert grips == [0.0] * 8 + [1.0] * 8
 
 
+def test_skipped_steps_leave_the_rest_of_the_chunk(monkeypatch, side):
+    wrapper = types.ModuleType('olmo.models.molmobot.inference_wrapper')
+    wrapper.SynthManipMolmoInferenceWrapper = _FakeAgent
+    monkeypatch.setitem(sys.modules, 'olmo.models.molmobot.inference_wrapper', wrapper)
+    monkeypatch.setattr(policy.torch.cuda, 'is_available', lambda: True)
+    skipping = MolmoBotModel('/opt/molmobot-droid', max_joint_delta=0.2, shoulder_side=side, skip_steps=4)
+    skipping._agent.chunk[:, 0] = np.arange(16) * 0.1
+
+    actions = skipping(_obs(1, 2), session_id='a')
+
+    assert len(actions) == 12
+    assert actions[0][ACTION][0] == pytest.approx(0.4)
+
+
 def test_each_step_moves_each_joint_at_most_the_limit():
     targets = np.array([[1.0, 0.1, 0, 0, 0, 0, 0]] * 3)
 

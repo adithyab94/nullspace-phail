@@ -23,3 +23,7 @@ the safe path out of it.
 
 Do not raise a violation when the offending line or its enclosing block carries a
 `# rules-allow: <rule-id> — <reason>` comment for that rule.
+
+## Team Null Space
+
+This is team Null Space's private fork for the Physical AI Competition. Read `nullspace/AGENTS.md` before any work and follow it.

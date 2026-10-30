@@ -116,3 +116,9 @@
 - Machines, Docker contexts and images: `docker/CONTEXTS.md`
 - Model-specific workflows: `positronic/vendors/{lerobot,gr00t,openpi}/README.md`
 - Reconstructing previous runs: read `run_metadata_*.yaml` and episode `static.json` from output directory
+
+## Team Null Space
+
+This is team Null Space's private fork for the Physical AI Competition. Read and follow its instructions:
+
+@nullspace/AGENTS.md

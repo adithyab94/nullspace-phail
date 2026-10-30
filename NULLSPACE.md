@@ -1,0 +1,82 @@
+# Null Space: working from the Mac
+
+Team **Null Space** in the Nebius × Positronic Physical AI Competition, registered as 29703969+adithyab94@users.noreply.github.com.
+Questions: competition@phail.ai or the Discord.
+
+## Set up (once)
+
+```bash
+# 1. The code
+git clone -b molmobot-droid https://github.com/adithyab94/positronic-nullspace.git
+cd positronic-nullspace
+
+# 2. The positronic command
+uv tool install --managed-python --python 3.13 'positronic @ git+https://github.com/Positronic-Robotics/positronic'
+
+# 3. The API key: copy ~/.config/positronic-platform/config.json from the Linux machine to the same path on
+#    the Mac, through a password manager or scp. Never paste it into a chat. Never rerun `register --rotate`:
+#    that revokes the key on the other machine.
+positronic eval list            # works when the key is in place
+
+# 4. Docker Hub (Docker Desktop for Mac)
+docker login -u adibrao
+
+# 5. Nebius, for smoke tests
+curl -sSL https://storage.eu-north1.nebius.cloud/cli/install.sh | bash
+nebius profile create           # name phai, federation, tenant-<id>, project-<id>
+```
+
+## Images
+
+| Tag | Digest | What |
+|---|---|---|
+| `molmobot-v2` | `sha256:eb75decd9ec7284687db3a258ea6380caff0d5078ce45cf0a5bfaf78b0652428` | MolmoBot-DROID, auto left shoulder, 8 of 16 steps per chunk |
+| `molmobot-v3-replan4` | `sha256:dc648f019e64e3a7d355250692297285db1f25b58b7cedca0468e2f15caf3d05` | replans after 4 steps |
+| `molmobot-v3-flow20` | `sha256:6d36f1b27c7283a2010c6510253d64aae1be7d57c840bb3e693003053cae0e62` | 20 flow-matching steps |
+
+All are `docker.io/adibrao/nullspace-policy:<tag>`. GR00T N1.7 DROID baseline:
+`sha256:b3055a6ccc373b4806f922a656d72aeb22b4e2f6d8e7bdc2f1e8fa035eec7183`, scored 0.225.
+
+## Make a new variant on the Mac
+
+A change to `positronic/` (the wrapper, the codec, a new pipeline in `positronic/vendors/molmobot/server.py`)
+builds and pushes in under a minute with the patch recipe. It has no `RUN` step, so the arm64 Mac needs no emulation, and it
+does not download the 12 GB of weights:
+
+```bash
+docker buildx create --use --name patch --driver docker-container   # once
+docker buildx build --platform linux/amd64 --provenance=false --sbom=false \
+    -f docker/Dockerfile.patch-molmobot-droid --build-arg PIPELINE=<command in server.py COMMANDS> \
+    -t docker.io/adibrao/nullspace-policy:<new tag> --push .
+docker buildx imagetools inspect docker.io/adibrao/nullspace-policy:<new tag> | grep Digest
+```
+
+A change to the dependencies or to the weights needs the full recipe, `docker/Dockerfile.serve-molmobot-droid`.
+It needs an amd64 machine with about 60 GB of disk: a Nebius VM, not the Mac.
+
+## Smoke test on Nebius (about $1.30, 25 min)
+
+```bash
+uv run positronic/cli/examples/nebius_competition/serverless_eval.py --profile=phai \
+    --subnet-id=vpcsubnet-<id> \
+    --policy-image=docker.io/adibrao/nullspace-policy@sha256:<digest>
+```
+
+`--eval=molmo.franka_pick_mini` runs 20 episodes. Keep the Mac awake: a stopped command leaves the endpoint
+billing. `nebius --profile phai ai endpoint list` finds a left one.
+
+## Submit
+
+Through 2 Nov: 5 submissions a day. After: 1 a day. The day resets at 00:00 UTC. A refused submission does not
+count; a platform fault is given back.
+
+```bash
+positronic eval run --policy-image=docker.io/adibrao/nullspace-policy@sha256:<digest> \
+    --transaction-key=nullspace-<tag>-$(date -u +%Y%m%dT%H%M%S)
+positronic eval status --id <submission id>      # pending → provisioning → evaluating → finished, ~2 h
+positronic eval list
+```
+
+Always pin by digest. `episodes 0/0` is normal for an image submission. The status links (result, policy_log,
+diagnostics) expire after 15 minutes: run `status` again for fresh ones. The policy log shows lines
+`Session ...: left shoulder is view N, scores [...]`.

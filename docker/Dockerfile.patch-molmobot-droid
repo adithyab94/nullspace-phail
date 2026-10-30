@@ -1,0 +1,20 @@
+# syntax=docker/dockerfile:1.7
+# A MolmoBot-DROID policy image with this checkout's positronic source over a pushed one: its dependencies and
+# weights stay. It has no `RUN` step, so a machine of another architecture builds it with no emulation, and with
+# `--link` the build needs none of the base image's layers on the machine.
+#
+# Usage (from the repository root)
+#   docker buildx create --use --name patch --driver docker-container   # once
+#   docker buildx build --platform linux/amd64 --provenance=false --sbom=false \
+#       -f docker/Dockerfile.patch-molmobot-droid --build-arg PIPELINE=droid_replan4 \
+#       -t docker.io/<you>/molmobot-droid:v2-replan4 --push .
+#
+# A change of a dependency or of the weights needs the full recipe, docker/Dockerfile.serve-molmobot-droid.
+
+ARG BASE=docker.io/adibrao/nullspace-policy@sha256:eb75decd9ec7284687db3a258ea6380caff0d5078ce45cf0a5bfaf78b0652428
+FROM ${BASE}
+
+COPY --link positronic /positronic/positronic
+
+ARG PIPELINE=droid
+ENV MOLMOBOT_PIPELINE=${PIPELINE}

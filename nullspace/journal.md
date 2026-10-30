@@ -119,6 +119,41 @@ while it thinks.
 
 Both images log each episode's inference mean and max, the first measurement of the latency.
 
+## Day 2: reading every rule, and the per-episode data
+
+We had read the build guide but not the FAQ, the limits or the official rules. They held facts we had found the
+hard way, and more:
+
+- "Thinking time counts: the simulation clock keeps running while your policy computes."
+- **"Up to 12 episodes run at the same time against your one container."** Our server answers one call at a
+  time.
+- The GPU is a 1g.24gb MIG slice: a quarter of an RTX PRO 6000's compute.
+- A call over 15 s fails the whole submission. The final entry is the last scored stage-2 submission.
+- Each finished run publishes its episodes (`submissions.artifacts`): every episode's `static.json` holds the
+  schedule's counters (`eval.schedule.emitted`, `scheduled`), the horizon (`molmo.task_horizon`), the success,
+  and the true shoulder order (`molmo.exterior_sides`).
+
+Reduced over all 320 episodes of each run (`tools/episode_stats.py`):
+
+| Run | Wait per call (failed episodes, median) | Share of the horizon with arm commands | Score |
+|---|---|---|---|
+| v2 | 1.04 s | 34% | 0.431 |
+| flow20 | 1.69 s | 24% | 0.322 |
+| replan4 | 2.47 s | 18% | 0.203 |
+
+- **The shoulder detector was right in every episode**: the true order was left-first in 214 episodes and
+  right-first in 106, as the detector chose.
+- **The policy is compute-bound.** Twelve episodes queue on one quarter-GPU. When the server is saturated, a
+  call waits for about 12 calls' compute, and the arm moves for `steps executed per call ÷ (12 × compute per
+  call)` of the time. v2's numbers give about 130 ms of compute per call. replan4 halves the steps per call;
+  flow20 adds compute; both lose motion time, as the formula says.
+- So the levers are: execute more steps of each chunk (the model predicts 16, we ran 8), compute less per call,
+  and batch the waiting calls into one forward pass. Asking for a chunk early (lead4) cannot help much while
+  the queue is saturated.
+
+Next variants, built: `h16_flow5` and `h12_flow5` (execute 16 or 12 steps, 5 flow steps), and
+`h16_flow5_nohist` (the same without the previous frames, which are now 16 steps old, not the 8 of training).
+
 ## Lessons so far
 
 - **Pick the model trained on the eval's own world.** A stock model trained in the same simulator beat a
@@ -127,6 +162,9 @@ Both images log each episode's inference mean and max, the first measurement of 
   time counts against the episode. A finer action or a faster replan is worth nothing if it costs time.
 - **Look at the leader's per-episode results.** Our plan to win was open and close data. The leader's episodes
   showed the gap was elsewhere, and that every failure was a timeout.
+- **Read every rule page before the first experiment.** The concurrency and the GPU slice were in the rules
+  from the start.
+- **Use the per-episode data.** The schedule counters turned a guess into a formula.
 - **Check assumptions in the logs.** The camera order turned out to be per episode, not per run. A detector we
   almost skipped decides a third of the episodes.
 

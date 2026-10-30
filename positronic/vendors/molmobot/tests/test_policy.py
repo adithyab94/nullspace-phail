@@ -85,6 +85,19 @@ def test_a_frame_lag_sends_the_frames_of_that_many_calls_back(monkeypatch, side)
     assert lagged._agent.calls == [[1, 2], [1, 3, 2, 4], [1, 5, 2, 6], [3, 7, 4, 8]]
 
 
+def test_no_frame_lag_sends_the_current_frames_alone(monkeypatch, side):
+    wrapper = types.ModuleType('olmo.models.molmobot.inference_wrapper')
+    wrapper.SynthManipMolmoInferenceWrapper = _FakeAgent
+    monkeypatch.setitem(sys.modules, 'olmo.models.molmobot.inference_wrapper', wrapper)
+    monkeypatch.setattr(policy.torch.cuda, 'is_available', lambda: True)
+    current = MolmoBotModel('/opt/molmobot-droid', max_joint_delta=0.2, shoulder_side=side, frame_lag=0)
+
+    current(_obs(1, 2), session_id='a')
+    current(_obs(3, 4), session_id='a')
+
+    assert current._agent.calls == [[1, 2], [3, 4]]
+
+
 def test_sessions_keep_their_own_frames(model):
     model(_obs(1, 2), session_id='a')
     model(_obs(5, 6), session_id='b')

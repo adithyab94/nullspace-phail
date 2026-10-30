@@ -33,6 +33,11 @@ nebius profile create           # name phai, federation, tenant-<id>, project-<i
 | `molmobot-v2` | `sha256:eb75decd9ec7284687db3a258ea6380caff0d5078ce45cf0a5bfaf78b0652428` | MolmoBot-DROID, auto left shoulder, 8 of 16 steps per chunk |
 | `molmobot-v3-replan4` | `sha256:dc648f019e64e3a7d355250692297285db1f25b58b7cedca0468e2f15caf3d05` | replans after 4 steps |
 | `molmobot-v3-flow20` | `sha256:6d36f1b27c7283a2010c6510253d64aae1be7d57c840bb3e693003053cae0e62` | 20 flow-matching steps |
+| `molmobot-v4-lead4` | `sha256:89d785f19b63d7655e74057f23df489f5002f17d191277def16caf40b8765751` | requests each chunk 4 steps early |
+| `molmobot-v4-flow5` | `sha256:350db740323d40b87a9bbc3421cd7a33e4a1a0d73e9ba91d63f2c97999f7bd2a` | 5 flow-matching steps |
+| `molmobot-v5-h16-flow5` | `sha256:861f9e3d048b92e88dd5f8ae5015e8a182b9bad503f59e074ee85e4cf6b02484` | executes all 16 steps, 5 flow steps |
+| `molmobot-v5-h12-flow5` | `sha256:1de95553b91c188ac305b5e91b43aa46bce9654b790ab56eb6d60f961398b6b4` | executes 12 steps, 5 flow steps |
+| `molmobot-v5-h16-flow5-nohist` | `sha256:c4770d6a39ec24cf780d0696fbc18a46e3a3e17876b45f313630ebd3b7196702` | as h16-flow5, without previous frames |
 
 All are `docker.io/adibrao/nullspace-policy:<tag>`. Each scored submission's `result.json` and `policy.log`
 are in `nullspace/results/<submission id>-<image>/`. GR00T N1.7 DROID baseline:
@@ -81,6 +86,16 @@ positronic eval list
 Always pin by digest. `episodes 0/0` is normal for an image submission. The status links (result, policy_log,
 diagnostics) expire after 15 minutes: run `status` again for fresh ones. The policy log shows lines
 `Session ...: left shoulder is view N, scores [...]`.
+
+## A run's episodes
+
+```bash
+python -I nullspace/tools/artifacts.py <submission id> '/static\.json$' meta-<tag>   # 320 small files
+python nullspace/tools/episode_stats.py meta-<tag>     # wait per call, arm's moving share, camera order
+```
+
+Run `artifacts.py` with the Python of the `positronic` tool (`$(dirname $(readlink -f $(which positronic)))/python`):
+it imports `platform_client` and reads the API key from the config file, without printing it.
 
 ## Scores
 

@@ -82,6 +82,10 @@ droid_exterior_2 = pipeline.override(codec=molmobot_codecs.droid_exterior_2)
 droid_replan4 = pipeline.override(horizon_sec=4 / 15)
 # Requests each chunk 4 steps before the one in play ends, and drops the 4 steps the old chunk covers.
 droid_lead4 = pipeline.override(inference_lead_sec=4 / 15)
+# Up to 12 episodes share the GPU, and a saturated server moves the arm for the steps of each chunk over the time
+# of 12 calls: executing 12 or all 16 steps of a chunk moves it longer for the same compute.
+droid_h12 = pipeline.override(horizon_sec=12 / 15)
+droid_h16 = pipeline.override(horizon_sec=16 / 15)
 
 
 # The empty key is the default command, so a no-argument launch starts the server.
@@ -93,6 +97,12 @@ COMMANDS = {
     'droid_flow20': serve.override(model=molmobot_model.override(num_flow_steps=20), pipeline=droid),
     'droid_lead4': serve.override(model=molmobot_model.override(skip_steps=4), pipeline=droid_lead4),
     'droid_flow5': serve.override(model=molmobot_model.override(num_flow_steps=5), pipeline=droid),
+    # The frames of the call before are 12 or 16 steps old, not the 8 of training; `frame_lag=0` sends none.
+    'droid_h12_flow5': serve.override(model=molmobot_model.override(num_flow_steps=5), pipeline=droid_h12),
+    'droid_h16_flow5': serve.override(model=molmobot_model.override(num_flow_steps=5), pipeline=droid_h16),
+    'droid_h16_flow5_nohist': serve.override(
+        model=molmobot_model.override(num_flow_steps=5, frame_lag=0), pipeline=droid_h16
+    ),
 }
 
 

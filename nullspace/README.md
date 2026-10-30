@@ -37,6 +37,8 @@ nebius profile create           # name phai, federation, tenant-<id>, project-<i
 | `molmobot-v4-flow5` | `sha256:350db740323d40b87a9bbc3421cd7a33e4a1a0d73e9ba91d63f2c97999f7bd2a` | 5 flow-matching steps |
 | `molmobot-v5-h16-flow5` | `sha256:861f9e3d048b92e88dd5f8ae5015e8a182b9bad503f59e074ee85e4cf6b02484` | executes all 16 steps, 5 flow steps |
 | `molmobot-v5-h12-flow5` | `sha256:1de95553b91c188ac305b5e91b43aa46bce9654b790ab56eb6d60f961398b6b4` | executes 12 steps, 5 flow steps |
+| `molmobot-v5-flow3` | `sha256:f19a57b3f313a7248778f5e71dd66e9ebc963f6cbfa24eaadd789c1241b766ff` | 3 flow-matching steps |
+| `molmobot-v5-lead4-flow5` | `sha256:dc1e23943893b388a9a8db53842e290c12386e58429e92862c84492f146e31c8` | lead4 and 5 flow steps |
 | `molmobot-v5-h16-flow5-nohist` | `sha256:c4770d6a39ec24cf780d0696fbc18a46e3a3e17876b45f313630ebd3b7196702` | as h16-flow5, without previous frames |
 
 All are `docker.io/adibrao/nullspace-policy:<tag>`. Each scored submission's `result.json` and `policy.log`

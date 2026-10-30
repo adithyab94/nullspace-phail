@@ -98,6 +98,10 @@ COMMANDS = {
     'droid_lead4': serve.override(model=molmobot_model.override(skip_steps=4), pipeline=droid_lead4),
     'droid_flow5': serve.override(model=molmobot_model.override(num_flow_steps=5), pipeline=droid),
     # The frames of the call before are 12 or 16 steps old, not the 8 of training; `frame_lag=0` sends none.
+    'droid_flow3': serve.override(model=molmobot_model.override(num_flow_steps=3), pipeline=droid),
+    'droid_lead4_flow5': serve.override(
+        model=molmobot_model.override(skip_steps=4, num_flow_steps=5), pipeline=droid_lead4
+    ),
     'droid_h12_flow5': serve.override(model=molmobot_model.override(num_flow_steps=5), pipeline=droid_h12),
     'droid_h16_flow5': serve.override(model=molmobot_model.override(num_flow_steps=5), pipeline=droid_h16),
     'droid_h16_flow5_nohist': serve.override(

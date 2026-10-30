@@ -168,8 +168,17 @@ call is about twice the compute, not twelve times: the queue matters, but comput
 fewer flow steps, fewer images (nohist) and fewer calls per second (h12, h16) the right levers, in that
 order of certainty. lead4 hid about 0.13 s of each wait, worth 0.044.
 
-Next variants, built: `h16_flow5` and `h12_flow5` (execute 16 or 12 steps, 5 flow steps), and
-`h16_flow5_nohist` (the same without the previous frames, which are now 16 steps old, not the 8 of training).
+## Day 3 (31 Oct): five variants on flow5
+
+Submitted at 00:00 UTC, one hypothesis each:
+
+| Variant | Hypothesis |
+|---|---|
+| `h16_flow5` | Executing all 16 steps of each chunk halves the calls per second of motion: more motion, a shorter queue |
+| `h12_flow5` | The same, with less open-loop motion between observations |
+| `h16_flow5_nohist` | Without the previous frames (16 steps old, not the 8 of training) each call encodes 2 images, not 4 |
+| `flow3` | 3 flow steps save about 60 ms more per call; the question is where action quality starts to drop |
+| `lead4_flow5` | lead4's gain (0.044 over v2) adds to flow5's |
 
 ## Lessons so far
 

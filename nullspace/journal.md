@@ -170,7 +170,8 @@ order of certainty. lead4 hid about 0.13 s of each wait, worth 0.044.
 
 ## Day 3 (31 Oct): five variants on flow5
 
-Submitted at 00:00 UTC, one hypothesis each:
+Four submitted at 00:02 UTC, one hypothesis each. The fifth slot is kept for a same-day follow-up that
+combines what wins: the count resets at 00:00 UTC, so a slot kept back gives two rounds of learning a day.
 
 | Variant | Hypothesis |
 |---|---|
@@ -178,7 +179,7 @@ Submitted at 00:00 UTC, one hypothesis each:
 | `h12_flow5` | The same, with less open-loop motion between observations |
 | `h16_flow5_nohist` | Without the previous frames (16 steps old, not the 8 of training) each call encodes 2 images, not 4 |
 | `flow3` | 3 flow steps save about 60 ms more per call; the question is where action quality starts to drop |
-| `lead4_flow5` | lead4's gain (0.044 over v2) adds to flow5's |
+| `lead4_flow5` (built, held back) | lead4's gain (0.044 over v2) adds to flow5's; less likely once a call executes 12 or 16 steps |
 
 ## Lessons so far
 

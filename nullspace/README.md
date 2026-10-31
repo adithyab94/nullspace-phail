@@ -40,6 +40,10 @@ nebius profile create           # name phai, federation, tenant-<id>, project-<i
 | `molmobot-v5-flow3` | `sha256:f19a57b3f313a7248778f5e71dd66e9ebc963f6cbfa24eaadd789c1241b766ff` | 3 flow-matching steps |
 | `molmobot-v5-lead4-flow5` | `sha256:dc1e23943893b388a9a8db53842e290c12386e58429e92862c84492f146e31c8` | lead4 and 5 flow steps |
 | `molmobot-v5-h16-flow5-nohist` | `sha256:c4770d6a39ec24cf780d0696fbc18a46e3a3e17876b45f313630ebd3b7196702` | as h16-flow5, without previous frames |
+| `v6-h16-flow5-nohist-lead4` | `sha256:2a5ffd454afb00a998b52502cf681633ef670ad885a794154387799a4daf9ad5` | nohist, requests each chunk 4 steps early, drops 4 |
+| `v6-h16-flow5-nohist-lead6` | `sha256:67042a2210799b71da0fdc802c6b1a67f84ada9763a37a4548effc249d6480e0` | nohist, requests each chunk 6 steps early, drops 6 |
+| `v6-h16-flow3-nohist-lead4` | `sha256:55f98592239fc829f3470739f3269a8b4a449fa5010385981ca0381e36de2dcb` | as nohist-lead4, 3 flow steps |
+| `v6-h12-flow5-nohist` | `sha256:8ce67be9d78fb612be43679452d27ee8adaaca8aef4de29a9e884738186b3a49` | nohist, executes 12 steps |
 
 All are `docker.io/adibrao/nullspace-policy:<tag>`. Each scored submission's `result.json` and `policy.log`
 are in `nullspace/results/<submission id>-<image>/`. GR00T N1.7 DROID baseline:
@@ -108,9 +112,18 @@ it imports `platform_client` and reads the API key from the config file, without
 | `58c5eb8789d8012e` | `molmobot-v3-flow20` | 0.322 | 53 | 37 | 0 | 1 | 12 |
 | `7440b8a8e4299b51` | `molmobot-v3-replan4` | 0.203 | 41 | 12 | 0 | 1 | 11 |
 | `116fd788ff9b01fc` | `molmobot-v4-lead4` | 0.475 | 64 | 68 | 0 | 5 | 15 |
-| `5bef2a0664f702a5` | `molmobot-v4-flow5` | **0.531** | 71 | 82 | 0 | 2 | 15 |
+| `5bef2a0664f702a5` | `molmobot-v4-flow5` | 0.531 | 71 | 82 | 0 | 2 | 15 |
+| `1cbc7c49b42dde74` | `molmobot-v5-h16-flow5` | 0.534 | 68 | 83 | 2 | 4 | 14 |
+| `4ba1e704a4fae989` | `molmobot-v5-h12-flow5` | 0.534 | 69 | 82 | 1 | 2 | 17 |
+| `d7bdaecba1021ca` | `molmobot-v5-h16-flow5-nohist` | **0.600** | 77 | 87 | 3 | 6 | 19 |
+| `3333c9b7458b4f22` | `molmobot-v5-flow3` | 0.531 | 74 | 80 | 0 | 2 | 14 |
+| `5a7a7bb9f9832fce` | `molmobot-v5-lead4-flow5` | 0.566 | 76 | 87 | 1 | 2 | 15 |
 
-The leaderboard on 2026-10-30, evening: Null Space 3rd with 0.531 (tied with 2nd, who submitted earlier); the leader at 0.591.
+Per-family counts: `python3 nullspace/tools/families.py nullspace/results/*`. Fetch a finished run's files with
+`nullspace/tools/fetch_result.sh <submission id> <tag>`.
+
+The leaderboard on 2026-10-31, 21:40 UTC: **Null Space 1st with 0.600**; Lev Kozlov 0.591, Natural Intelligence
+0.5625, AastikRajan 0.494, Joki 0.453.
 
 ## What we know
 

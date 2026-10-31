@@ -181,6 +181,37 @@ combines what wins: the count resets at 00:00 UTC, so a slot kept back gives two
 | `flow3` | 3 flow steps save about 60 ms more per call; the question is where action quality starts to drop |
 | `lead4_flow5` (built, held back) | lead4's gain (0.044 over v2) adds to flow5's; less likely once a call executes 12 or 16 steps |
 
+### Day 3 results
+
+The overnight script died with the session (the scratchpad was wiped), so the four went in at 19:56 UTC and
+`lead4_flow5` took the fifth slot at 20:03. All five finished by 21:45.
+
+| Variant | Score | Call mean | What it showed |
+|---|---|---|---|
+| `h16_flow5_nohist` | **0.600** | 235 ms | Best by 0.07. 1st on the board |
+| `lead4_flow5` | 0.566 | 343 ms | lead4 adds to flow5, as it added to v2 |
+| `h16_flow5` | 0.534 | 332 ms | Executing all 16 steps alone does nothing |
+| `h12_flow5` | 0.534 | 346 ms | Same |
+| `flow3` | 0.531 | 282 ms | 50 ms less per call, no gain: flow5 is not the limit |
+
+**The history frames were the cost, not the chunk length.** `h16_flow5` and `h16_flow5_nohist` differ only in
+the previous frames. With them, a call encodes 4 images (832 prompt tokens), and at 16 steps per chunk those
+frames are 16 steps old, not the 8 the model was trained with. Without them, a call encodes 2 images (424
+tokens), takes 235 ms instead of 332, and the model sees no stale frames. The run gained in every family: pick
+77 (from 68), open 6 (4), close 19 (14).
+
+The arm now moves for 74% of a failed episode's horizon (v2: 34%), and waits 0.37 s per call. Successful
+episodes end after a median 7.7 s in every run: speed gives failing episodes more tries, not faster successes.
+The headroom left in speed is about a quarter of the time; past that, the score is the model's skill.
+
+A caution for every row: one run of 320 episodes has a binomial standard error of about 0.027, so two runs differ by
+less than 0.04 within noise. Only `nohist` (+0.066) is clearly real; lead4's +0.035 is probably real, because it
+showed up twice (v2 → lead4, flow5 → lead4_flow5).
+
+## Day 4 (1 Nov): lead on top of nohist
+
+The plan, the digests and the commands are in `nullspace/NEXT.md`. Nothing is submitted until it is reviewed.
+
 ## Lessons so far
 
 - **Pick the model trained on the eval's own world.** A stock model trained in the same simulator beat a
@@ -192,6 +223,8 @@ combines what wins: the count resets at 00:00 UTC, so a slot kept back gives two
 - **Read every rule page before the first experiment.** The concurrency and the GPU slice were in the rules
   from the start.
 - **Use the per-episode data.** The schedule counters turned a guess into a formula.
+- **Ablate one thing at a time, even when two changes look like one idea.** `h16` and `nohist` went in
+  together as "less compute per second of motion"; only the separate `h16_flow5` run showed which one worked.
 - **Check assumptions in the logs.** The camera order turned out to be per episode, not per run. A detector we
   almost skipped decides a third of the episodes.
 

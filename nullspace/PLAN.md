@@ -36,6 +36,8 @@ Rules that shape the plan:
 
 Goal: a top-5 Total by 15 Nov whose **best** submission generalises.
 
+0. **Done 31 Oct:** `h16_flow5_nohist` 0.600, 1st. Dropping the history frames was the gain, not the chunk
+   length. The arm moves 74% of the time. Next: lead on top of nohist, `nullspace/NEXT.md`.
 1. **Throughput** (31 Oct, 5 slots). Execute more of each chunk and compute less per call:
    `droid_h16_flow5`, `droid_h12_flow5`, `droid_h16_flow5_nohist` (images built, see `README.md`).
    Expected: the arm's moving share from 34% to 60–85%.

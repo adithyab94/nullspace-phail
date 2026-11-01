@@ -119,6 +119,10 @@ COMMANDS = {
     'droid_h16_flow5_nohist_lead6': serve.override(
         model=molmobot_model.override(num_flow_steps=5, frame_lag=0, skip_steps=6), pipeline=droid_h16_lead6
     ),
+    # Replans every 8 steps, as the upstream eval does, without the frames of the call before.
+    'droid_lead4_flow5_nohist': serve.override(
+        model=molmobot_model.override(num_flow_steps=5, frame_lag=0, skip_steps=4), pipeline=droid_lead4
+    ),
     'droid_h16_flow3_nohist_lead4': serve.override(
         model=molmobot_model.override(num_flow_steps=3, frame_lag=0, skip_steps=4), pipeline=droid_h16_lead4
     ),

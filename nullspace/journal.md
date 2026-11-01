@@ -233,6 +233,18 @@ count between the two runs. Every variant from 0.594 to 0.619 (nohist, lead4, le
 policy within noise. The settings are done: about 0.60–0.62 is MolmoBot-DROID's score on this board without
 training.
 
+## Day 5 (2 Nov): a different checkpoint, unattended
+
+Chans rose from 0.416 to 0.616 in a day, one episode behind us, with 13/30 on open against our 5/30. Their
+pick and pick-and-place are level with ours. No baseline opens more than 8/30, and AllenAI publishes no
+Franka open checkpoint, so they most likely trained on open demos.
+
+Settings have stopped moving our score, so the day tests the model. Comparing the two DROID checkpoints'
+training configs showed that MolmoBot-DROID is MolmoBot-Img-DROID fine-tuned to read two frames 8 steps
+apart, while our best settings send it one. Img-DROID was trained on exactly one frame. The team was away
+all day, so the five slots ran from a script with a health check after slot 1 and a fixed rule for slot 5
+(`NEXT.md`). Results: below, written on the Mac (`HANDOVER.md`).
+
 ## Lessons so far
 
 - **Pick the model trained on the eval's own world.** A stock model trained in the same simulator beat a

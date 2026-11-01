@@ -44,6 +44,9 @@ nebius profile create           # name phai, federation, tenant-<id>, project-<i
 | `v6-h16-flow5-nohist-lead6` | `sha256:67042a2210799b71da0fdc802c6b1a67f84ada9763a37a4548effc249d6480e0` | nohist, requests each chunk 6 steps early, drops 6 |
 | `v6-h16-flow3-nohist-lead4` | `sha256:55f98592239fc829f3470739f3269a8b4a449fa5010385981ca0381e36de2dcb` | as nohist-lead4, 3 flow steps |
 | `v6-h12-flow5-nohist` | `sha256:8ce67be9d78fb612be43679452d27ee8adaaca8aef4de29a9e884738186b3a49` | nohist, executes 12 steps |
+| `v7-img-h16-flow5-nohist-lead6` | `sha256:5b38555ad3fadb35126d4dc5df3555518de141619c2d1715f83405b621326227` | **MolmoBot-Img-DROID** weights (full recipe), lead6 |
+| `v7-img-h16-flow5-nohist-lead4` | `sha256:0c2799d94e585e31781eecc84f38b2c1b6385dc01bc55740a0445b4a9c2e0477` | Img-DROID, lead4 (patch on the above) |
+| `v7-img-lead4-flow5-nohist` | `sha256:d4e7882680cab7005a2d5c6368165fe559cc63877a885f8fc1249d58f1244750` | Img-DROID, executes 8 steps, lead4 |
 
 All are `docker.io/adibrao/nullspace-policy:<tag>`. Each scored submission's `result.json` and `policy.log`
 are in `nullspace/results/<submission id>-<image>/`. GR00T N1.7 DROID baseline:
@@ -62,6 +65,8 @@ docker buildx build --platform linux/amd64 --provenance=false --sbom=false \
     -t docker.io/adibrao/nullspace-policy:<new tag> --push .
 docker buildx imagetools inspect docker.io/adibrao/nullspace-policy:<new tag> | grep Digest
 ```
+
+The patch recipe takes `--build-arg BASE=<image@digest>` to layer onto another base, such as the Img-DROID image.
 
 A change to the dependencies or to the weights needs the full recipe, `docker/Dockerfile.serve-molmobot-droid`.
 It needs an amd64 machine with about 60 GB of disk: a Nebius VM, not the Mac.

@@ -54,3 +54,16 @@ positronic eval run --policy-image=docker.io/adibrao/nullspace-policy@sha256:c47
 - **Batching across episodes**: the queue part of the wait is now about 0.13 s per call (0.37 s idle minus 0.235 s compute).
   Lead covers more of it, with no new code.
 - **More flow steps**: flow3, flow5 and flow10 differ only through latency.
+
+## Results (1 Nov, 01:55 UTC) and the fifth slot
+
+lead6 0.619 (1st), lead4 0.597, flow3+lead4 0.594, h12 0.569. The scores have levelled off near 0.60.
+Everything except h12 is within one run's noise of nohist.
+
+Use the fifth slot to rerun lead6 unchanged. It is the cheapest way to learn the noise, which decides
+whether 2 Nov's five should chase small gains or go to the model's skill. Being the board's best, it is also
+the mid-season entry, so a second score for it is worth having.
+
+```bash
+positronic eval run --policy-image=docker.io/adibrao/nullspace-policy@sha256:67042a2210799b71da0fdc802c6b1a67f84ada9763a37a4548effc249d6480e0 --transaction-key=nullspace-v6-lead6-rerun-20261101
+```

@@ -115,15 +115,19 @@ it imports `platform_client` and reads the API key from the config file, without
 | `5bef2a0664f702a5` | `molmobot-v4-flow5` | 0.531 | 71 | 82 | 0 | 2 | 15 |
 | `1cbc7c49b42dde74` | `molmobot-v5-h16-flow5` | 0.534 | 68 | 83 | 2 | 4 | 14 |
 | `4ba1e704a4fae989` | `molmobot-v5-h12-flow5` | 0.534 | 69 | 82 | 1 | 2 | 17 |
-| `d7bdaecba1021ca` | `molmobot-v5-h16-flow5-nohist` | **0.600** | 77 | 87 | 3 | 6 | 19 |
+| `d7bdaecba1021ca` | `molmobot-v5-h16-flow5-nohist` | 0.600 | 77 | 87 | 3 | 6 | 19 |
 | `3333c9b7458b4f22` | `molmobot-v5-flow3` | 0.531 | 74 | 80 | 0 | 2 | 14 |
 | `5a7a7bb9f9832fce` | `molmobot-v5-lead4-flow5` | 0.566 | 76 | 87 | 1 | 2 | 15 |
+| `ae68dec5277c5b3` | `v6-h16-flow5-nohist-lead4` | 0.597 | 79 | 87 | 2 | 3 | 20 |
+| `25182f98aa1f9a2e` | `v6-h16-flow5-nohist-lead6` | **0.619** | 79 | 88 | 7 | 5 | 19 |
+| `627849afa3a6702f` | `v6-h16-flow3-nohist-lead4` | 0.594 | 82 | 85 | 3 | 3 | 17 |
+| `5d562a0221f19332` | `v6-h12-flow5-nohist` | 0.569 | 71 | 88 | 2 | 4 | 17 |
 
 Per-family counts: `python3 nullspace/tools/families.py nullspace/results/*`. Fetch a finished run's files with
 `nullspace/tools/fetch_result.sh <submission id> <tag>`.
 
-The leaderboard on 2026-10-31, 21:40 UTC: **Null Space 1st with 0.600**; Lev Kozlov 0.591, Natural Intelligence
-0.5625, AastikRajan 0.494, Joki 0.453.
+The leaderboard on 2026-11-01, 01:56 UTC: **Null Space 1st with 0.619**; Lev Kozlov 0.591, Natural Intelligence
+0.566, AastikRajan 0.559, Joki 0.453.
 
 ## What we know
 

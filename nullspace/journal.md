@@ -210,7 +210,22 @@ showed up twice (v2 → lead4, flow5 → lead4_flow5).
 
 ## Day 4 (1 Nov): lead on top of nohist
 
-The plan, the digests and the commands are in `nullspace/NEXT.md`. Nothing is submitted until it is reviewed.
+The plan, the digests and the commands are in `nullspace/NEXT.md`. Submitted at 00:01 UTC after review;
+all four finished by 01:55.
+
+| Variant | Score | Call mean |
+|---|---|---|
+| `h16_flow5_nohist_lead6` | **0.619** | 235 ms |
+| `h16_flow5_nohist_lead4` | 0.597 | 233 ms |
+| `h16_flow3_nohist_lead4` | 0.594 | 180 ms |
+| `h12_flow5_nohist` | 0.569 | 259 ms |
+
+The scores have levelled off. lead4 adds nothing to nohist (0.597 against 0.600). lead6 is 0.019 better,
+which is within one run's noise. flow3 saves 55 ms a call and changes nothing. h12 is 0.03 worse: more calls
+give no fresher plans. lead6 has the most next-to successes yet (7/16, against 0–3 before). That is 16
+episodes, so it is a hint, not a result.
+
+Speed no longer moves the score. What is left is the model's skill, and run-to-run noise.
 
 ## Lessons so far
 

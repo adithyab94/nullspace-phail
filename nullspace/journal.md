@@ -227,6 +227,12 @@ episodes, so it is a hint, not a result.
 
 Speed no longer moves the score. What is left is the model's skill, and run-to-run noise.
 
+**The noise, measured.** The same lead6 image, rerun unchanged (`728f2077a8f03db1`), scored 0.603 against
+0.619. Its next-to successes fell from 7 to 3, so that hint was noise. Of 194 tasks, 56 changed their success
+count between the two runs. Every variant from 0.594 to 0.619 (nohist, lead4, lead6, flow3+lead4) is the same
+policy within noise. The settings are done: about 0.60–0.62 is MolmoBot-DROID's score on this board without
+training.
+
 ## Lessons so far
 
 - **Pick the model trained on the eval's own world.** A stock model trained in the same simulator beat a

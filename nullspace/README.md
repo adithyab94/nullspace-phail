@@ -128,6 +128,11 @@ it imports `platform_client` and reads the API key from the config file, without
 | `627849afa3a6702f` | `v6-h16-flow3-nohist-lead4` | 0.594 | 82 | 85 | 3 | 3 | 17 |
 | `5d562a0221f19332` | `v6-h12-flow5-nohist` | 0.569 | 71 | 88 | 2 | 4 | 17 |
 | `728f2077a8f03db1` | `v6-h16-flow5-nohist-lead6` (rerun) | 0.603 | 81 | 87 | 3 | 5 | 17 |
+| `cf646db57fb3d76` | `v7-img-h16-flow5-nohist-lead6` (Img-DROID) | 0.584 | 82 | 84 | 1 | 4 | 16 |
+| `1c142769059d85b4` | `v6-h16-flow5-nohist-lead6` (rerun 2) | **0.625** | 86 | 90 | 3 | 4 | 17 |
+| `2409dd1e161c86b` | `molmobot-v5-h16-flow5-nohist` (rerun) | 0.597 | 85 | 87 | 1 | 2 | 16 |
+| `6bb5c83b1930b5a2` | `v6-h16-flow5-nohist-lead4` (rerun) | 0.613 | 75 | 93 | 3 | 4 | 21 |
+| `2735d2a09edd4190` | `v6-h16-flow5-nohist-lead6` (rerun 3) | running 2 Nov 02:40 UTC | | | | | |
 
 Per-family counts: `python3 nullspace/tools/families.py nullspace/results/*`. Fetch a finished run's files with
 `nullspace/tools/fetch_result.sh <submission id> <tag>`.

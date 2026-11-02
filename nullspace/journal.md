@@ -243,7 +243,28 @@ Settings have stopped moving our score, so the day tests the model. Comparing th
 training configs showed that MolmoBot-DROID is MolmoBot-Img-DROID fine-tuned to read two frames 8 steps
 apart, while our best settings send it one. Img-DROID was trained on exactly one frame. The team was away
 all day, so the five slots ran from a script with a health check after slot 1 and a fixed rule for slot 5
-(`NEXT.md`). Results: below, written on the Mac (`HANDOVER.md`).
+(`NEXT.md`).
+
+Results, scores out of 320 episodes:
+
+| Slot | Run | Model | Score | pick | pnp | next-to | open | close |
+|---|---|---|---|---|---|---|---|---|
+| 1 | `img-lead6` (`cf646db57fb3d76`) | Img-DROID | 0.584 | 82 | 84 | 1 | 4 | 16 |
+| 2 | `droid-lead6-rerun2` (`1c142769059d85b4`) | DROID | **0.625** | 86 | 90 | 3 | 4 | 17 |
+| 3 | `droid-nohist-rerun` (`2409dd1e161c86b`) | DROID | 0.597 | 85 | 87 | 1 | 2 | 16 |
+| 4 | `droid-lead4-rerun` (`6bb5c83b1930b5a2`) | DROID | 0.613 | 75 | 93 | 3 | 4 | 21 |
+| 5 | `droid-lead6-final` (`2735d2a09edd4190`) | DROID | running at 02:45 UTC; the Mac fetches it | | | | | |
+
+- **Img-DROID is not better.** 0.584 against the DROID lead6 mean of 0.616 (0.619, 0.603, 0.625), at the same
+  speed (235 ms a call). It loses a little on pick, pick-and-place and close; one run, but 1.5 noise widths
+  below. Two frames' training made the DROID weights better even when fed one frame. Decision: stay on
+  MolmoBot-DROID lead6 (`67042a22…`).
+- **The health check misfired.** Slot 1 started episodes at 00:10 and finished all 320 by 01:29, yet the
+  script read fewer than 10 done at 01:02 and sent slots 2-4 to the fallback (three DROID reruns). Probably the
+  status parse; not yet traced. The fallback was still useful: three more repeat runs.
+- **Noise, now measured.** lead6 three times: 0.619, 0.603, 0.625 (spread 0.022). nohist twice: 0.600, 0.597.
+  lead4 twice: 0.597, 0.613. All settings since 31 Oct sit at 0.60-0.625; only new skills (open, next-to) move
+  the score now.
 
 ## Lessons so far
 

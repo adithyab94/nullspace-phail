@@ -41,7 +41,7 @@ Goal: a top-5 Total by 15 Nov whose **best** submission generalises.
    1 Nov: lead6 0.619 (1st), rerun 0.603: noise about ±0.02, settings exhausted. 2 Nov: MolmoBot-Img-DROID
    0.584 against MolmoBot-DROID lead6 mean 0.616 (3 runs): **stay on DROID lead6** (`67042a22…`). From 3 Nov one slot a day, the Mac submits (`HANDOVER.md`).
    **Open/close fine-tune** is the trip's main work: MolmoSpaces has a scripted Franka open generator
-   (`FrankaOpenDataGenConfig`) and MolmoBot its trainer. Scope cameras, wording, GPU-hours and cost first.
+   (`FrankaOpenDataGenConfig`) and MolmoBot its trainer. Scope cameras, wording, GPU-hours and cost first. Budget ~$125 (Nebius) + Colab units; split in `HANDOVER.md`.
 1. **Throughput** (31 Oct, 5 slots). Execute more of each chunk and compute less per call:
    `droid_h16_flow5`, `droid_h12_flow5`, `droid_h16_flow5_nohist` (images built, see `README.md`).
    Expected: the arm's moving share from 34% to 60–85%.

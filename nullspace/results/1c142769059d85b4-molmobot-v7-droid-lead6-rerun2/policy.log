@@ -1,0 +1,1960 @@
+INFO:     10.80.0.16:39784 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:41698 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:41712 - "POST /api/v1/keepalive HTTP/1.1" 200 OK
+INFO:     10.80.0.16:34820 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:34338 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:34610 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:46348 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:55192 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:60622 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:60284 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:33638 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:51124 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:34734 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:60996 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:38838 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:60100 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:58358 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:52778 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:39998 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:40040 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:38510 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:56816 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:44266 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:54482 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:52656 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:34870 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:59508 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:37256 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:52308 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:58700 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:44068 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:34208 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:33504 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:45462 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:34686 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:58732 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:54102 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:60200 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:55150 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:58146 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:54768 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:40860 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:43528 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:34660 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:43056 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:34914 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:45786 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:35836 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:60540 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:50126 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:33594 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:39272 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:53830 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:50584 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:60586 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:39698 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:53840 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:53242 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:33098 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:35286 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:48626 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:41162 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:58700 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:48816 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:36502 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:32890 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:52446 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:47460 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:54648 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:51998 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:34928 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:52820 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:32968 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:51690 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:43828 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:57276 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:46224 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:38464 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:33982 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:35098 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:52616 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:44522 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:36814 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:58226 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:32824 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:51940 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:57440 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:43900 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:54138 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:37856 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:53246 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:55516 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:49986 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:38716 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:36386 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:52716 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:42256 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:43798 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:40912 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:45580 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:36744 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:39504 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:54340 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:44618 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:57358 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:48568 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:43838 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:52944 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:39460 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:47814 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:59674 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:41646 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:57210 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:47748 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:41004 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:39922 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:40714 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:40596 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:33278 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:33776 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:49066 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:39080 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:47734 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:44906 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:58272 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:37242 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:43272 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:52912 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:47112 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:56598 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:59888 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:35496 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:45738 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:37670 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:37684 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:52710 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:37296 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:39702 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:56364 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:37006 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:50288 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:33176 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:37600 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:54310 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:40734 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:44130 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:33916 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:51298 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:41246 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:45616 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:33680 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:39272 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:40136 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:48548 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:44390 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:37296 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:47924 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:38320 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:51960 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:47440 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:34982 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:33506 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:45958 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:35500 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:45938 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:58288 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:42676 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:50458 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:54474 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:43956 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:40430 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:59668 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:56794 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:57750 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:57510 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:44152 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:45450 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:41312 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:38342 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:58174 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:56974 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:47336 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:50678 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:53690 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:46462 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:50832 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:57316 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:44798 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:46268 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:50170 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:60566 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:59874 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:35848 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:33086 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:48900 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:37712 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:37790 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:36984 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:46258 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:47754 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:45714 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:35238 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:60290 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:59792 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:37024 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:58120 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:34622 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:56392 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:57998 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:60572 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:58396 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:51340 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:60858 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:33780 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:48950 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:41944 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:43500 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:38240 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:46742 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:42028 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:45810 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:36898 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:60316 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:54494 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:47666 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:35968 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:51622 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:52892 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:45252 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:56530 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:57720 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:34730 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:40350 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:33428 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:56828 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:35140 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:59362 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:48916 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:37278 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:39000 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:37854 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:54538 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:44302 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:49672 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:51608 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:42160 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:59652 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:43580 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:35302 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:40650 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:54802 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:41490 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:56594 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:57020 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:57848 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:58760 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:56116 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:36204 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:39816 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:40200 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:50420 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:45526 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:45322 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:53100 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:47520 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:57518 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:38362 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:58700 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:45700 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:33252 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:40356 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:56224 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:41814 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:48698 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:54776 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:47648 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:52486 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:44356 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:48226 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:41920 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:40444 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:44126 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:41582 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:42060 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:35854 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:54148 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:37072 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:47364 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:49186 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:60868 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:49862 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:33442 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:48116 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:59240 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:55062 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:53434 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:58874 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:39438 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:47448 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:34688 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:38558 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:46712 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:57690 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:57518 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:59878 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:38582 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:52290 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:49630 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:34116 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:33726 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:39130 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:35944 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:32922 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:58978 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:44080 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:47154 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:55040 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:53828 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:46926 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:50220 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:37800 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:60986 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:53284 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:40462 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:40686 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:35512 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:47874 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:40148 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:49100 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:47446 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:46730 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:48338 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:49524 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+INFO:     10.80.0.16:38704 - "POST /api/v1/keepalive HTTP/1.1" 401 Unauthorized
+01:11:06.805 [INFO] (server.py:45) Loading MolmoBot checkpoint /opt/molmobot-droid                                 
+01:11:15.416 [INFO] (inference_wrapper.py:102) Loading config from /opt/molmobot-droid/config.yaml                             
+01:11:16.113 [INFO] (inference_wrapper.py:123) Model config: action_horizon=16, action_dim=8, n_obs_steps=2, flow_steps=5, States mode: cross_attn
+01:11:16.113 [INFO] (inference_wrapper.py:128) Building model...                                                               
+01:11:17.476 [INFO] (tokenizer.py:130) Padding tokenizer with 267 tokens                                               
+01:11:17.909 [INFO] (checkpointer.py:102) Loading model state from unsharded checkpoint /opt/molmobot-droid...            
+01:11:23.795 [INFO] (checkpointer.py:112) Done in 5.9 seconds                                                             
+01:11:25.027 [INFO] (inference_wrapper.py:142) Model loaded successfully                                                       
+/opt/molmobot/olmo/data/video_loader.py:55: RuntimeWarning: Mean of empty slice.
+  return 1 / (self.timestamps[1:] - self.timestamps[:-1]).mean()
+/positronic/.venv/lib/python3.11/site-packages/numpy/_core/_methods.py:144: RuntimeWarning: invalid value encountered in scalar divide
+  ret = ret.dtype.type(ret / rcount)
+01:11:25.311 [INFO] (inference_wrapper.py:171) Built state preprocessor from checkpoint config                                 
+01:11:25.311 [INFO] (inference_wrapper.py:178) Built action postprocessor from checkpoint config                               
+01:11:25.311 [INFO] (inference_wrapper.py:179)   action_key: action                                                            
+01:11:25.311 [INFO] (inference_wrapper.py:180)   action_norm_mode: quantiles                                                   
+01:11:25.311 [INFO] (inference_wrapper.py:181)   repos with stats: ['synthmanip']                                              
+01:11:25.311 [INFO] (inference_wrapper.py:187)     synthmanip/observation.state/q01: len=8                                     
+01:11:25.311 [INFO] (inference_wrapper.py:187)     synthmanip/observation.state/q99: len=8                                     
+01:11:25.311 [INFO] (inference_wrapper.py:187)     synthmanip/action/q01: len=8                                                
+01:11:25.311 [INFO] (inference_wrapper.py:187)     synthmanip/action/q99: len=8                                                
+01:11:26.177 [INFO] (policy.py:147) Session db78934c3df34fee8859ff3adb3f38d2: left shoulder is view 0, scores [0.5124407 0.5124407]
+01:11:26.686 [INFO] (policy.py:176) Session db78934c3df34fee8859ff3adb3f38d2: 1 calls, inference mean 509 ms, max 509 ms
+INFO:     Started server process [1]
+INFO:     ('10.80.0.19', 47352) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:12:58.653 [INFO] (server.py:200) Connected to ('10.80.0.19', 47352)                                              
+INFO:     ('10.80.0.19', 47366) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:12:58.655 [INFO] (server.py:200) Connected to ('10.80.0.19', 47366)                                              
+INFO:     ('10.80.0.19', 47380) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:12:58.691 [INFO] (server.py:200) Connected to ('10.80.0.19', 47380)                                              
+INFO:     ('10.80.0.19', 47396) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:12:58.739 [INFO] (server.py:200) Connected to ('10.80.0.19', 47396)                                              
+01:12:58.894 [INFO] (policy.py:147) Session a87fc131728547acb19cbc78286122f4: left shoulder is view 1, scores [-20.416044  23.26524 ]
+/opt/molmobot/olmo/preprocessing/image_preprocessor.py:270: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /pytorch/torch/csrc/utils/tensor_numpy.cpp:203.)
+  image = torch.permute(torch.from_numpy(image), [2, 0, 1])
+INFO:     ('10.80.0.19', 47410) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:12:59.058 [INFO] (server.py:200) Connected to ('10.80.0.19', 47410)                                              
+01:12:59.145 [INFO] (policy.py:147) Session bb8fc3697b9e4f3faa3483d231ca3fb4: left shoulder is view 0, scores [11.074397 -8.276605]
+INFO:     ('10.80.0.19', 47426) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:12:59.171 [INFO] (server.py:200) Connected to ('10.80.0.19', 47426)                                              
+INFO:     ('10.80.0.19', 47436) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:12:59.227 [INFO] (server.py:200) Connected to ('10.80.0.19', 47436)                                              
+INFO:     ('10.80.0.19', 47442) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:12:59.268 [INFO] (server.py:200) Connected to ('10.80.0.19', 47442)                                              
+01:12:59.381 [INFO] (policy.py:147) Session 9d6da1b1d0494576b0c0d5e394eaeb78: left shoulder is view 0, scores [ 15.460086 -20.25711 ]
+01:12:59.616 [INFO] (policy.py:147) Session e12fdca3c80647e5abcff8518ae0d041: left shoulder is view 1, scores [-23.185507  28.340961]
+01:12:59.855 [INFO] (policy.py:147) Session 6e23dba8208d49819168840c114bb1e5: left shoulder is view 0, scores [ 24.882683 -16.015654]
+01:13:00.095 [INFO] (policy.py:147) Session 16cd98e7fe12472c89eabf1b69a6e19f: left shoulder is view 0, scores [ 21.260193 -15.42298 ]
+01:13:00.332 [INFO] (policy.py:147) Session a155bee47e104e98a72fe87e82808071: left shoulder is view 1, scores [-15.2460985  24.217388 ]
+INFO:     ('10.80.0.19', 47458) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:13:00.423 [INFO] (server.py:200) Connected to ('10.80.0.19', 47458)                                              
+01:13:00.576 [INFO] (policy.py:147) Session 3f45e909632d464bbf23c14d0afb7da9: left shoulder is view 1, scores [-13.954549  13.842139]
+01:13:00.817 [INFO] (policy.py:147) Session 5aa6db91cc3d497ea8647354efb38f36: left shoulder is view 1, scores [-15.694138  15.87534 ]
+INFO:     ('10.80.0.19', 47474) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:13:01.729 [INFO] (server.py:200) Connected to ('10.80.0.19', 47474)                                              
+01:13:01.768 [INFO] (policy.py:147) Session 1170b9671857421e98ed154118aa23ce: left shoulder is view 1, scores [-15.590041  19.626421]
+INFO:     ('10.80.0.19', 56806) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:13:02.585 [INFO] (server.py:200) Connected to ('10.80.0.19', 56806)                                              
+01:13:02.631 [INFO] (policy.py:147) Session 539b699c260244459fb77f65e7a5d904: left shoulder is view 0, scores [ 21.562117 -13.414011]
+01:13:06.825 [INFO] (policy.py:176) Session 9d6da1b1d0494576b0c0d5e394eaeb78: 4 calls, inference mean 233 ms, max 240 ms
+01:13:07.649 [INFO] (policy.py:176) Session e12fdca3c80647e5abcff8518ae0d041: 4 calls, inference mean 232 ms, max 235 ms
+INFO:     ('10.80.0.19', 56812) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:13:10.145 [INFO] (server.py:200) Connected to ('10.80.0.19', 56812)                                              
+01:13:10.336 [INFO] (policy.py:147) Session 65abd0f027e14dc1a333109a96f29f83: left shoulder is view 1, scores [-10.289193  20.754509]
+INFO:     ('10.80.0.19', 60670) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:13:12.570 [INFO] (server.py:200) Connected to ('10.80.0.19', 60670)                                              
+INFO:     ('10.80.0.19', 60676) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:13:12.844 [INFO] (server.py:200) Connected to ('10.80.0.19', 60676)                                              
+01:13:13.298 [INFO] (policy.py:147) Session 4b96cf62e87d4cd4bcfaa561482752b9: left shoulder is view 0, scores [ 19.558207 -21.39887 ]
+01:13:14.005 [INFO] (policy.py:147) Session 8984aa5c0af24c70b0a0ae1b77e7910e: left shoulder is view 1, scores [-20.132957  17.394506]
+01:13:14.252 [INFO] (policy.py:176) Session 16cd98e7fe12472c89eabf1b69a6e19f: 6 calls, inference mean 233 ms, max 233 ms
+INFO:     ('10.80.0.19', 60682) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:13:20.205 [INFO] (server.py:200) Connected to ('10.80.0.19', 60682)                                              
+01:13:20.529 [INFO] (policy.py:147) Session fc1a77e783fa48dc8965abc88dc11a55: left shoulder is view 0, scores [ 17.757164 -13.430427]
+01:13:29.748 [INFO] (policy.py:176) Session 6e23dba8208d49819168840c114bb1e5: 10 calls, inference mean 236 ms, max 240 ms
+INFO:     ('10.80.0.19', 48464) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:13:35.374 [INFO] (server.py:200) Connected to ('10.80.0.19', 48464)                                              
+01:13:35.835 [INFO] (policy.py:147) Session e3bbedad93cc4c318473a3d3f09a6ec2: left shoulder is view 0, scores [11.413841  -7.0449347]
+01:13:36.780 [INFO] (policy.py:176) Session a155bee47e104e98a72fe87e82808071: 11 calls, inference mean 235 ms, max 240 ms
+INFO:     ('10.80.0.19', 34850) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:13:45.328 [INFO] (server.py:200) Connected to ('10.80.0.19', 34850)                                              
+01:13:45.737 [INFO] (policy.py:147) Session f5cc2428a31c4630886a3487eb3b2e79: left shoulder is view 1, scores [-13.351025  10.060298]
+01:13:56.574 [INFO] (policy.py:176) Session a87fc131728547acb19cbc78286122f4: 25 calls, inference mean 235 ms, max 250 ms
+INFO:     ('10.80.0.19', 48138) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:13:59.730 [INFO] (server.py:200) Connected to ('10.80.0.19', 48138)                                              
+01:14:00.118 [INFO] (policy.py:147) Session 2eb7dc9688854c65b7b68136475dc522: left shoulder is view 1, scores [-18.204163  10.978733]
+01:14:02.734 [INFO] (policy.py:176) Session fc1a77e783fa48dc8965abc88dc11a55: 11 calls, inference mean 235 ms, max 240 ms
+01:14:04.691 [INFO] (policy.py:176) Session 8984aa5c0af24c70b0a0ae1b77e7910e: 16 calls, inference mean 236 ms, max 245 ms
+01:14:08.049 [INFO] (policy.py:176) Session 3f45e909632d464bbf23c14d0afb7da9: 13 calls, inference mean 236 ms, max 254 ms
+INFO:     ('10.80.0.19', 41980) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:14:08.126 [INFO] (server.py:200) Connected to ('10.80.0.19', 41980)                                              
+01:14:08.524 [INFO] (policy.py:147) Session 3ca17d2de55a45d5b932a9458c55fdc9: left shoulder is view 0, scores [ 21.084309 -12.181036]
+01:14:13.404 [INFO] (policy.py:176) Session e3bbedad93cc4c318473a3d3f09a6ec2: 14 calls, inference mean 234 ms, max 243 ms
+INFO:     ('10.80.0.19', 37988) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:14:17.707 [INFO] (server.py:200) Connected to ('10.80.0.19', 37988)                                              
+01:14:17.733 [INFO] (policy.py:147) Session 869e283dd2ae4f9281a77ce6fcab9fdc: left shoulder is view 0, scores [ 11.624475 -13.026759]
+01:14:20.405 [INFO] (policy.py:176) Session 1170b9671857421e98ed154118aa23ce: 38 calls, inference mean 233 ms, max 246 ms
+INFO:     ('10.80.0.19', 39536) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:14:24.357 [INFO] (server.py:200) Connected to ('10.80.0.19', 39536)                                              
+01:14:24.457 [INFO] (policy.py:147) Session 55c357ad70d347d1b604e64d024ecbca: left shoulder is view 1, scores [-7.9091496 16.962559 ]
+INFO:     ('10.80.0.19', 39548) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:14:25.028 [INFO] (server.py:200) Connected to ('10.80.0.19', 39548)                                              
+01:14:25.050 [INFO] (policy.py:147) Session c84000cbf75541cdaf15b3b013178297: left shoulder is view 1, scores [-15.033215  15.900712]
+01:14:25.266 [INFO] (policy.py:176) Session bb8fc3697b9e4f3faa3483d231ca3fb4: 15 calls, inference mean 236 ms, max 264 ms
+01:14:27.709 [INFO] (policy.py:176) Session 3ca17d2de55a45d5b932a9458c55fdc9: 8 calls, inference mean 226 ms, max 248 ms
+01:14:28.285 [INFO] (policy.py:176) Session 539b699c260244459fb77f65e7a5d904: 33 calls, inference mean 232 ms, max 261 ms
+INFO:     ('10.80.0.19', 39558) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:14:29.652 [INFO] (server.py:200) Connected to ('10.80.0.19', 39558)                                              
+01:14:29.703 [INFO] (policy.py:147) Session dd3b9cc917a54fda9766818560415023: left shoulder is view 0, scores [ 15.037395 -19.561958]
+INFO:     ('10.80.0.19', 39570) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:14:30.419 [INFO] (server.py:200) Connected to ('10.80.0.19', 39570)                                              
+01:14:30.654 [INFO] (policy.py:147) Session fbb8f6bd5c8341c4a973ea474b5857b5: left shoulder is view 1, scores [-11.808579  17.103678]
+01:14:32.997 [INFO] (policy.py:176) Session dd3b9cc917a54fda9766818560415023: 2 calls, inference mean 214 ms, max 214 ms
+INFO:     ('10.80.0.19', 53606) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:14:33.554 [INFO] (server.py:200) Connected to ('10.80.0.19', 53606)                                              
+01:14:33.575 [INFO] (policy.py:147) Session 87ca470b16b548c895d7c2e574586dbd: left shoulder is view 0, scores [  9.484727 -10.588373]
+INFO:     ('10.80.0.19', 53614) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:14:33.828 [INFO] (server.py:200) Connected to ('10.80.0.19', 53614)                                              
+01:14:34.008 [INFO] (policy.py:147) Session c9af5650622747eda8e7742e923403e7: left shoulder is view 0, scores [ 22.38382  -10.960952]
+01:14:38.974 [INFO] (policy.py:176) Session 65abd0f027e14dc1a333109a96f29f83: 26 calls, inference mean 229 ms, max 243 ms
+INFO:     ('10.80.0.19', 53618) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:14:41.280 [INFO] (server.py:200) Connected to ('10.80.0.19', 53618)                                              
+01:14:41.303 [INFO] (policy.py:147) Session d144e222c3294e85ad951c6ac3aa2811: left shoulder is view 0, scores [ 12.525482 -16.14244 ]
+INFO:     ('10.80.0.19', 58688) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:14:44.411 [INFO] (server.py:200) Connected to ('10.80.0.19', 58688)                                              
+01:14:44.733 [INFO] (policy.py:147) Session a2a17c1df4d24aa28c5c248c0c5bc305: left shoulder is view 1, scores [-13.677842  13.297137]
+01:15:05.938 [INFO] (policy.py:176) Session fbb8f6bd5c8341c4a973ea474b5857b5: 6 calls, inference mean 232 ms, max 253 ms
+INFO:     ('10.80.0.19', 34746) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:15:13.788 [INFO] (server.py:200) Connected to ('10.80.0.19', 34746)                                              
+01:15:13.987 [INFO] (policy.py:147) Session 7345227382464b8392ad1c95cf62be81: left shoulder is view 1, scores [-10.80114    7.357656]
+01:15:46.181 [INFO] (policy.py:176) Session 869e283dd2ae4f9281a77ce6fcab9fdc: 19 calls, inference mean 224 ms, max 240 ms
+INFO:     ('10.80.0.19', 33384) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:15:48.891 [INFO] (server.py:200) Connected to ('10.80.0.19', 33384)                                              
+01:15:48.910 [INFO] (policy.py:147) Session 2ff43da2d2794eb5a75381810b5c4caa: left shoulder is view 0, scores [ 18.863731 -16.905912]
+01:15:50.335 [INFO] (policy.py:176) Session c84000cbf75541cdaf15b3b013178297: 38 calls, inference mean 223 ms, max 258 ms
+01:15:51.979 [INFO] (policy.py:176) Session 87ca470b16b548c895d7c2e574586dbd: 19 calls, inference mean 228 ms, max 259 ms
+01:15:55.196 [INFO] (policy.py:176) Session 5aa6db91cc3d497ea8647354efb38f36: 30 calls, inference mean 231 ms, max 250 ms
+INFO:     ('10.80.0.19', 37168) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:15:57.136 [INFO] (server.py:200) Connected to ('10.80.0.19', 37168)                                              
+01:15:57.157 [INFO] (policy.py:147) Session a98f26362d2448248fb5aeeab472bb9a: left shoulder is view 0, scores [ 15.930054 -12.472215]
+01:15:58.096 [INFO] (policy.py:176) Session 2ff43da2d2794eb5a75381810b5c4caa: 8 calls, inference mean 234 ms, max 241 ms
+INFO:     ('10.80.0.19', 37180) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:15:58.252 [INFO] (server.py:200) Connected to ('10.80.0.19', 37180)                                              
+01:15:58.580 [INFO] (policy.py:147) Session 349c9241d0fa482e916f026f25be350f: left shoulder is view 1, scores [-15.928302  14.479828]
+INFO:     ('10.80.0.19', 37186) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:16:01.760 [INFO] (server.py:200) Connected to ('10.80.0.19', 37186)                                              
+01:16:01.900 [INFO] (policy.py:176) Session a2a17c1df4d24aa28c5c248c0c5bc305: 15 calls, inference mean 229 ms, max 245 ms
+01:16:01.905 [INFO] (policy.py:147) Session e931d5221d424441b28efa325354de3c: left shoulder is view 0, scores [15.0695505 -9.399226 ]
+01:16:04.153 [INFO] (policy.py:176) Session d144e222c3294e85ad951c6ac3aa2811: 39 calls, inference mean 228 ms, max 260 ms
+INFO:     ('10.80.0.19', 35300) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:16:04.252 [INFO] (server.py:200) Connected to ('10.80.0.19', 35300)                                              
+01:16:04.630 [INFO] (policy.py:147) Session 1b243c666dda407eb98897f36aca35af: left shoulder is view 1, scores [-11.618888  16.652607]
+INFO:     ('10.80.0.19', 35310) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:16:05.682 [INFO] (server.py:200) Connected to ('10.80.0.19', 35310)                                              
+01:16:05.897 [INFO] (policy.py:147) Session 9262260ba94f43909480680494fda6a3: left shoulder is view 1, scores [-16.879837  14.000292]
+01:16:10.254 [INFO] (policy.py:176) Session f5cc2428a31c4630886a3487eb3b2e79: 29 calls, inference mean 229 ms, max 255 ms
+01:16:12.447 [INFO] (policy.py:176) Session c9af5650622747eda8e7742e923403e7: 36 calls, inference mean 229 ms, max 260 ms
+01:16:12.448 [INFO] (policy.py:176) Session 9262260ba94f43909480680494fda6a3: 5 calls, inference mean 234 ms, max 236 ms
+INFO:     ('10.80.0.19', 48822) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:16:13.161 [INFO] (server.py:200) Connected to ('10.80.0.19', 48822)                                              
+01:16:13.203 [INFO] (policy.py:147) Session 472175b67c2d40c2bd240c3bbb318517: left shoulder is view 1, scores [-18.34791   22.273975]
+INFO:     ('10.80.0.19', 48832) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:16:14.244 [INFO] (server.py:200) Connected to ('10.80.0.19', 48832)                                              
+01:16:14.977 [INFO] (policy.py:147) Session 3aafd40840854c40a55cbd4a7dc20c9f: left shoulder is view 0, scores [ 19.919271 -18.234772]
+INFO:     ('10.80.0.19', 48838) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:16:16.325 [INFO] (server.py:200) Connected to ('10.80.0.19', 48838)                                              
+INFO:     ('10.80.0.19', 48848) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:16:16.466 [INFO] (server.py:200) Connected to ('10.80.0.19', 48848)                                              
+01:16:16.624 [INFO] (policy.py:147) Session e7402c3fef2144c0b88834ebf2b8fe11: left shoulder is view 1, scores [-19.4371    12.103973]
+01:16:17.141 [INFO] (policy.py:147) Session 23dda000e0d14339a9a9724fc1901ba2: left shoulder is view 0, scores [ 27.013615 -18.78878 ]
+01:16:18.249 [INFO] (policy.py:176) Session 55c357ad70d347d1b604e64d024ecbca: 26 calls, inference mean 228 ms, max 257 ms
+01:16:25.454 [INFO] (policy.py:176) Session 472175b67c2d40c2bd240c3bbb318517: 9 calls, inference mean 245 ms, max 258 ms
+01:16:26.779 [INFO] (policy.py:176) Session 23dda000e0d14339a9a9724fc1901ba2: 7 calls, inference mean 251 ms, max 265 ms
+01:16:29.206 [INFO] (policy.py:176) Session 3aafd40840854c40a55cbd4a7dc20c9f: 5 calls, inference mean 244 ms, max 261 ms
+INFO:     ('10.80.0.19', 38182) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:16:29.385 [INFO] (server.py:200) Connected to ('10.80.0.19', 38182)                                              
+01:16:29.409 [INFO] (policy.py:147) Session f3719a3b6de8480a8949ec1d7128cbde: left shoulder is view 1, scores [-9.721265 23.84784 ]
+01:16:29.676 [INFO] (policy.py:176) Session 2eb7dc9688854c65b7b68136475dc522: 42 calls, inference mean 231 ms, max 275 ms
+INFO:     ('10.80.0.19', 38194) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:16:29.902 [INFO] (server.py:200) Connected to ('10.80.0.19', 38194)                                              
+01:16:29.927 [INFO] (policy.py:147) Session d4b2634123c2466f9bfc81e166b7cd9a: left shoulder is view 1, scores [-9.453102 11.490156]
+01:16:30.205 [INFO] (policy.py:176) Session a98f26362d2448248fb5aeeab472bb9a: 15 calls, inference mean 256 ms, max 438 ms
+INFO:     ('10.80.0.19', 43914) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:16:32.962 [INFO] (server.py:200) Connected to ('10.80.0.19', 43914)                                              
+01:16:33.212 [INFO] (policy.py:147) Session 8f73ebd33a1f42a69a08ff9a6c342be9: left shoulder is view 0, scores [  8.048908 -19.463404]
+INFO:     ('10.80.0.19', 43930) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:16:36.643 [INFO] (server.py:200) Connected to ('10.80.0.19', 43930)                                              
+01:16:36.687 [INFO] (policy.py:147) Session 7c8b21566c7e45d39b205566110d09a9: left shoulder is view 0, scores [ 17.430037 -15.942033]
+INFO:     ('10.80.0.19', 43932) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:16:36.938 [INFO] (server.py:200) Connected to ('10.80.0.19', 43932)                                              
+01:16:37.637 [INFO] (policy.py:147) Session b6bf9e1dfc144fd88ad728d270309566: left shoulder is view 0, scores [ 23.0602   -21.111412]
+INFO:     ('10.80.0.19', 43936) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:16:38.785 [INFO] (server.py:200) Connected to ('10.80.0.19', 43936)                                              
+01:16:38.812 [INFO] (policy.py:147) Session 84bf49caf49445c9b2d4b05a00793c08: left shoulder is view 1, scores [-17.032757  18.696613]
+01:16:57.413 [INFO] (policy.py:176) Session e7402c3fef2144c0b88834ebf2b8fe11: 15 calls, inference mean 239 ms, max 263 ms
+01:16:58.544 [INFO] (policy.py:176) Session 84bf49caf49445c9b2d4b05a00793c08: 6 calls, inference mean 243 ms, max 251 ms
+INFO:     ('10.80.0.19', 55970) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:17:02.791 [INFO] (server.py:200) Connected to ('10.80.0.19', 55970)                                              
+01:17:02.854 [INFO] (policy.py:147) Session 77f3f76d0fb84659b859f16e5b469f73: left shoulder is view 1, scores [-13.500566  22.231827]
+01:17:05.666 [INFO] (policy.py:176) Session 7345227382464b8392ad1c95cf62be81: 20 calls, inference mean 233 ms, max 257 ms
+INFO:     ('10.80.0.19', 55972) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:17:06.812 [INFO] (server.py:200) Connected to ('10.80.0.19', 55972)                                              
+01:17:06.832 [INFO] (policy.py:147) Session 1b0044d7a15145e69e5fbfdd8bbc9ba0: left shoulder is view 1, scores [-12.068208  22.12086 ]
+01:17:13.100 [INFO] (policy.py:176) Session f3719a3b6de8480a8949ec1d7128cbde: 13 calls, inference mean 241 ms, max 265 ms
+INFO:     ('10.80.0.19', 54384) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:17:13.243 [INFO] (server.py:200) Connected to ('10.80.0.19', 54384)                                              
+01:17:13.264 [INFO] (policy.py:147) Session 3c6a82ec729b4bea978328cc161cfe91: left shoulder is view 1, scores [-10.403314  12.899711]
+INFO:     ('10.80.0.19', 54388) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:17:16.201 [INFO] (server.py:200) Connected to ('10.80.0.19', 54388)                                              
+01:17:16.219 [INFO] (policy.py:147) Session 1d8f93071d894ac79bd2d8d5a6ad3682: left shoulder is view 1, scores [-10.950446  15.36526 ]
+01:17:31.855 [INFO] (policy.py:176) Session 77f3f76d0fb84659b859f16e5b469f73: 11 calls, inference mean 234 ms, max 242 ms
+INFO:     ('10.80.0.19', 41860) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:17:36.554 [INFO] (server.py:200) Connected to ('10.80.0.19', 41860)                                              
+01:17:36.915 [INFO] (policy.py:147) Session 7ee7c8647c304306b14820cd4e2f0d43: left shoulder is view 1, scores [-18.961994  14.370673]
+01:17:51.743 [INFO] (policy.py:176) Session 349c9241d0fa482e916f026f25be350f: 35 calls, inference mean 237 ms, max 257 ms
+INFO:     ('10.80.0.19', 38696) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:17:55.983 [INFO] (server.py:200) Connected to ('10.80.0.19', 38696)                                              
+01:17:56.193 [INFO] (policy.py:147) Session c0404155d2304e6d8a9999ee019b9954: left shoulder is view 1, scores [-20.139488  15.058903]
+01:18:03.841 [INFO] (policy.py:176) Session c0404155d2304e6d8a9999ee019b9954: 6 calls, inference mean 238 ms, max 241 ms
+01:18:04.393 [INFO] (policy.py:176) Session 1d8f93071d894ac79bd2d8d5a6ad3682: 25 calls, inference mean 237 ms, max 243 ms
+01:18:05.785 [INFO] (policy.py:176) Session 7ee7c8647c304306b14820cd4e2f0d43: 10 calls, inference mean 236 ms, max 242 ms
+INFO:     ('10.80.0.19', 35902) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:18:08.092 [INFO] (server.py:200) Connected to ('10.80.0.19', 35902)                                              
+01:18:08.116 [INFO] (policy.py:147) Session d90e53ddc3ba42e8a48b61ac159d71cd: left shoulder is view 1, scores [-15.327495   12.5851145]
+INFO:     ('10.80.0.19', 35918) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:18:10.430 [INFO] (server.py:200) Connected to ('10.80.0.19', 35918)                                              
+01:18:10.502 [INFO] (policy.py:147) Session 2c68a09912e248bea5fb6e5af3328613: left shoulder is view 1, scores [-17.381763  12.664861]
+INFO:     ('10.80.0.19', 59854) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:18:12.833 [INFO] (server.py:200) Connected to ('10.80.0.19', 59854)                                              
+01:18:12.917 [INFO] (policy.py:147) Session 620864589c0842248369d16ddf090011: left shoulder is view 1, scores [-16.223755  15.770148]
+01:18:25.437 [INFO] (policy.py:176) Session 1b0044d7a15145e69e5fbfdd8bbc9ba0: 27 calls, inference mean 236 ms, max 243 ms
+01:18:30.071 [INFO] (policy.py:176) Session e931d5221d424441b28efa325354de3c: 41 calls, inference mean 239 ms, max 263 ms
+INFO:     ('10.80.0.19', 36964) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:18:33.435 [INFO] (server.py:200) Connected to ('10.80.0.19', 36964)                                              
+01:18:33.546 [INFO] (policy.py:147) Session 41100d118a024eea952dd9005ec30140: left shoulder is view 1, scores [-7.847323 16.661785]
+INFO:     ('10.80.0.19', 36980) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:18:34.125 [INFO] (server.py:200) Connected to ('10.80.0.19', 36980)                                              
+01:18:34.141 [INFO] (policy.py:147) Session ee3d2891f95c4419bf4a86e013ed224a: left shoulder is view 0, scores [ 18.383816 -19.126286]
+01:18:42.342 [INFO] (policy.py:176) Session b6bf9e1dfc144fd88ad728d270309566: 37 calls, inference mean 236 ms, max 244 ms
+INFO:     ('10.80.0.19', 38078) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:18:47.126 [INFO] (server.py:200) Connected to ('10.80.0.19', 38078)                                              
+01:18:47.146 [INFO] (policy.py:147) Session 3a1c50931f344c158448e63ee46287fb: left shoulder is view 0, scores [ 21.442968 -19.741898]
+01:18:54.761 [INFO] (policy.py:176) Session 3a1c50931f344c158448e63ee46287fb: 5 calls, inference mean 236 ms, max 243 ms
+INFO:     ('10.80.0.19', 48718) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:18:59.168 [INFO] (server.py:200) Connected to ('10.80.0.19', 48718)                                              
+01:18:59.188 [INFO] (policy.py:147) Session f31fb21b989845bc8c73eee2faaa5953: left shoulder is view 0, scores [ 14.431434 -11.995441]
+01:19:06.081 [INFO] (policy.py:176) Session 2c68a09912e248bea5fb6e5af3328613: 14 calls, inference mean 235 ms, max 246 ms
+INFO:     ('10.80.0.19', 59124) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:19:09.733 [INFO] (server.py:200) Connected to ('10.80.0.19', 59124)                                              
+01:19:09.959 [INFO] (policy.py:147) Session fc2e6e98d47e4a30998f550f6425f2bc: left shoulder is view 1, scores [-20.08759   18.341162]
+01:19:28.644 [INFO] (policy.py:176) Session ee3d2891f95c4419bf4a86e013ed224a: 26 calls, inference mean 237 ms, max 266 ms
+INFO:     ('10.80.0.19', 47946) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:19:31.395 [INFO] (server.py:200) Connected to ('10.80.0.19', 47946)                                              
+01:19:31.527 [INFO] (policy.py:147) Session 4932b68ea77748948670f27f4b8d17a9: left shoulder is view 0, scores [ 15.174247 -12.091775]
+01:19:38.156 [INFO] (policy.py:176) Session 3c6a82ec729b4bea978328cc161cfe91: 29 calls, inference mean 237 ms, max 262 ms
+INFO:     ('10.80.0.19', 52228) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:19:44.535 [INFO] (server.py:200) Connected to ('10.80.0.19', 52228)                                              
+01:19:44.754 [INFO] (policy.py:147) Session aa1a43ca7fe6483a801efb1343ba0a88: left shoulder is view 1, scores [-20.545986  19.094435]
+01:20:11.004 [INFO] (policy.py:176) Session 620864589c0842248369d16ddf090011: 19 calls, inference mean 238 ms, max 251 ms
+INFO:     ('10.80.0.19', 54558) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:20:16.820 [INFO] (server.py:200) Connected to ('10.80.0.19', 54558)                                              
+01:20:17.017 [INFO] (policy.py:147) Session 92405e66422e40dcab02dbba7fd1e19e: left shoulder is view 1, scores [-16.135355  12.407959]
+01:20:19.043 [INFO] (policy.py:176) Session fc2e6e98d47e4a30998f550f6425f2bc: 42 calls, inference mean 242 ms, max 266 ms
+01:20:24.765 [INFO] (policy.py:176) Session 4932b68ea77748948670f27f4b8d17a9: 17 calls, inference mean 239 ms, max 258 ms
+INFO:     ('10.80.0.19', 51080) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:20:26.476 [INFO] (server.py:200) Connected to ('10.80.0.19', 51080)                                              
+01:20:26.496 [INFO] (policy.py:147) Session ac6d293a0a384d75bd60ed7182456955: left shoulder is view 1, scores [-20.422209  19.7447  ]
+01:20:29.028 [INFO] (policy.py:176) Session 92405e66422e40dcab02dbba7fd1e19e: 5 calls, inference mean 234 ms, max 238 ms
+INFO:     ('10.80.0.19', 51090) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:20:29.146 [INFO] (server.py:200) Connected to ('10.80.0.19', 51090)                                              
+01:20:29.292 [INFO] (policy.py:147) Session 3f83b03fc4a84c34be948fcbd5d0e588: left shoulder is view 0, scores [ 18.292053 -21.092083]
+INFO:     ('10.80.0.19', 39682) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:20:34.270 [INFO] (server.py:200) Connected to ('10.80.0.19', 39682)                                              
+01:20:34.293 [INFO] (policy.py:147) Session 32514e3f8c8148a08f3e92f848bafc04: left shoulder is view 1, scores [-9.275444 21.438623]
+01:20:35.064 [INFO] (policy.py:176) Session 3f83b03fc4a84c34be948fcbd5d0e588: 4 calls, inference mean 251 ms, max 258 ms
+INFO:     ('10.80.0.19', 39696) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:20:38.648 [INFO] (server.py:200) Connected to ('10.80.0.19', 39696)                                              
+01:20:38.669 [INFO] (policy.py:147) Session 869ccfd3b0804f2099a1254ea2e42a57: left shoulder is view 0, scores [ 11.840495  -14.3314295]
+01:20:41.648 [INFO] (policy.py:176) Session 7c8b21566c7e45d39b205566110d09a9: 60 calls, inference mean 239 ms, max 266 ms
+INFO:     ('10.80.0.19', 53550) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:20:47.099 [INFO] (server.py:200) Connected to ('10.80.0.19', 53550)                                              
+01:20:47.121 [INFO] (policy.py:147) Session fc31da7d3afc4196820f809a6c6e85bb: left shoulder is view 0, scores [ 22.802643 -21.054604]
+01:21:23.491 [INFO] (policy.py:176) Session 4b96cf62e87d4cd4bcfaa561482752b9: 56 calls, inference mean 237 ms, max 257 ms
+01:21:24.760 [INFO] (policy.py:176) Session fc31da7d3afc4196820f809a6c6e85bb: 18 calls, inference mean 241 ms, max 269 ms
+INFO:     ('10.80.0.19', 47288) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:21:29.018 [INFO] (server.py:200) Connected to ('10.80.0.19', 47288)                                              
+01:21:29.041 [INFO] (policy.py:147) Session df5611c2e2de4c8b8e438ff4b1f17b9f: left shoulder is view 0, scores [ 17.450874 -14.719832]
+INFO:     ('10.80.0.19', 47296) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:21:29.398 [INFO] (server.py:200) Connected to ('10.80.0.19', 47296)                                              
+01:21:29.509 [INFO] (policy.py:147) Session fa0654043872490bbadf55a394ae8b3b: left shoulder is view 0, scores [ 30.09504  -15.755706]
+01:21:48.572 [INFO] (policy.py:176) Session aa1a43ca7fe6483a801efb1343ba0a88: 42 calls, inference mean 239 ms, max 264 ms
+01:21:52.705 [INFO] (policy.py:176) Session f31fb21b989845bc8c73eee2faaa5953: 60 calls, inference mean 241 ms, max 264 ms
+INFO:     ('10.80.0.19', 54468) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:21:55.651 [INFO] (server.py:200) Connected to ('10.80.0.19', 54468)                                              
+01:21:55.672 [INFO] (policy.py:147) Session 73cd724a9aea4d0e8efeb9c164a1f7f7: left shoulder is view 1, scores [-18.701052  13.488792]
+INFO:     ('10.80.0.19', 54472) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:21:59.247 [INFO] (server.py:200) Connected to ('10.80.0.19', 54472)                                              
+01:21:59.269 [INFO] (policy.py:147) Session a2ecde46f31e499887a262ce45289d63: left shoulder is view 0, scores [12.334834  -7.6248527]
+01:22:05.834 [INFO] (policy.py:176) Session 73cd724a9aea4d0e8efeb9c164a1f7f7: 6 calls, inference mean 236 ms, max 242 ms
+01:22:09.867 [INFO] (policy.py:176) Session df5611c2e2de4c8b8e438ff4b1f17b9f: 17 calls, inference mean 236 ms, max 246 ms
+INFO:     ('10.80.0.19', 48750) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:22:14.303 [INFO] (server.py:200) Connected to ('10.80.0.19', 48750)                                              
+01:22:14.324 [INFO] (policy.py:147) Session a2c8ed53aeba4ef3abeebfeb19307f25: left shoulder is view 1, scores [-15.068007  19.326097]
+INFO:     ('10.80.0.19', 48766) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:22:16.286 [INFO] (server.py:200) Connected to ('10.80.0.19', 48766)                                              
+01:22:16.305 [INFO] (policy.py:147) Session 36ba828317494b888afa976adddd7385: left shoulder is view 0, scores [ 16.659985 -12.942821]
+01:22:16.781 [INFO] (policy.py:176) Session d4b2634123c2466f9bfc81e166b7cd9a: 56 calls, inference mean 238 ms, max 270 ms
+01:22:20.504 [INFO] (policy.py:176) Session 32514e3f8c8148a08f3e92f848bafc04: 24 calls, inference mean 237 ms, max 260 ms
+INFO:     ('10.80.0.19', 37102) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:22:23.061 [INFO] (server.py:200) Connected to ('10.80.0.19', 37102)                                              
+01:22:23.508 [INFO] (policy.py:147) Session a1e96be4c98f44a1a4117e4268c0548b: left shoulder is view 1, scores [-16.180923  14.678047]
+01:22:25.077 [INFO] (policy.py:176) Session ac6d293a0a384d75bd60ed7182456955: 27 calls, inference mean 237 ms, max 252 ms
+INFO:     ('10.80.0.19', 37110) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:22:27.163 [INFO] (server.py:200) Connected to ('10.80.0.19', 37110)                                              
+01:22:27.185 [INFO] (policy.py:147) Session 230318f0385c4c7991e3d6923b7d94b8: left shoulder is view 1, scores [-11.592517   15.5867815]
+INFO:     ('10.80.0.19', 37126) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:22:28.653 [INFO] (server.py:200) Connected to ('10.80.0.19', 37126)                                              
+01:22:28.674 [INFO] (policy.py:147) Session 4a21838251274dedaae721b15fe93501: left shoulder is view 1, scores [-10.34711    9.387448]
+01:23:03.217 [INFO] (policy.py:176) Session 230318f0385c4c7991e3d6923b7d94b8: 13 calls, inference mean 238 ms, max 254 ms
+INFO:     ('10.80.0.19', 60178) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:23:07.129 [INFO] (server.py:200) Connected to ('10.80.0.19', 60178)                                              
+01:23:07.148 [INFO] (policy.py:147) Session 83b53845ec0848debe8d6f81fbd21826: left shoulder is view 1, scores [-15.273697   8.957008]
+01:23:17.280 [INFO] (policy.py:176) Session a2ecde46f31e499887a262ce45289d63: 26 calls, inference mean 238 ms, max 258 ms
+01:23:21.607 [INFO] (policy.py:176) Session a2c8ed53aeba4ef3abeebfeb19307f25: 42 calls, inference mean 235 ms, max 268 ms
+INFO:     ('10.80.0.19', 51652) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:23:22.996 [INFO] (server.py:200) Connected to ('10.80.0.19', 51652)                                              
+01:23:23.019 [INFO] (policy.py:147) Session b51962c736d749c687c8187a667cfeb8: left shoulder is view 0, scores [ 18.70997  -18.238129]
+INFO:     ('10.80.0.19', 51664) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:23:26.407 [INFO] (server.py:200) Connected to ('10.80.0.19', 51664)                                              
+01:23:26.424 [INFO] (policy.py:147) Session 248a4cafa2114c948486db54b429b816: left shoulder is view 1, scores [-19.479849  21.246363]
+01:23:29.015 [INFO] (policy.py:176) Session 4a21838251274dedaae721b15fe93501: 27 calls, inference mean 234 ms, max 250 ms
+INFO:     ('10.80.0.19', 53400) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:23:32.765 [INFO] (server.py:200) Connected to ('10.80.0.19', 53400)                                              
+01:23:33.150 [INFO] (policy.py:147) Session 32921c9aec6844908da542b07e438574: left shoulder is view 1, scores [-23.240086   15.4321575]
+01:23:39.836 [INFO] (policy.py:176) Session 8f73ebd33a1f42a69a08ff9a6c342be9: 57 calls, inference mean 236 ms, max 262 ms
+01:23:39.837 [INFO] (policy.py:176) Session a1e96be4c98f44a1a4117e4268c0548b: 16 calls, inference mean 238 ms, max 261 ms
+01:23:43.856 [INFO] (policy.py:176) Session 869ccfd3b0804f2099a1254ea2e42a57: 60 calls, inference mean 236 ms, max 260 ms
+INFO:     ('10.80.0.19', 36380) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:23:45.433 [INFO] (server.py:200) Connected to ('10.80.0.19', 36380)                                              
+01:23:45.534 [INFO] (policy.py:147) Session 9ed1533ca38048838268a88a43a1006d: left shoulder is view 0, scores [13.71924  -9.597413]
+INFO:     ('10.80.0.19', 36384) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:23:47.607 [INFO] (server.py:200) Connected to ('10.80.0.19', 36384)                                              
+01:23:47.627 [INFO] (policy.py:147) Session 828423b329024de0961d9b135a75195a: left shoulder is view 1, scores [-11.295152  20.29982 ]
+INFO:     ('10.80.0.19', 36400) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:23:49.755 [INFO] (server.py:200) Connected to ('10.80.0.19', 36400)                                              
+01:23:49.835 [INFO] (policy.py:147) Session f4729a9279d0445aa167d3ca402e67f5: left shoulder is view 0, scores [ 14.52454  -17.051514]
+01:23:52.497 [INFO] (policy.py:176) Session 41100d118a024eea952dd9005ec30140: 53 calls, inference mean 237 ms, max 267 ms
+INFO:     ('10.80.0.19', 44052) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:23:57.640 [INFO] (server.py:200) Connected to ('10.80.0.19', 44052)                                              
+01:23:58.062 [INFO] (policy.py:147) Session 6516fc47000444d8b58f137c1a565fa7: left shoulder is view 1, scores [-20.798025  18.516907]
+01:24:06.055 [INFO] (policy.py:176) Session 9ed1533ca38048838268a88a43a1006d: 8 calls, inference mean 237 ms, max 254 ms
+01:24:09.406 [INFO] (policy.py:176) Session 6516fc47000444d8b58f137c1a565fa7: 6 calls, inference mean 234 ms, max 240 ms
+INFO:     ('10.80.0.19', 58904) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:24:14.458 [INFO] (server.py:200) Connected to ('10.80.0.19', 58904)                                              
+INFO:     ('10.80.0.19', 58910) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:24:14.487 [INFO] (server.py:200) Connected to ('10.80.0.19', 58910)                                              
+01:24:14.545 [INFO] (policy.py:147) Session 2b4e867a580843188cb23c6bfd21b2aa: left shoulder is view 0, scores [ 10.170711 -10.608902]
+01:24:14.779 [INFO] (policy.py:147) Session 88a669c854e1486d883d6709dd4481e3: left shoulder is view 1, scores [-13.357608  21.111076]
+01:24:38.505 [INFO] (policy.py:176) Session 1b243c666dda407eb98897f36aca35af: 36 calls, inference mean 239 ms, max 272 ms
+01:24:41.063 [INFO] (policy.py:176) Session fa0654043872490bbadf55a394ae8b3b: 46 calls, inference mean 235 ms, max 247 ms
+INFO:     ('10.80.0.19', 48198) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:24:42.756 [INFO] (server.py:200) Connected to ('10.80.0.19', 48198)                                              
+01:24:43.217 [INFO] (policy.py:147) Session 1334174948f74713ba10277ef5146b02: left shoulder is view 1, scores [-17.236324  15.944589]
+INFO:     ('10.80.0.19', 48208) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:24:47.793 [INFO] (server.py:200) Connected to ('10.80.0.19', 48208)                                              
+01:24:47.814 [INFO] (policy.py:147) Session 58499ff4aa1b4710898883aebe84b48f: left shoulder is view 0, scores [ 16.698647 -17.58168 ]
+01:24:49.803 [INFO] (policy.py:176) Session b51962c736d749c687c8187a667cfeb8: 19 calls, inference mean 236 ms, max 240 ms
+01:24:49.804 [INFO] (policy.py:176) Session 1334174948f74713ba10277ef5146b02: 4 calls, inference mean 234 ms, max 237 ms
+01:24:54.660 [INFO] (policy.py:176) Session f4729a9279d0445aa167d3ca402e67f5: 28 calls, inference mean 235 ms, max 240 ms
+INFO:     ('10.80.0.19', 51324) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:24:54.882 [INFO] (server.py:200) Connected to ('10.80.0.19', 51324)                                              
+01:24:55.035 [INFO] (policy.py:147) Session e0d76d75145b4de3974a6b24f26ead66: left shoulder is view 0, scores [ 10.441518 -10.152499]
+INFO:     ('10.80.0.19', 51334) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:24:55.865 [INFO] (server.py:200) Connected to ('10.80.0.19', 51334)                                              
+01:24:55.887 [INFO] (policy.py:147) Session 98d0035ea3a843a4aad2be72e8f5674d: left shoulder is view 1, scores [-21.493507  14.084121]
+01:25:02.972 [INFO] (policy.py:176) Session 58499ff4aa1b4710898883aebe84b48f: 7 calls, inference mean 237 ms, max 239 ms
+INFO:     ('10.80.0.19', 43146) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:25:04.137 [INFO] (server.py:200) Connected to ('10.80.0.19', 43146)                                              
+01:25:04.683 [INFO] (policy.py:147) Session 79e3638325a94419ac20707796d3d415: left shoulder is view 0, scores [ 13.8579645 -14.666178 ]
+01:25:04.920 [INFO] (policy.py:176) Session 248a4cafa2114c948486db54b429b816: 42 calls, inference mean 236 ms, max 256 ms
+INFO:     ('10.80.0.19', 43154) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:25:07.732 [INFO] (server.py:200) Connected to ('10.80.0.19', 43154)                                              
+01:25:08.574 [INFO] (policy.py:147) Session 041d92ef7b134f0180b9d15a263df18c: left shoulder is view 0, scores [ 17.41895  -16.607342]
+01:25:08.808 [INFO] (policy.py:176) Session 32921c9aec6844908da542b07e438574: 23 calls, inference mean 237 ms, max 253 ms
+INFO:     ('10.80.0.19', 43168) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:25:10.141 [INFO] (server.py:200) Connected to ('10.80.0.19', 43168)                                              
+01:25:10.167 [INFO] (policy.py:147) Session f2bdf1962e0145d486ed8fa31b9424d8: left shoulder is view 1, scores [-3.853532 26.012436]
+INFO:     ('10.80.0.19', 43174) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:25:11.183 [INFO] (server.py:200) Connected to ('10.80.0.19', 43174)                                              
+01:25:11.201 [INFO] (policy.py:147) Session ff90ca6a5fa14d0a8458756172f791f5: left shoulder is view 1, scores [-20.755299  23.625902]
+01:25:16.330 [INFO] (policy.py:176) Session ff90ca6a5fa14d0a8458756172f791f5: 5 calls, inference mean 234 ms, max 242 ms
+INFO:     ('10.80.0.19', 34186) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:25:23.097 [INFO] (server.py:200) Connected to ('10.80.0.19', 34186)                                              
+01:25:23.490 [INFO] (policy.py:147) Session 7426a33469684076bf686e7b50f5666e: left shoulder is view 1, scores [-14.652001  16.416613]
+01:25:28.384 [INFO] (policy.py:176) Session 88a669c854e1486d883d6709dd4481e3: 24 calls, inference mean 236 ms, max 249 ms
+INFO:     ('10.80.0.19', 33912) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:25:35.905 [INFO] (server.py:200) Connected to ('10.80.0.19', 33912)                                              
+01:25:36.034 [INFO] (policy.py:147) Session 2f5ac7d073884553a2cceb030830daa4: left shoulder is view 1, scores [-13.425906    9.8387785]
+01:25:49.394 [INFO] (policy.py:176) Session 041d92ef7b134f0180b9d15a263df18c: 11 calls, inference mean 231 ms, max 238 ms
+INFO:     ('10.80.0.19', 38162) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:25:56.982 [INFO] (server.py:200) Connected to ('10.80.0.19', 38162)                                              
+01:25:57.144 [INFO] (policy.py:147) Session 6add636aaf7142ab95d686625b4dd220: left shoulder is view 0, scores [ 10.46313 -15.77442]
+01:25:58.848 [INFO] (policy.py:176) Session 98d0035ea3a843a4aad2be72e8f5674d: 39 calls, inference mean 229 ms, max 240 ms
+01:26:05.139 [INFO] (policy.py:176) Session 828423b329024de0961d9b135a75195a: 41 calls, inference mean 233 ms, max 259 ms
+INFO:     ('10.80.0.19', 54616) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:26:06.899 [INFO] (server.py:200) Connected to ('10.80.0.19', 54616)                                              
+01:26:07.310 [INFO] (policy.py:147) Session b23f79dba50940169725157c1ec81018: left shoulder is view 1, scores [-18.536242  22.859043]
+INFO:     ('10.80.0.19', 54620) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:26:09.501 [INFO] (server.py:200) Connected to ('10.80.0.19', 54620)                                              
+01:26:09.521 [INFO] (policy.py:147) Session 5c7779b963df4299982ea31d9ba6bd34: left shoulder is view 1, scores [-18.70332   18.175398]
+01:26:13.915 [INFO] (policy.py:176) Session 7426a33469684076bf686e7b50f5666e: 11 calls, inference mean 229 ms, max 255 ms
+INFO:     ('10.80.0.19', 32822) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:26:17.814 [INFO] (server.py:200) Connected to ('10.80.0.19', 32822)                                              
+01:26:18.158 [INFO] (policy.py:147) Session 0247c1e220dc4fb79eda636b0948fff3: left shoulder is view 1, scores [-16.778595  18.091366]
+01:26:28.251 [INFO] (policy.py:176) Session f2bdf1962e0145d486ed8fa31b9424d8: 39 calls, inference mean 231 ms, max 260 ms
+INFO:     ('10.80.0.19', 57874) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:26:33.364 [INFO] (server.py:200) Connected to ('10.80.0.19', 57874)                                              
+01:26:33.383 [INFO] (policy.py:147) Session 7c6fb205a5ce41e58a21e0befc42c409: left shoulder is view 1, scores [-22.142708  20.341757]
+01:26:42.233 [INFO] (policy.py:176) Session 5c7779b963df4299982ea31d9ba6bd34: 21 calls, inference mean 242 ms, max 262 ms
+01:26:43.637 [INFO] (policy.py:176) Session 7c6fb205a5ce41e58a21e0befc42c409: 5 calls, inference mean 238 ms, max 255 ms
+INFO:     ('10.80.0.19', 58180) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:26:48.709 [INFO] (server.py:200) Connected to ('10.80.0.19', 58180)                                              
+01:26:48.996 [INFO] (policy.py:147) Session b480936a9e224846844dbc52e8ae1078: left shoulder is view 1, scores [-16.675406  14.534169]
+INFO:     ('10.80.0.19', 58196) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:26:49.233 [INFO] (server.py:200) Connected to ('10.80.0.19', 58196)                                              
+01:26:49.703 [INFO] (policy.py:147) Session 595e3a87a74e4defba29b47f95c215ad: left shoulder is view 1, scores [-14.470351  20.169388]
+01:26:49.943 [INFO] (policy.py:176) Session 36ba828317494b888afa976adddd7385: 52 calls, inference mean 235 ms, max 263 ms
+INFO:     ('10.80.0.19', 55724) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:26:52.979 [INFO] (server.py:200) Connected to ('10.80.0.19', 55724)                                              
+01:26:53.445 [INFO] (policy.py:147) Session e88c275893824b1cabdfe62babed2c4e: left shoulder is view 0, scores [15.573172  -5.5990524]
+01:26:55.210 [INFO] (policy.py:176) Session 2f5ac7d073884553a2cceb030830daa4: 26 calls, inference mean 230 ms, max 258 ms
+01:26:58.831 [INFO] (policy.py:176) Session 0247c1e220dc4fb79eda636b0948fff3: 17 calls, inference mean 233 ms, max 260 ms
+01:26:59.437 [INFO] (policy.py:176) Session e88c275893824b1cabdfe62babed2c4e: 5 calls, inference mean 214 ms, max 216 ms
+INFO:     ('10.80.0.19', 56542) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:27:02.290 [INFO] (server.py:200) Connected to ('10.80.0.19', 56542)                                              
+01:27:02.310 [INFO] (policy.py:147) Session 95e1b08c39ae4e3f9911d04242499473: left shoulder is view 1, scores [-6.6394525 21.043142 ]
+INFO:     ('10.80.0.19', 56546) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:27:03.713 [INFO] (server.py:200) Connected to ('10.80.0.19', 56546)                                              
+01:27:04.089 [INFO] (policy.py:147) Session 65abc06e21574696b8b3907724f1b559: left shoulder is view 0, scores [ 16.107058 -14.033538]
+INFO:     ('10.80.0.19', 56550) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:27:05.474 [INFO] (server.py:200) Connected to ('10.80.0.19', 56550)                                              
+01:27:05.491 [INFO] (policy.py:147) Session 0c8ff342f9c44112a113f55fd373b5cc: left shoulder is view 1, scores [-9.244252 12.340888]
+01:27:11.196 [INFO] (policy.py:176) Session 83b53845ec0848debe8d6f81fbd21826: 49 calls, inference mean 235 ms, max 264 ms
+01:27:12.428 [INFO] (policy.py:176) Session 6add636aaf7142ab95d686625b4dd220: 24 calls, inference mean 230 ms, max 257 ms
+INFO:     ('10.80.0.19', 39468) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:27:18.254 [INFO] (server.py:200) Connected to ('10.80.0.19', 39468)                                              
+01:27:18.564 [INFO] (policy.py:147) Session ab651f1555794972b51c48d6cf83e92a: left shoulder is view 1, scores [-17.674814  10.220564]
+01:27:22.307 [INFO] (policy.py:176) Session 2b4e867a580843188cb23c6bfd21b2aa: 34 calls, inference mean 232 ms, max 259 ms
+INFO:     ('10.80.0.19', 57028) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:27:29.064 [INFO] (server.py:200) Connected to ('10.80.0.19', 57028)                                              
+01:27:29.085 [INFO] (policy.py:147) Session 99b3a34a89844a5898cc3f37dbc42807: left shoulder is view 0, scores [18.891811 -4.916552]
+INFO:     ('10.80.0.19', 57044) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:27:29.603 [INFO] (server.py:200) Connected to ('10.80.0.19', 57044)                                              
+01:27:29.842 [INFO] (policy.py:147) Session 7a9593e1442c44be9b2aec85e3597602: left shoulder is view 0, scores [ 12.641917 -11.480409]
+01:27:31.393 [INFO] (policy.py:176) Session ab651f1555794972b51c48d6cf83e92a: 6 calls, inference mean 234 ms, max 239 ms
+INFO:     ('10.80.0.19', 48730) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:27:34.472 [INFO] (server.py:200) Connected to ('10.80.0.19', 48730)                                              
+01:27:34.792 [INFO] (policy.py:147) Session 796be0ece3644fe9b80d3305cd3d1732: left shoulder is view 1, scores [-19.48064   17.936127]
+01:27:41.501 [INFO] (policy.py:176) Session b480936a9e224846844dbc52e8ae1078: 41 calls, inference mean 227 ms, max 256 ms
+INFO:     ('10.80.0.19', 39764) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:27:46.052 [INFO] (server.py:200) Connected to ('10.80.0.19', 39764)                                              
+01:27:46.079 [INFO] (policy.py:147) Session fad4be6da1a74da79393df8f7ee43b35: left shoulder is view 1, scores [-22.01817   11.680898]
+01:27:53.787 [INFO] (policy.py:176) Session e0d76d75145b4de3974a6b24f26ead66: 43 calls, inference mean 233 ms, max 267 ms
+INFO:     ('10.80.0.19', 38476) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:27:58.472 [INFO] (server.py:200) Connected to ('10.80.0.19', 38476)                                              
+01:27:58.494 [INFO] (policy.py:147) Session 5a93516a75fe4897a7723274dd207e95: left shoulder is view 0, scores [ 15.218168 -17.233547]
+01:28:24.992 [INFO] (policy.py:176) Session b23f79dba50940169725157c1ec81018: 37 calls, inference mean 235 ms, max 258 ms
+INFO:     ('10.80.0.19', 45856) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:28:33.484 [INFO] (server.py:200) Connected to ('10.80.0.19', 45856)                                              
+01:28:33.783 [INFO] (policy.py:147) Session d7895796ea4f4bb5a9719a0377f05e87: left shoulder is view 1, scores [-18.249924  17.53533 ]
+01:28:39.776 [INFO] (policy.py:176) Session d7895796ea4f4bb5a9719a0377f05e87: 2 calls, inference mean 234 ms, max 239 ms
+INFO:     ('10.80.0.19', 49768) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:28:43.762 [INFO] (server.py:200) Connected to ('10.80.0.19', 49768)                                              
+01:28:43.866 [INFO] (policy.py:147) Session cba7c68f34c74500a11ca0b72f95847b: left shoulder is view 1, scores [-19.653214  26.618187]
+01:28:50.819 [INFO] (policy.py:176) Session cba7c68f34c74500a11ca0b72f95847b: 5 calls, inference mean 233 ms, max 236 ms
+01:28:57.321 [INFO] (policy.py:176) Session 65abc06e21574696b8b3907724f1b559: 31 calls, inference mean 235 ms, max 262 ms
+INFO:     ('10.80.0.19', 45970) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:28:57.716 [INFO] (server.py:200) Connected to ('10.80.0.19', 45970)                                              
+01:28:57.736 [INFO] (policy.py:147) Session d9c1b11e06c84fccbbc2ee99db60d15a: left shoulder is view 1, scores [-15.235417  18.0224  ]
+INFO:     ('10.80.0.19', 58720) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:29:03.153 [INFO] (server.py:200) Connected to ('10.80.0.19', 58720)                                              
+01:29:03.206 [INFO] (policy.py:147) Session b48e3619f38e498cb2ff37b32df65495: left shoulder is view 0, scores [ 16.636621 -15.331653]
+01:29:05.707 [INFO] (policy.py:176) Session 95e1b08c39ae4e3f9911d04242499473: 24 calls, inference mean 237 ms, max 267 ms
+01:29:09.531 [INFO] (policy.py:176) Session fad4be6da1a74da79393df8f7ee43b35: 41 calls, inference mean 236 ms, max 256 ms
+INFO:     ('10.80.0.19', 58736) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:29:09.694 [INFO] (server.py:200) Connected to ('10.80.0.19', 58736)                                              
+01:29:09.713 [INFO] (policy.py:147) Session baabe5d13acb482f8a7971cf8231465c: left shoulder is view 1, scores [-17.203075  16.241528]
+INFO:     ('10.80.0.19', 58032) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:29:13.195 [INFO] (server.py:200) Connected to ('10.80.0.19', 58032)                                              
+01:29:13.429 [INFO] (policy.py:147) Session 51e5d340b19342bd9f87f263821e84c5: left shoulder is view 1, scores [-17.99903   19.268194]
+01:29:22.763 [INFO] (policy.py:176) Session 796be0ece3644fe9b80d3305cd3d1732: 59 calls, inference mean 238 ms, max 259 ms
+01:29:25.113 [INFO] (policy.py:176) Session baabe5d13acb482f8a7971cf8231465c: 10 calls, inference mean 236 ms, max 239 ms
+INFO:     ('10.80.0.19', 55806) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:29:27.858 [INFO] (server.py:200) Connected to ('10.80.0.19', 55806)                                              
+01:29:28.177 [INFO] (policy.py:147) Session 668bcc90911542b4a45a999fb16d4e89: left shoulder is view 1, scores [-13.512927  19.768492]
+INFO:     ('10.80.0.19', 55820) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:29:30.473 [INFO] (server.py:200) Connected to ('10.80.0.19', 55820)                                              
+01:29:30.495 [INFO] (policy.py:147) Session 28d34981fcc44c13b1e4ec82de38febb: left shoulder is view 1, scores [-17.20105   12.473533]
+01:29:41.210 [INFO] (policy.py:176) Session 5a93516a75fe4897a7723274dd207e95: 40 calls, inference mean 237 ms, max 258 ms
+INFO:     ('10.80.0.19', 60388) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:29:46.704 [INFO] (server.py:200) Connected to ('10.80.0.19', 60388)                                              
+01:29:47.112 [INFO] (policy.py:147) Session e9b8b95727fa4cc4a08c925a6619481e: left shoulder is view 0, scores [ 10.884955 -21.223484]
+01:29:52.371 [INFO] (policy.py:176) Session e9b8b95727fa4cc4a08c925a6619481e: 3 calls, inference mean 235 ms, max 236 ms
+INFO:     ('10.80.0.19', 36174) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:29:57.128 [INFO] (server.py:200) Connected to ('10.80.0.19', 36174)                                              
+01:29:57.201 [INFO] (policy.py:147) Session 8aa2665f62334387915eab759e166b85: left shoulder is view 0, scores [ 10.319083 -22.847866]
+01:30:11.431 [INFO] (policy.py:176) Session 28d34981fcc44c13b1e4ec82de38febb: 11 calls, inference mean 235 ms, max 245 ms
+01:30:15.840 [INFO] (policy.py:176) Session b48e3619f38e498cb2ff37b32df65495: 26 calls, inference mean 235 ms, max 243 ms
+INFO:     ('10.80.0.19', 60446) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:30:16.506 [INFO] (server.py:200) Connected to ('10.80.0.19', 60446)                                              
+01:30:16.754 [INFO] (policy.py:147) Session c799ade592094686b34dd084391dcc76: left shoulder is view 1, scores [-6.874349 10.34362 ]
+01:30:20.393 [INFO] (policy.py:176) Session 51e5d340b19342bd9f87f263821e84c5: 39 calls, inference mean 234 ms, max 242 ms
+INFO:     ('10.80.0.19', 54300) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:30:23.246 [INFO] (server.py:200) Connected to ('10.80.0.19', 54300)                                              
+01:30:23.395 [INFO] (policy.py:147) Session 5c9e15035f514f60b3268809c01279ca: left shoulder is view 0, scores [ 13.639118  -14.0976095]
+INFO:     ('10.80.0.19', 54314) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:30:25.102 [INFO] (server.py:200) Connected to ('10.80.0.19', 54314)                                              
+01:30:25.263 [INFO] (policy.py:147) Session b1b381ecc96f4158837152a5abe55f63: left shoulder is view 1, scores [-12.957949  18.549385]
+01:30:33.499 [INFO] (policy.py:176) Session 668bcc90911542b4a45a999fb16d4e89: 26 calls, inference mean 235 ms, max 245 ms
+01:30:34.855 [INFO] (policy.py:176) Session b1b381ecc96f4158837152a5abe55f63: 6 calls, inference mean 233 ms, max 237 ms
+01:30:37.051 [INFO] (policy.py:176) Session 99b3a34a89844a5898cc3f37dbc42807: 49 calls, inference mean 236 ms, max 256 ms
+INFO:     ('10.80.0.19', 42010) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:30:39.894 [INFO] (server.py:200) Connected to ('10.80.0.19', 42010)                                              
+01:30:40.002 [INFO] (policy.py:147) Session be7d5883e2a64f0286f1041eaebc88de: left shoulder is view 1, scores [-11.4609995  15.77958  ]
+INFO:     ('10.80.0.19', 47766) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:30:42.313 [INFO] (server.py:200) Connected to ('10.80.0.19', 47766)                                              
+INFO:     ('10.80.0.19', 47768) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:30:42.677 [INFO] (server.py:200) Connected to ('10.80.0.19', 47768)                                              
+01:30:42.851 [INFO] (policy.py:147) Session 3f2cd3e944b74c76baeef95845c39928: left shoulder is view 1, scores [-15.067258   13.0324545]
+01:30:43.093 [INFO] (policy.py:147) Session 3ff35c5c37ab4290bcd4ec1297761143: left shoulder is view 0, scores [ 22.17007  -12.378631]
+01:30:47.812 [INFO] (policy.py:176) Session c799ade592094686b34dd084391dcc76: 10 calls, inference mean 233 ms, max 242 ms
+01:30:47.813 [INFO] (policy.py:176) Session 8aa2665f62334387915eab759e166b85: 39 calls, inference mean 235 ms, max 246 ms
+INFO:     ('10.80.0.19', 48894) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:30:52.232 [INFO] (server.py:200) Connected to ('10.80.0.19', 48894)                                              
+01:30:52.453 [INFO] (policy.py:147) Session 1b0064d4cfb74a389af65dc6a16d5ed0: left shoulder is view 1, scores [-14.402107  10.679324]
+INFO:     ('10.80.0.19', 48896) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:30:55.252 [INFO] (server.py:200) Connected to ('10.80.0.19', 48896)                                              
+01:30:55.271 [INFO] (policy.py:147) Session bf05ad4c68ee4234a451a26f7ac65a53: left shoulder is view 0, scores [ 19.869286 -21.505672]
+01:30:56.707 [INFO] (policy.py:176) Session 79e3638325a94419ac20707796d3d415: 50 calls, inference mean 234 ms, max 260 ms
+INFO:     ('10.80.0.19', 48904) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:31:00.047 [INFO] (server.py:200) Connected to ('10.80.0.19', 48904)                                              
+01:31:00.325 [INFO] (policy.py:147) Session 44db3343a5da44bbbf2d66841ac19858: left shoulder is view 0, scores [ 21.66851  -15.067034]
+01:31:12.909 [INFO] (policy.py:176) Session 44db3343a5da44bbbf2d66841ac19858: 8 calls, inference mean 235 ms, max 239 ms
+INFO:     ('10.80.0.19', 52616) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:31:17.051 [INFO] (server.py:200) Connected to ('10.80.0.19', 52616)                                              
+01:31:17.071 [INFO] (policy.py:147) Session c169e8381a9940f6a7c60a01025c2e9f: left shoulder is view 0, scores [ 16.932621 -24.990715]
+01:31:22.518 [INFO] (policy.py:176) Session d9c1b11e06c84fccbbc2ee99db60d15a: 37 calls, inference mean 235 ms, max 252 ms
+INFO:     ('10.80.0.19', 42476) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:31:36.031 [INFO] (server.py:200) Connected to ('10.80.0.19', 42476)                                              
+01:31:36.163 [INFO] (policy.py:147) Session 5dd9efe7ef454d54ad4c89e18901eea3: left shoulder is view 1, scores [-17.426748  20.192986]
+01:31:45.813 [INFO] (policy.py:176) Session 5c9e15035f514f60b3268809c01279ca: 16 calls, inference mean 236 ms, max 240 ms
+INFO:     ('10.80.0.19', 35878) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:31:49.857 [INFO] (server.py:200) Connected to ('10.80.0.19', 35878)                                              
+01:31:49.877 [INFO] (policy.py:147) Session c09e4c9efa4c43159fc1ae3b7f2aa477: left shoulder is view 0, scores [ 15.691535 -12.170438]
+01:31:59.841 [INFO] (policy.py:176) Session c169e8381a9940f6a7c60a01025c2e9f: 15 calls, inference mean 234 ms, max 240 ms
+INFO:     ('10.80.0.19', 45474) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:32:04.786 [INFO] (server.py:200) Connected to ('10.80.0.19', 45474)                                              
+01:32:04.892 [INFO] (policy.py:147) Session 8c295161834b4bd897a7c996f2faeea6: left shoulder is view 0, scores [20.724415  -7.9425073]
+01:32:14.907 [INFO] (policy.py:176) Session c09e4c9efa4c43159fc1ae3b7f2aa477: 15 calls, inference mean 235 ms, max 244 ms
+01:32:17.522 [INFO] (policy.py:176) Session 1b0064d4cfb74a389af65dc6a16d5ed0: 17 calls, inference mean 235 ms, max 241 ms
+INFO:     ('10.80.0.19', 55680) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:32:18.634 [INFO] (server.py:200) Connected to ('10.80.0.19', 55680)                                              
+01:32:18.992 [INFO] (policy.py:147) Session c67a23fca1b74b4da51b9c79b9bc5a28: left shoulder is view 0, scores [ 19.768806 -19.352444]
+INFO:     ('10.80.0.19', 46984) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:32:22.135 [INFO] (server.py:200) Connected to ('10.80.0.19', 46984)                                              
+01:32:22.499 [INFO] (policy.py:147) Session e9e0fb78cbbf48749807bf2205f34909: left shoulder is view 1, scores [-18.414705  17.426682]
+01:32:27.556 [INFO] (policy.py:176) Session 3ff35c5c37ab4290bcd4ec1297761143: 39 calls, inference mean 235 ms, max 249 ms
+INFO:     ('10.80.0.19', 46988) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:32:31.207 [INFO] (server.py:200) Connected to ('10.80.0.19', 46988)                                              
+01:32:31.226 [INFO] (policy.py:147) Session 2dc525b0505540aa808ba77e30abdd31: left shoulder is view 0, scores [ 10.416572 -21.754036]
+01:32:44.907 [INFO] (policy.py:176) Session bf05ad4c68ee4234a451a26f7ac65a53: 39 calls, inference mean 236 ms, max 247 ms
+INFO:     ('10.80.0.19', 46696) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:32:49.230 [INFO] (server.py:200) Connected to ('10.80.0.19', 46696)                                              
+01:32:49.250 [INFO] (policy.py:147) Session 072ba2a681d74f10af14613380292c69: left shoulder is view 0, scores [  0.7489723 -26.87978  ]
+01:33:17.691 [INFO] (policy.py:176) Session 8c295161834b4bd897a7c996f2faeea6: 25 calls, inference mean 234 ms, max 242 ms
+01:33:23.576 [INFO] (policy.py:176) Session 2dc525b0505540aa808ba77e30abdd31: 39 calls, inference mean 235 ms, max 258 ms
+INFO:     ('10.80.0.19', 32922) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:33:26.606 [INFO] (server.py:200) Connected to ('10.80.0.19', 32922)                                              
+01:33:26.626 [INFO] (policy.py:147) Session 74b5fd6cd9d74f77be65bbfad49916c9: left shoulder is view 0, scores [ 17.095295 -18.478855]
+INFO:     ('10.80.0.19', 32934) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:33:27.494 [INFO] (server.py:200) Connected to ('10.80.0.19', 32934)                                              
+01:33:27.512 [INFO] (policy.py:147) Session 2f94a11509954b09accdf11ad3c5cec5: left shoulder is view 0, scores [ 21.644688 -19.157734]
+01:33:32.731 [INFO] (policy.py:176) Session 5dd9efe7ef454d54ad4c89e18901eea3: 28 calls, inference mean 237 ms, max 261 ms
+01:33:36.872 [INFO] (policy.py:176) Session e9e0fb78cbbf48749807bf2205f34909: 38 calls, inference mean 236 ms, max 260 ms
+INFO:     ('10.80.0.19', 37242) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:33:42.684 [INFO] (server.py:200) Connected to ('10.80.0.19', 37242)                                              
+01:33:42.849 [INFO] (policy.py:147) Session bd47f5cf8a7a49d6a1c013fbe9d06d71: left shoulder is view 1, scores [-11.963411  16.054592]
+INFO:     ('10.80.0.19', 37256) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:33:46.079 [INFO] (server.py:200) Connected to ('10.80.0.19', 37256)                                              
+01:33:46.549 [INFO] (policy.py:147) Session 982bcd425974404ca19fe1d8a596b60e: left shoulder is view 1, scores [-9.164736   1.8907685]
+01:33:57.069 [INFO] (policy.py:176) Session be7d5883e2a64f0286f1041eaebc88de: 57 calls, inference mean 236 ms, max 258 ms
+01:34:02.768 [INFO] (policy.py:176) Session 0c8ff342f9c44112a113f55fd373b5cc: 50 calls, inference mean 236 ms, max 262 ms
+INFO:     ('10.80.0.19', 43678) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:34:04.513 [INFO] (server.py:200) Connected to ('10.80.0.19', 43678)                                              
+01:34:04.534 [INFO] (policy.py:147) Session 2ed9beeea1604b5f8b3ccb112c9732a8: left shoulder is view 1, scores [-15.9338255  17.715466 ]
+INFO:     ('10.80.0.19', 43680) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:34:06.356 [INFO] (server.py:200) Connected to ('10.80.0.19', 43680)                                              
+01:34:06.598 [INFO] (policy.py:147) Session ffe3c3b4e55140618d353a1777dca281: left shoulder is view 1, scores [-19.786179  18.21879 ]
+01:34:14.497 [INFO] (policy.py:176) Session ffe3c3b4e55140618d353a1777dca281: 6 calls, inference mean 239 ms, max 251 ms
+01:34:15.803 [INFO] (policy.py:176) Session 072ba2a681d74f10af14613380292c69: 37 calls, inference mean 241 ms, max 263 ms
+INFO:     ('10.80.0.19', 57894) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:34:18.377 [INFO] (server.py:200) Connected to ('10.80.0.19', 57894)                                              
+01:34:18.906 [INFO] (policy.py:147) Session ca186c8742394e6c838acb52bee4abd9: left shoulder is view 1, scores [-17.552847   9.424462]
+INFO:     ('10.80.0.19', 57904) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:34:20.789 [INFO] (server.py:200) Connected to ('10.80.0.19', 57904)                                              
+01:34:20.868 [INFO] (policy.py:147) Session 03b1e22e77554f18951a224620cf4fa7: left shoulder is view 0, scores [ 14.659524 -20.49039 ]
+01:34:22.720 [INFO] (policy.py:176) Session c67a23fca1b74b4da51b9c79b9bc5a28: 44 calls, inference mean 240 ms, max 265 ms
+INFO:     ('10.80.0.19', 49138) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:34:26.704 [INFO] (server.py:200) Connected to ('10.80.0.19', 49138)                                              
+01:34:26.723 [INFO] (policy.py:147) Session da44b6013b1644df8416dbe84a2df009: left shoulder is view 0, scores [ 23.492416 -14.576757]
+01:34:29.381 [INFO] (policy.py:176) Session 03b1e22e77554f18951a224620cf4fa7: 5 calls, inference mean 241 ms, max 256 ms
+01:34:29.382 [INFO] (policy.py:176) Session 7a9593e1442c44be9b2aec85e3597602: 51 calls, inference mean 237 ms, max 261 ms
+01:34:29.383 [INFO] (policy.py:176) Session 2f94a11509954b09accdf11ad3c5cec5: 40 calls, inference mean 241 ms, max 270 ms
+01:34:30.808 [INFO] (policy.py:176) Session 3f2cd3e944b74c76baeef95845c39928: 37 calls, inference mean 237 ms, max 256 ms
+INFO:     ('10.80.0.19', 42886) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:34:33.102 [INFO] (server.py:200) Connected to ('10.80.0.19', 42886)                                              
+01:34:33.124 [INFO] (policy.py:147) Session 8bf48b14257144c49b78967ea256316c: left shoulder is view 0, scores [  1.7474961 -19.604752 ]
+INFO:     ('10.80.0.19', 42900) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:34:34.101 [INFO] (server.py:200) Connected to ('10.80.0.19', 42900)                                              
+01:34:34.123 [INFO] (policy.py:147) Session d124e970c9e94783bc9a170d5e8e5042: left shoulder is view 0, scores [ 15.884602 -21.15351 ]
+INFO:     ('10.80.0.19', 42904) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:34:34.559 [INFO] (server.py:200) Connected to ('10.80.0.19', 42904)                                              
+01:34:34.814 [INFO] (policy.py:147) Session 27c42bcd629b4c48bb809685732737b3: left shoulder is view 0, scores [ 20.06882  -12.379528]
+01:34:36.596 [INFO] (policy.py:176) Session 595e3a87a74e4defba29b47f95c215ad: 58 calls, inference mean 236 ms, max 271 ms
+INFO:     ('10.80.0.19', 42912) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:34:39.221 [INFO] (server.py:200) Connected to ('10.80.0.19', 42912)                                              
+01:34:39.426 [INFO] (policy.py:147) Session 9b1399ae29484e3190fdc9ee78e69ade: left shoulder is view 1, scores [-17.071476  21.206219]
+01:34:40.338 [INFO] (policy.py:176) Session d90e53ddc3ba42e8a48b61ac159d71cd: 57 calls, inference mean 236 ms, max 251 ms
+INFO:     ('10.80.0.19', 50256) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:34:46.812 [INFO] (server.py:200) Connected to ('10.80.0.19', 50256)                                              
+01:34:46.895 [INFO] (policy.py:147) Session 0d10df6dfd6c41daa8768f1ba5e17bd4: left shoulder is view 1, scores [-2.756926 10.292976]
+01:34:53.757 [INFO] (policy.py:176) Session 9b1399ae29484e3190fdc9ee78e69ade: 5 calls, inference mean 233 ms, max 259 ms
+INFO:     ('10.80.0.19', 39538) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:34:55.052 [INFO] (server.py:200) Connected to ('10.80.0.19', 39538)                                              
+01:34:55.269 [INFO] (policy.py:147) Session 14bea78a20e24c6ca5d39e6466ee3bb3: left shoulder is view 1, scores [-12.957124  13.707569]
+01:34:55.606 [INFO] (policy.py:176) Session da44b6013b1644df8416dbe84a2df009: 13 calls, inference mean 238 ms, max 257 ms
+01:34:57.245 [INFO] (policy.py:176) Session 27c42bcd629b4c48bb809685732737b3: 9 calls, inference mean 233 ms, max 261 ms
+INFO:     ('10.80.0.19', 39546) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:34:57.533 [INFO] (server.py:200) Connected to ('10.80.0.19', 39546)                                              
+01:34:57.556 [INFO] (policy.py:147) Session d69578cde9e942879a4418aba9292db2: left shoulder is view 1, scores [-16.059433  18.724136]
+INFO:     ('10.80.0.19', 39554) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:34:59.350 [INFO] (server.py:200) Connected to ('10.80.0.19', 39554)                                              
+01:34:59.657 [INFO] (policy.py:147) Session c2f7af10c50846a8be0ab3c7c779f76a: left shoulder is view 0, scores [ 15.422235 -14.206792]
+INFO:     ('10.80.0.19', 56604) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:35:02.647 [INFO] (server.py:200) Connected to ('10.80.0.19', 56604)                                              
+01:35:02.673 [INFO] (policy.py:147) Session 18f260e791944884905e17c6a443bbcb: left shoulder is view 0, scores [ 17.206028 -21.279825]
+01:35:17.125 [INFO] (policy.py:176) Session d124e970c9e94783bc9a170d5e8e5042: 15 calls, inference mean 235 ms, max 250 ms
+01:35:18.765 [INFO] (policy.py:176) Session 2ed9beeea1604b5f8b3ccb112c9732a8: 24 calls, inference mean 236 ms, max 262 ms
+INFO:     ('10.80.0.19', 42750) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:35:22.665 [INFO] (server.py:200) Connected to ('10.80.0.19', 42750)                                              
+01:35:22.782 [INFO] (policy.py:147) Session ccadf69371784f02bdd537aa8feaa655: left shoulder is view 0, scores [ 21.567417 -18.29208 ]
+01:35:26.156 [INFO] (policy.py:176) Session d69578cde9e942879a4418aba9292db2: 12 calls, inference mean 235 ms, max 242 ms
+01:35:28.823 [INFO] (policy.py:176) Session ca186c8742394e6c838acb52bee4abd9: 23 calls, inference mean 237 ms, max 260 ms
+INFO:     ('10.80.0.19', 42762) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:35:29.525 [INFO] (server.py:200) Connected to ('10.80.0.19', 42762)                                              
+01:35:29.609 [INFO] (policy.py:147) Session f339fa1d097e45e499fcdd31c044e7b0: left shoulder is view 1, scores [-16.111332  22.578852]
+INFO:     ('10.80.0.19', 44128) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:35:32.854 [INFO] (server.py:200) Connected to ('10.80.0.19', 44128)                                              
+01:35:33.193 [INFO] (policy.py:147) Session 818abec3e87546f7b7052064b94e43bb: left shoulder is view 1, scores [-14.163519  21.894976]
+INFO:     ('10.80.0.19', 44130) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:35:34.006 [INFO] (server.py:200) Connected to ('10.80.0.19', 44130)                                              
+01:35:34.138 [INFO] (policy.py:147) Session 6d443f157c0f4e44825f9b5f6991978f: left shoulder is view 1, scores [-12.273064  14.564188]
+01:35:34.374 [INFO] (policy.py:176) Session 8bf48b14257144c49b78967ea256316c: 39 calls, inference mean 237 ms, max 259 ms
+01:35:35.037 [INFO] (policy.py:176) Session 18f260e791944884905e17c6a443bbcb: 10 calls, inference mean 242 ms, max 263 ms
+INFO:     ('10.80.0.19', 44144) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:35:38.989 [INFO] (server.py:200) Connected to ('10.80.0.19', 44144)                                              
+INFO:     ('10.80.0.19', 44158) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:35:39.221 [INFO] (server.py:200) Connected to ('10.80.0.19', 44158)                                              
+01:35:39.650 [INFO] (policy.py:147) Session 9a3062da5e5a441389f861aef6eb38f0: left shoulder is view 0, scores [23.13184   -7.3463106]
+01:35:39.887 [INFO] (policy.py:147) Session 6a4140f9cf2c46c594272c2e4b0a90fd: left shoulder is view 0, scores [ 11.249469 -20.440155]
+01:35:52.506 [INFO] (policy.py:176) Session 9a3062da5e5a441389f861aef6eb38f0: 7 calls, inference mean 233 ms, max 238 ms
+INFO:     ('10.80.0.19', 46252) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:35:58.387 [INFO] (server.py:200) Connected to ('10.80.0.19', 46252)                                              
+01:35:58.616 [INFO] (policy.py:147) Session 99ee869410cb49cb948629e75c77993a: left shoulder is view 0, scores [ 20.458427 -13.551241]
+01:36:12.688 [INFO] (policy.py:176) Session 99ee869410cb49cb948629e75c77993a: 7 calls, inference mean 237 ms, max 239 ms
+01:36:14.650 [INFO] (policy.py:176) Session ccadf69371784f02bdd537aa8feaa655: 19 calls, inference mean 234 ms, max 247 ms
+INFO:     ('10.80.0.19', 39166) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:36:18.725 [INFO] (server.py:200) Connected to ('10.80.0.19', 39166)                                              
+01:36:18.791 [INFO] (policy.py:147) Session dac02eb690fa4f38ac2b45a8d6759a01: left shoulder is view 0, scores [ 20.454407 -12.439269]
+01:36:19.495 [INFO] (policy.py:176) Session f339fa1d097e45e499fcdd31c044e7b0: 24 calls, inference mean 237 ms, max 254 ms
+INFO:     ('10.80.0.19', 39170) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:36:20.454 [INFO] (server.py:200) Connected to ('10.80.0.19', 39170)                                              
+01:36:20.580 [INFO] (policy.py:147) Session 6523ace3af06411d87af1de1cc08b1e6: left shoulder is view 0, scores [16.32325  -9.393732]
+01:36:20.885 [INFO] (policy.py:176) Session 6a4140f9cf2c46c594272c2e4b0a90fd: 19 calls, inference mean 236 ms, max 245 ms
+01:36:26.918 [INFO] (policy.py:176) Session 818abec3e87546f7b7052064b94e43bb: 25 calls, inference mean 233 ms, max 243 ms
+01:36:27.776 [INFO] (policy.py:176) Session 0d10df6dfd6c41daa8768f1ba5e17bd4: 24 calls, inference mean 234 ms, max 267 ms
+INFO:     ('10.80.0.19', 35192) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:36:28.701 [INFO] (server.py:200) Connected to ('10.80.0.19', 35192)                                              
+01:36:28.719 [INFO] (policy.py:147) Session a9db07185195413fa70ab15dc563185f: left shoulder is view 1, scores [-18.841877  16.136232]
+INFO:     ('10.80.0.19', 35194) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:36:30.786 [INFO] (server.py:200) Connected to ('10.80.0.19', 35194)                                              
+01:36:30.806 [INFO] (policy.py:147) Session 324d7a0502ac455fb045be1cf8babb99: left shoulder is view 0, scores [ 14.374315 -19.510319]
+INFO:     ('10.80.0.19', 35206) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:36:31.395 [INFO] (server.py:200) Connected to ('10.80.0.19', 35206)                                              
+01:36:31.415 [INFO] (policy.py:147) Session 78d485abf9034a42afe58ecd6fad75fe: left shoulder is view 1, scores [-17.59125   15.106807]
+INFO:     ('10.80.0.19', 35564) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:36:33.399 [INFO] (server.py:200) Connected to ('10.80.0.19', 35564)                                              
+01:36:33.420 [INFO] (policy.py:147) Session be5becbad0b5496d88e4dbc990140cf8: left shoulder is view 1, scores [-15.533271  19.65419 ]
+01:36:50.633 [INFO] (policy.py:176) Session 14bea78a20e24c6ca5d39e6466ee3bb3: 22 calls, inference mean 237 ms, max 258 ms
+01:36:54.185 [INFO] (policy.py:176) Session c2f7af10c50846a8be0ab3c7c779f76a: 32 calls, inference mean 234 ms, max 256 ms
+INFO:     ('10.80.0.19', 43820) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:36:58.033 [INFO] (server.py:200) Connected to ('10.80.0.19', 43820)                                              
+01:36:58.051 [INFO] (policy.py:147) Session c7998015635f4b31b170d2c80f367457: left shoulder is view 0, scores [ 23.394548 -16.65489 ]
+INFO:     ('10.80.0.19', 35238) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:37:12.842 [INFO] (server.py:200) Connected to ('10.80.0.19', 35238)                                              
+01:37:13.112 [INFO] (policy.py:147) Session 12a7f61bc34d40d5865888df9b10e964: left shoulder is view 1, scores [-17.053759  18.02535 ]
+01:37:39.158 [INFO] (policy.py:176) Session be5becbad0b5496d88e4dbc990140cf8: 14 calls, inference mean 234 ms, max 243 ms
+01:37:44.570 [INFO] (policy.py:176) Session 74b5fd6cd9d74f77be65bbfad49916c9: 50 calls, inference mean 238 ms, max 266 ms
+INFO:     ('10.80.0.19', 46490) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:37:46.369 [INFO] (server.py:200) Connected to ('10.80.0.19', 46490)                                              
+01:37:46.387 [INFO] (policy.py:147) Session c3e425d4516c469ea39856ef200a76de: left shoulder is view 1, scores [-14.431867  17.251526]
+INFO:     ('10.80.0.19', 46502) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:37:49.414 [INFO] (server.py:200) Connected to ('10.80.0.19', 46502)                                              
+01:37:49.434 [INFO] (policy.py:147) Session 4677d7d0bdb04aa1af45aabe8fe8ab07: left shoulder is view 0, scores [  9.726246 -17.699368]
+01:37:58.360 [INFO] (policy.py:176) Session 4677d7d0bdb04aa1af45aabe8fe8ab07: 5 calls, inference mean 239 ms, max 254 ms
+INFO:     ('10.80.0.19', 37876) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:38:02.477 [INFO] (server.py:200) Connected to ('10.80.0.19', 37876)                                              
+01:38:02.733 [INFO] (policy.py:147) Session c38dfcfc39b748a4b393eb6938cc0003: left shoulder is view 0, scores [ 12.406915 -22.84238 ]
+01:38:04.048 [INFO] (policy.py:176) Session 324d7a0502ac455fb045be1cf8babb99: 15 calls, inference mean 234 ms, max 239 ms
+01:38:05.953 [INFO] (policy.py:176) Session c7998015635f4b31b170d2c80f367457: 41 calls, inference mean 238 ms, max 271 ms
+INFO:     ('10.80.0.19', 37892) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:38:09.084 [INFO] (server.py:200) Connected to ('10.80.0.19', 37892)                                              
+01:38:09.535 [INFO] (policy.py:147) Session ea608ad4328f4d678ea9d40cb6290f1b: left shoulder is view 0, scores [ 21.635815 -12.570523]
+INFO:     ('10.80.0.19', 47978) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:38:12.696 [INFO] (server.py:200) Connected to ('10.80.0.19', 47978)                                              
+01:38:12.858 [INFO] (policy.py:147) Session 49ae5ef4558847d6a576b82bb90120ba: left shoulder is view 0, scores [ 25.022575 -16.034458]
+01:38:14.217 [INFO] (policy.py:176) Session 6523ace3af06411d87af1de1cc08b1e6: 25 calls, inference mean 239 ms, max 257 ms
+INFO:     ('10.80.0.19', 47980) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:38:20.753 [INFO] (server.py:200) Connected to ('10.80.0.19', 47980)                                              
+01:38:20.919 [INFO] (policy.py:147) Session 7920e6c32dcb46cc882e4ee2bb753b52: left shoulder is view 0, scores [ 12.19844  -16.100319]
+01:38:21.397 [INFO] (policy.py:176) Session ea608ad4328f4d678ea9d40cb6290f1b: 6 calls, inference mean 236 ms, max 244 ms
+INFO:     ('10.80.0.19', 56286) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:38:28.066 [INFO] (server.py:200) Connected to ('10.80.0.19', 56286)                                              
+01:38:28.086 [INFO] (policy.py:147) Session 83bc3d5676ea4e2a8e791c82689ac7f4: left shoulder is view 0, scores [  5.205816 -12.338827]
+01:38:45.193 [INFO] (policy.py:176) Session bd47f5cf8a7a49d6a1c013fbe9d06d71: 59 calls, inference mean 236 ms, max 261 ms
+01:38:46.730 [INFO] (policy.py:176) Session 982bcd425974404ca19fe1d8a596b60e: 39 calls, inference mean 236 ms, max 254 ms
+INFO:     ('10.80.0.19', 60138) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:38:47.472 [INFO] (server.py:200) Connected to ('10.80.0.19', 60138)                                              
+01:38:47.710 [INFO] (policy.py:147) Session 720f3612be9544b4a719262e4a846134: left shoulder is view 1, scores [-14.575585  11.117005]
+01:38:47.963 [INFO] (policy.py:176) Session 49ae5ef4558847d6a576b82bb90120ba: 11 calls, inference mean 236 ms, max 252 ms
+INFO:     ('10.80.0.19', 44778) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:38:53.626 [INFO] (server.py:200) Connected to ('10.80.0.19', 44778)                                              
+01:38:53.648 [INFO] (policy.py:147) Session 1e440cbf4a1e403b98dc4ecdf1555b0f: left shoulder is view 1, scores [-20.364481   9.311933]
+INFO:     ('10.80.0.19', 44788) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:38:55.975 [INFO] (server.py:200) Connected to ('10.80.0.19', 44788)                                              
+01:38:56.376 [INFO] (policy.py:147) Session ab020f07026148b396714341b0882ef2: left shoulder is view 0, scores [ 15.603554 -17.713146]
+01:38:59.478 [INFO] (policy.py:176) Session a9db07185195413fa70ab15dc563185f: 26 calls, inference mean 235 ms, max 255 ms
+INFO:     ('10.80.0.19', 48566) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:39:03.261 [INFO] (server.py:200) Connected to ('10.80.0.19', 48566)                                              
+01:39:03.380 [INFO] (policy.py:147) Session 09fe6b5897fb499eae29d84f0fda090e: left shoulder is view 1, scores [-17.006504  15.89227 ]
+01:39:15.310 [INFO] (policy.py:176) Session 83bc3d5676ea4e2a8e791c82689ac7f4: 12 calls, inference mean 238 ms, max 251 ms
+01:39:15.418 [INFO] (policy.py:176) Session 09fe6b5897fb499eae29d84f0fda090e: 8 calls, inference mean 240 ms, max 255 ms
+INFO:     ('10.80.0.19', 55276) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:39:19.081 [INFO] (server.py:200) Connected to ('10.80.0.19', 55276)                                              
+01:39:19.151 [INFO] (policy.py:147) Session 5afa0150a3124fcc93589625b778d58d: left shoulder is view 0, scores [ 13.463983 -15.832482]
+01:39:19.895 [INFO] (policy.py:176) Session ab020f07026148b396714341b0882ef2: 7 calls, inference mean 242 ms, max 258 ms
+INFO:     ('10.80.0.19', 55288) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:39:20.412 [INFO] (server.py:200) Connected to ('10.80.0.19', 55288)                                              
+01:39:20.676 [INFO] (policy.py:147) Session ad3b8d2c6b464b2aac3437c942fe4d03: left shoulder is view 1, scores [-15.648593  11.798518]
+INFO:     ('10.80.0.19', 41980) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:39:28.635 [INFO] (server.py:200) Connected to ('10.80.0.19', 41980)                                              
+01:39:28.657 [INFO] (policy.py:147) Session 3cd4f96280384347998f45aacab156a8: left shoulder is view 0, scores [ 13.468296 -17.146332]
+01:39:29.878 [INFO] (policy.py:176) Session 7920e6c32dcb46cc882e4ee2bb753b52: 14 calls, inference mean 241 ms, max 279 ms
+01:39:31.979 [INFO] (policy.py:176) Session 720f3612be9544b4a719262e4a846134: 26 calls, inference mean 236 ms, max 261 ms
+INFO:     ('10.80.0.19', 39854) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:39:38.488 [INFO] (server.py:200) Connected to ('10.80.0.19', 39854)                                              
+01:39:38.823 [INFO] (policy.py:147) Session fccfe2302e3648f3b2e54718c9979787: left shoulder is view 0, scores [16.232996  3.098988]
+01:39:39.079 [INFO] (policy.py:176) Session 5afa0150a3124fcc93589625b778d58d: 12 calls, inference mean 236 ms, max 252 ms
+INFO:     ('10.80.0.19', 39856) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:39:40.660 [INFO] (server.py:200) Connected to ('10.80.0.19', 39856)                                              
+01:39:40.678 [INFO] (policy.py:147) Session 6dacedd9bcd8496a9350bb813560793f: left shoulder is view 1, scores [-19.290752  21.24511 ]
+INFO:     ('10.80.0.19', 38072) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:39:55.393 [INFO] (server.py:200) Connected to ('10.80.0.19', 38072)                                              
+01:39:55.874 [INFO] (policy.py:147) Session 7829b1d025434ae1b1562b000b5ae9be: left shoulder is view 0, scores [ 18.232689 -17.426609]
+01:40:02.406 [INFO] (policy.py:176) Session ad3b8d2c6b464b2aac3437c942fe4d03: 13 calls, inference mean 239 ms, max 267 ms
+INFO:     ('10.80.0.19', 49460) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:40:05.958 [INFO] (server.py:200) Connected to ('10.80.0.19', 49460)                                              
+01:40:05.978 [INFO] (policy.py:147) Session dafa0ff812ac4df687d6508f21700e82: left shoulder is view 1, scores [-19.6927   23.96011]
+01:40:08.598 [INFO] (policy.py:176) Session c3e425d4516c469ea39856ef200a76de: 33 calls, inference mean 239 ms, max 261 ms
+INFO:     ('10.80.0.19', 40332) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:40:14.388 [INFO] (server.py:200) Connected to ('10.80.0.19', 40332)                                              
+01:40:14.527 [INFO] (policy.py:147) Session f3d303f72dbe4764b3e9529b1a21b1b4: left shoulder is view 1, scores [-11.553967  11.087201]
+01:40:22.846 [INFO] (policy.py:176) Session 78d485abf9034a42afe58ecd6fad75fe: 52 calls, inference mean 236 ms, max 260 ms
+01:40:24.461 [INFO] (policy.py:176) Session dac02eb690fa4f38ac2b45a8d6759a01: 60 calls, inference mean 237 ms, max 256 ms
+INFO:     ('10.80.0.19', 40354) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:40:26.958 [INFO] (server.py:200) Connected to ('10.80.0.19', 40354)                                              
+01:40:27.201 [INFO] (policy.py:147) Session 67381d2683c148c4975d36958d8efd78: left shoulder is view 1, scores [-15.498097  16.603512]
+01:40:27.901 [INFO] (policy.py:176) Session c38dfcfc39b748a4b393eb6938cc0003: 61 calls, inference mean 237 ms, max 258 ms
+INFO:     ('10.80.0.19', 40358) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:40:28.321 [INFO] (server.py:200) Connected to ('10.80.0.19', 40358)                                              
+01:40:28.340 [INFO] (policy.py:147) Session c9f400afff9c47a499e0aedacc5e0a34: left shoulder is view 0, scores [ 14.3538065 -12.116696 ]
+INFO:     ('10.80.0.19', 59832) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:40:36.549 [INFO] (server.py:200) Connected to ('10.80.0.19', 59832)                                              
+01:40:37.132 [INFO] (policy.py:147) Session 3637401e0424472296c3f2fe7c678195: left shoulder is view 0, scores [ 21.562868 -15.02875 ]
+01:40:40.827 [INFO] (policy.py:176) Session 67381d2683c148c4975d36958d8efd78: 10 calls, inference mean 237 ms, max 250 ms
+01:40:45.296 [INFO] (policy.py:176) Session c9f400afff9c47a499e0aedacc5e0a34: 10 calls, inference mean 240 ms, max 252 ms
+INFO:     ('10.80.0.19', 34524) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:40:46.158 [INFO] (server.py:200) Connected to ('10.80.0.19', 34524)                                              
+01:40:46.180 [INFO] (policy.py:147) Session 7304e165bcf94e98a2e840e894334c5f: left shoulder is view 1, scores [-18.87313   21.421238]
+INFO:     ('10.80.0.19', 34530) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:40:49.270 [INFO] (server.py:200) Connected to ('10.80.0.19', 34530)                                              
+01:40:49.389 [INFO] (policy.py:147) Session dd9d41ec703d497da3157f98210fceff: left shoulder is view 0, scores [  9.962595 -10.737058]
+01:40:55.550 [INFO] (policy.py:176) Session dafa0ff812ac4df687d6508f21700e82: 28 calls, inference mean 238 ms, max 275 ms
+01:41:03.653 [INFO] (policy.py:176) Session 3637401e0424472296c3f2fe7c678195: 7 calls, inference mean 233 ms, max 248 ms
+01:41:09.277 [INFO] (policy.py:176) Session 1e440cbf4a1e403b98dc4ecdf1555b0f: 29 calls, inference mean 238 ms, max 254 ms
+INFO:     ('10.80.0.19', 37512) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:41:09.767 [INFO] (server.py:200) Connected to ('10.80.0.19', 37512)                                              
+01:41:09.967 [INFO] (policy.py:147) Session 51145e1079ec451aa1e1267a87162d24: left shoulder is view 0, scores [ 20.229645 -15.160962]
+INFO:     ('10.80.0.19', 37518) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:41:10.153 [INFO] (server.py:200) Connected to ('10.80.0.19', 37518)                                              
+01:41:10.212 [INFO] (policy.py:147) Session 7b9b77706c5c4a72b85f2ec136e375e6: left shoulder is view 1, scores [-18.748604  15.937745]
+INFO:     ('10.80.0.19', 57798) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:41:14.066 [INFO] (server.py:200) Connected to ('10.80.0.19', 57798)                                              
+01:41:14.139 [INFO] (policy.py:147) Session 920547abfffb4af995be8911e7886042: left shoulder is view 1, scores [-13.357442  18.475761]
+01:41:44.599 [INFO] (policy.py:176) Session 6dacedd9bcd8496a9350bb813560793f: 19 calls, inference mean 238 ms, max 249 ms
+01:41:45.616 [INFO] (policy.py:176) Session 7304e165bcf94e98a2e840e894334c5f: 27 calls, inference mean 236 ms, max 258 ms
+INFO:     ('10.80.0.19', 44660) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:41:50.108 [INFO] (server.py:200) Connected to ('10.80.0.19', 44660)                                              
+01:41:50.128 [INFO] (policy.py:147) Session 84b7cd44a5274a5bababfb3c27e4b123: left shoulder is view 1, scores [-17.015572  18.5852  ]
+INFO:     ('10.80.0.19', 39870) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:41:52.258 [INFO] (server.py:200) Connected to ('10.80.0.19', 39870)                                              
+01:41:52.468 [INFO] (policy.py:147) Session 280594b8cfba4937b6fda7f7278d93d5: left shoulder is view 1, scores [-14.824091   7.839246]
+01:42:02.780 [INFO] (policy.py:176) Session 84b7cd44a5274a5bababfb3c27e4b123: 7 calls, inference mean 236 ms, max 238 ms
+INFO:     ('10.80.0.19', 56214) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:42:06.471 [INFO] (server.py:200) Connected to ('10.80.0.19', 56214)                                              
+01:42:06.493 [INFO] (policy.py:147) Session bd3d5d0739c6435c9eefa169f2403b82: left shoulder is view 1, scores [-17.601059  15.762284]
+01:42:15.829 [INFO] (policy.py:176) Session f3d303f72dbe4764b3e9529b1a21b1b4: 40 calls, inference mean 238 ms, max 268 ms
+INFO:     ('10.80.0.19', 38778) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:42:24.702 [INFO] (server.py:200) Connected to ('10.80.0.19', 38778)                                              
+01:42:24.820 [INFO] (policy.py:147) Session d518a8c09f17430c9857cf5cbc716f46: left shoulder is view 1, scores [-22.011635  18.12502 ]
+01:42:29.575 [INFO] (policy.py:176) Session fccfe2302e3648f3b2e54718c9979787: 40 calls, inference mean 239 ms, max 268 ms
+INFO:     ('10.80.0.19', 58274) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:42:40.245 [INFO] (server.py:200) Connected to ('10.80.0.19', 58274)                                              
+01:42:40.386 [INFO] (policy.py:147) Session fa554b6167e6423d858c0a759055623c: left shoulder is view 0, scores [  9.5750475 -16.916437 ]
+01:42:46.740 [INFO] (policy.py:176) Session d518a8c09f17430c9857cf5cbc716f46: 14 calls, inference mean 235 ms, max 251 ms
+01:42:47.273 [INFO] (policy.py:176) Session 920547abfffb4af995be8911e7886042: 40 calls, inference mean 238 ms, max 263 ms
+INFO:     ('10.80.0.19', 57250) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:42:50.611 [INFO] (server.py:200) Connected to ('10.80.0.19', 57250)                                              
+01:42:50.957 [INFO] (policy.py:147) Session a893887713544eb59e888d01230a6bda: left shoulder is view 1, scores [-19.816368   8.029105]
+INFO:     ('10.80.0.19', 45446) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:42:53.305 [INFO] (server.py:200) Connected to ('10.80.0.19', 45446)                                              
+01:42:53.923 [INFO] (policy.py:147) Session 44058af0b99a4ed8a37f0e80d704a77c: left shoulder is view 1, scores [-18.475792  18.085562]
+01:43:00.658 [INFO] (policy.py:176) Session fa554b6167e6423d858c0a759055623c: 5 calls, inference mean 238 ms, max 243 ms
+INFO:     ('10.80.0.19', 60240) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:43:04.244 [INFO] (server.py:200) Connected to ('10.80.0.19', 60240)                                              
+01:43:04.375 [INFO] (policy.py:147) Session cc6da1ef4de34e2cb5e25e65299f1093: left shoulder is view 0, scores [ 19.860836 -22.826782]
+01:43:13.619 [INFO] (policy.py:176) Session 6d443f157c0f4e44825f9b5f6991978f: 50 calls, inference mean 236 ms, max 243 ms
+INFO:     ('10.80.0.19', 53178) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:43:20.485 [INFO] (server.py:200) Connected to ('10.80.0.19', 53178)                                              
+01:43:20.731 [INFO] (policy.py:147) Session befe789a8c7b4ce79adf4b147023de68: left shoulder is view 1, scores [-17.385715   10.4390545]
+01:43:36.016 [INFO] (policy.py:176) Session a893887713544eb59e888d01230a6bda: 35 calls, inference mean 235 ms, max 249 ms
+INFO:     ('10.80.0.19', 60752) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:43:40.411 [INFO] (server.py:200) Connected to ('10.80.0.19', 60752)                                              
+01:43:40.636 [INFO] (policy.py:147) Session 5e22f22118b14bf9954c4fb265c8e348: left shoulder is view 1, scores [-12.929341  23.95269 ]
+01:43:51.837 [INFO] (policy.py:176) Session 3cd4f96280384347998f45aacab156a8: 41 calls, inference mean 236 ms, max 252 ms
+01:43:53.297 [INFO] (policy.py:176) Session dd9d41ec703d497da3157f98210fceff: 54 calls, inference mean 236 ms, max 252 ms
+INFO:     ('10.80.0.19', 42390) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:43:55.821 [INFO] (server.py:200) Connected to ('10.80.0.19', 42390)                                              
+01:43:55.842 [INFO] (policy.py:147) Session f9190bb3193a412fb827bb3491d35b12: left shoulder is view 0, scores [ 13.887213 -18.925932]
+INFO:     ('10.80.0.19', 42406) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:43:59.879 [INFO] (server.py:200) Connected to ('10.80.0.19', 42406)                                              
+01:43:59.901 [INFO] (policy.py:147) Session c7bccd89b33b468d973aa742a6041e51: left shoulder is view 0, scores [14.805478 -9.072202]
+01:44:05.075 [INFO] (policy.py:176) Session f9190bb3193a412fb827bb3491d35b12: 6 calls, inference mean 236 ms, max 239 ms
+01:44:06.193 [INFO] (policy.py:176) Session 44058af0b99a4ed8a37f0e80d704a77c: 39 calls, inference mean 235 ms, max 243 ms
+INFO:     ('10.80.0.19', 38394) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:44:08.139 [INFO] (server.py:200) Connected to ('10.80.0.19', 38394)                                              
+01:44:08.164 [INFO] (policy.py:147) Session 0e73980b09a04cb0885d8fbaca155f28: left shoulder is view 0, scores [ 21.343428 -20.674496]
+INFO:     ('10.80.0.19', 33984) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:44:14.440 [INFO] (server.py:200) Connected to ('10.80.0.19', 33984)                                              
+01:44:14.502 [INFO] (policy.py:147) Session ba28f6d502e44f29bc06560482f6bab9: left shoulder is view 1, scores [-15.40968   20.473186]
+01:44:38.020 [INFO] (policy.py:176) Session 5e22f22118b14bf9954c4fb265c8e348: 39 calls, inference mean 235 ms, max 246 ms
+01:44:38.372 [INFO] (policy.py:176) Session befe789a8c7b4ce79adf4b147023de68: 14 calls, inference mean 237 ms, max 245 ms
+INFO:     ('10.80.0.19', 56160) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:44:46.696 [INFO] (server.py:200) Connected to ('10.80.0.19', 56160)                                              
+01:44:46.861 [INFO] (policy.py:147) Session 637e63bf986c485cb51abb4727627297: left shoulder is view 1, scores [-10.30544   21.632288]
+01:44:47.997 [INFO] (policy.py:176) Session bd3d5d0739c6435c9eefa169f2403b82: 57 calls, inference mean 237 ms, max 259 ms
+01:44:48.136 [INFO] (policy.py:176) Session c7bccd89b33b468d973aa742a6041e51: 13 calls, inference mean 235 ms, max 241 ms
+INFO:     ('10.80.0.19', 56174) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:44:49.727 [INFO] (server.py:200) Connected to ('10.80.0.19', 56174)                                              
+01:44:49.745 [INFO] (policy.py:147) Session 02e8ae05607649bc8be052cbdb41ba0f: left shoulder is view 1, scores [-20.0043    14.398186]
+INFO:     ('10.80.0.19', 58368) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:44:52.275 [INFO] (server.py:200) Connected to ('10.80.0.19', 58368)                                              
+01:44:52.297 [INFO] (policy.py:147) Session 03925cd05b114d54af410a2ee073b189: left shoulder is view 1, scores [-9.085586 16.722864]
+INFO:     ('10.80.0.19', 58378) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:44:56.497 [INFO] (server.py:200) Connected to ('10.80.0.19', 58378)                                              
+01:44:56.871 [INFO] (policy.py:147) Session 610a1714e1e545989ea6856bb017caa3: left shoulder is view 0, scores [15.45745  -8.837209]
+01:45:04.220 [INFO] (policy.py:176) Session 0e73980b09a04cb0885d8fbaca155f28: 22 calls, inference mean 238 ms, max 246 ms
+INFO:     ('10.80.0.19', 35596) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:45:09.353 [INFO] (server.py:200) Connected to ('10.80.0.19', 35596)                                              
+01:45:09.373 [INFO] (policy.py:147) Session b9a49f18c7a04dbdb00361b28818ad26: left shoulder is view 0, scores [ 20.24151 -14.52691]
+01:45:27.326 [INFO] (policy.py:176) Session 51145e1079ec451aa1e1267a87162d24: 52 calls, inference mean 237 ms, max 250 ms
+INFO:     ('10.80.0.19', 42036) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:45:31.591 [INFO] (server.py:200) Connected to ('10.80.0.19', 42036)                                              
+01:45:31.958 [INFO] (policy.py:147) Session 7ab28d37f3a24b668670c1d0bcdfc527: left shoulder is view 0, scores [ 19.251368 -13.355084]
+01:45:40.804 [INFO] (policy.py:176) Session 03925cd05b114d54af410a2ee073b189: 21 calls, inference mean 233 ms, max 239 ms
+01:45:41.511 [INFO] (policy.py:176) Session 7ab28d37f3a24b668670c1d0bcdfc527: 5 calls, inference mean 231 ms, max 234 ms
+01:45:43.854 [INFO] (policy.py:176) Session cc6da1ef4de34e2cb5e25e65299f1093: 58 calls, inference mean 236 ms, max 247 ms
+INFO:     ('10.80.0.19', 53758) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:45:44.991 [INFO] (server.py:200) Connected to ('10.80.0.19', 53758)                                              
+01:45:45.026 [INFO] (policy.py:147) Session ea8027bd94c2418e867fa61821980ade: left shoulder is view 0, scores [ 14.873633 -15.637837]
+INFO:     ('10.80.0.19', 53762) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:45:47.931 [INFO] (server.py:200) Connected to ('10.80.0.19', 53762)                                              
+01:45:48.319 [INFO] (policy.py:147) Session 648dd59ee09e4490a32bd8b73fef7c58: left shoulder is view 1, scores [-15.144758  12.639364]
+INFO:     ('10.80.0.19', 53764) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:45:49.275 [INFO] (server.py:200) Connected to ('10.80.0.19', 53764)                                              
+01:45:49.745 [INFO] (policy.py:147) Session e62eeef79f2044b4b73938abc4ebb405: left shoulder is view 0, scores [  9.6934   -15.592884]
+01:45:49.980 [INFO] (policy.py:176) Session ba28f6d502e44f29bc06560482f6bab9: 40 calls, inference mean 236 ms, max 245 ms
+INFO:     ('10.80.0.19', 34938) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:45:53.861 [INFO] (server.py:200) Connected to ('10.80.0.19', 34938)                                              
+01:45:53.883 [INFO] (policy.py:147) Session 020da645794646c49042aad18734de97: left shoulder is view 1, scores [-19.27882     1.6228626]
+01:46:14.587 [INFO] (policy.py:176) Session e62eeef79f2044b4b73938abc4ebb405: 9 calls, inference mean 233 ms, max 239 ms
+01:46:18.384 [INFO] (policy.py:176) Session ea8027bd94c2418e867fa61821980ade: 11 calls, inference mean 237 ms, max 245 ms
+01:46:18.833 [INFO] (policy.py:176) Session b9a49f18c7a04dbdb00361b28818ad26: 27 calls, inference mean 234 ms, max 246 ms
+INFO:     ('10.80.0.19', 33314) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:46:19.150 [INFO] (server.py:200) Connected to ('10.80.0.19', 33314)                                              
+01:46:19.169 [INFO] (policy.py:147) Session cc59504a7a9c4770be08bd6a7c95447b: left shoulder is view 0, scores [ 12.571694 -16.429243]
+INFO:     ('10.80.0.19', 58138) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:46:25.995 [INFO] (server.py:200) Connected to ('10.80.0.19', 58138)                                              
+01:46:26.015 [INFO] (policy.py:147) Session 40e8ad8859304563979d71c54c84ce54: left shoulder is view 0, scores [13.794069 -4.643908]
+INFO:     ('10.80.0.19', 58148) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:46:26.036 [INFO] (server.py:200) Connected to ('10.80.0.19', 58148)                                              
+01:46:26.251 [INFO] (policy.py:147) Session 9f22360948794498bf0cae2528b32fc8: left shoulder is view 0, scores [ 11.375651 -12.018851]
+01:46:26.719 [INFO] (policy.py:176) Session 12a7f61bc34d40d5865888df9b10e964: 51 calls, inference mean 237 ms, max 263 ms
+INFO:     ('10.80.0.19', 40086) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:46:34.350 [INFO] (server.py:200) Connected to ('10.80.0.19', 40086)                                              
+01:46:34.373 [INFO] (policy.py:147) Session c884ecb8028544eba3881a320ad359c9: left shoulder is view 1, scores [-20.309532   9.203184]
+01:46:54.622 [INFO] (policy.py:176) Session 648dd59ee09e4490a32bd8b73fef7c58: 11 calls, inference mean 233 ms, max 238 ms
+01:46:54.875 [INFO] (policy.py:176) Session 637e63bf986c485cb51abb4727627297: 40 calls, inference mean 234 ms, max 250 ms
+INFO:     ('10.80.0.19', 52954) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:46:59.247 [INFO] (server.py:200) Connected to ('10.80.0.19', 52954)                                              
+01:46:59.267 [INFO] (policy.py:147) Session 9b9af99ed77d4a8d904fa7489e57603c: left shoulder is view 1, scores [-16.458858  21.250612]
+INFO:     ('10.80.0.19', 52962) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:47:00.722 [INFO] (server.py:200) Connected to ('10.80.0.19', 52962)                                              
+01:47:00.901 [INFO] (policy.py:147) Session 87b8d31f3c5b4557b230e0d07b5cf619: left shoulder is view 1, scores [-20.438114  15.342479]
+01:47:10.184 [INFO] (policy.py:176) Session 9b9af99ed77d4a8d904fa7489e57603c: 5 calls, inference mean 238 ms, max 247 ms
+01:47:10.267 [INFO] (policy.py:176) Session 020da645794646c49042aad18734de97: 38 calls, inference mean 235 ms, max 250 ms
+INFO:     ('10.80.0.19', 56958) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:47:19.997 [INFO] (server.py:200) Connected to ('10.80.0.19', 56958)                                              
+01:47:20.047 [INFO] (policy.py:147) Session 21cbf7d93a75457f9667ddc5256c5851: left shoulder is view 1, scores [-11.252484  13.87194 ]
+01:47:35.915 [INFO] (policy.py:176) Session 21cbf7d93a75457f9667ddc5256c5851: 6 calls, inference mean 235 ms, max 253 ms
+INFO:     ('10.80.0.19', 39660) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:47:41.150 [INFO] (server.py:200) Connected to ('10.80.0.19', 39660)                                              
+01:47:41.169 [INFO] (policy.py:147) Session b947c99ca4114123b57fd8c41c0eb1c9: left shoulder is view 1, scores [-12.249474  18.25536 ]
+01:47:44.649 [INFO] (policy.py:176) Session 02e8ae05607649bc8be052cbdb41ba0f: 38 calls, inference mean 235 ms, max 259 ms
+01:47:44.911 [INFO] (policy.py:176) Session 40e8ad8859304563979d71c54c84ce54: 26 calls, inference mean 236 ms, max 260 ms
+INFO:     ('10.80.0.19', 40646) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:47:48.486 [INFO] (server.py:200) Connected to ('10.80.0.19', 40646)                                              
+01:47:48.509 [INFO] (policy.py:147) Session 9ee09042ae8c44f1bbabdd3d15f639de: left shoulder is view 1, scores [-21.16838   18.795256]
+INFO:     ('10.80.0.19', 40648) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:47:50.194 [INFO] (server.py:200) Connected to ('10.80.0.19', 40648)                                              
+01:47:50.215 [INFO] (policy.py:147) Session 1fc5803e4d484eb58ca8fe003ee426cb: left shoulder is view 0, scores [ 16.99474  -15.413852]
+01:47:51.958 [INFO] (policy.py:176) Session 9ee09042ae8c44f1bbabdd3d15f639de: 2 calls, inference mean 230 ms, max 234 ms
+INFO:     ('10.80.0.19', 49176) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:47:59.001 [INFO] (server.py:200) Connected to ('10.80.0.19', 49176)                                              
+01:47:59.022 [INFO] (policy.py:147) Session 7bf1acad10764ba1b275603e36486191: left shoulder is view 1, scores [-14.45149  16.05658]
+01:48:19.164 [INFO] (policy.py:176) Session 280594b8cfba4937b6fda7f7278d93d5: 52 calls, inference mean 236 ms, max 259 ms
+01:48:22.018 [INFO] (policy.py:176) Session cc59504a7a9c4770be08bd6a7c95447b: 28 calls, inference mean 234 ms, max 268 ms
+INFO:     ('10.80.0.19', 48062) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:48:25.424 [INFO] (server.py:200) Connected to ('10.80.0.19', 48062)                                              
+01:48:25.586 [INFO] (policy.py:147) Session f8512218f51441e890bdfd134d5215ec: left shoulder is view 1, scores [-14.223908  13.501647]
+INFO:     ('10.80.0.19', 48068) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:48:26.317 [INFO] (server.py:200) Connected to ('10.80.0.19', 48068)                                              
+01:48:26.558 [INFO] (policy.py:147) Session da95902a39ed4d6180280b38c505769c: left shoulder is view 0, scores [ 32.079292 -19.967392]
+01:48:32.942 [INFO] (policy.py:176) Session 87b8d31f3c5b4557b230e0d07b5cf619: 42 calls, inference mean 235 ms, max 261 ms
+01:48:34.358 [INFO] (policy.py:176) Session 7b9b77706c5c4a72b85f2ec136e375e6: 52 calls, inference mean 237 ms, max 259 ms
+INFO:     ('10.80.0.19', 36956) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:48:37.462 [INFO] (server.py:200) Connected to ('10.80.0.19', 36956)                                              
+01:48:37.744 [INFO] (policy.py:147) Session 2ecd635491a84bd6a54f81545377dffc: left shoulder is view 1, scores [-16.807308  21.436764]
+INFO:     ('10.80.0.19', 36964) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:48:38.352 [INFO] (server.py:200) Connected to ('10.80.0.19', 36964)                                              
+01:48:38.371 [INFO] (policy.py:147) Session e6ba71b895264f2e91ac1eab5902633b: left shoulder is view 1, scores [-16.178144   12.9049635]
+01:48:38.614 [INFO] (policy.py:176) Session da95902a39ed4d6180280b38c505769c: 8 calls, inference mean 237 ms, max 249 ms
+01:48:39.726 [INFO] (policy.py:176) Session 7829b1d025434ae1b1562b000b5ae9be: 51 calls, inference mean 235 ms, max 248 ms
+INFO:     ('10.80.0.19', 45210) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:48:44.438 [INFO] (server.py:200) Connected to ('10.80.0.19', 45210)                                              
+INFO:     ('10.80.0.19', 45226) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:48:44.449 [INFO] (server.py:200) Connected to ('10.80.0.19', 45226)                                              
+01:48:45.257 [INFO] (policy.py:147) Session 220885234a984e27b98d0374e95a92ee: left shoulder is view 0, scores [ 17.906616 -19.56854 ]
+01:48:45.490 [INFO] (policy.py:147) Session 146da8b265e6487084445b7588178bb5: left shoulder is view 0, scores [ 25.569466 -11.821677]
+01:48:48.107 [INFO] (policy.py:176) Session 2ecd635491a84bd6a54f81545377dffc: 5 calls, inference mean 235 ms, max 236 ms
+01:48:48.833 [INFO] (policy.py:176) Session b947c99ca4114123b57fd8c41c0eb1c9: 18 calls, inference mean 237 ms, max 257 ms
+INFO:     ('10.80.0.19', 39818) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:48:52.993 [INFO] (server.py:200) Connected to ('10.80.0.19', 39818)                                              
+01:48:53.377 [INFO] (policy.py:147) Session 7469620fd72949dc8994c212bc3a1904: left shoulder is view 1, scores [-13.539939  16.32156 ]
+INFO:     ('10.80.0.19', 39830) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:48:53.925 [INFO] (server.py:200) Connected to ('10.80.0.19', 39830)                                              
+01:48:54.031 [INFO] (policy.py:147) Session 99657da4e7e84b99b7c342ab0c9a6593: left shoulder is view 1, scores [-14.386384  24.952337]
+01:48:54.740 [INFO] (policy.py:176) Session e6ba71b895264f2e91ac1eab5902633b: 11 calls, inference mean 237 ms, max 242 ms
+INFO:     ('10.80.0.19', 39836) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:48:58.709 [INFO] (server.py:200) Connected to ('10.80.0.19', 39836)                                              
+01:48:58.729 [INFO] (policy.py:147) Session 2de14714347743e9bdafda82aef5e4c5: left shoulder is view 1, scores [-15.476013  18.451939]
+01:49:03.339 [INFO] (policy.py:176) Session 146da8b265e6487084445b7588178bb5: 8 calls, inference mean 235 ms, max 240 ms
+01:49:08.704 [INFO] (policy.py:176) Session 7bf1acad10764ba1b275603e36486191: 41 calls, inference mean 236 ms, max 253 ms
+INFO:     ('10.80.0.19', 33008) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:49:08.732 [INFO] (server.py:200) Connected to ('10.80.0.19', 33008)                                              
+01:49:08.752 [INFO] (policy.py:147) Session 2215c0739f014fa29a43fdbbc1da95c6: left shoulder is view 0, scores [ 20.51408 -24.09245]
+INFO:     ('10.80.0.19', 45470) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:49:15.854 [INFO] (server.py:200) Connected to ('10.80.0.19', 45470)                                              
+01:49:16.279 [INFO] (policy.py:147) Session fc6e007b2f134dfe88138c82c084a495: left shoulder is view 1, scores [-13.071078  25.282032]
+01:49:32.128 [INFO] (policy.py:176) Session 7469620fd72949dc8994c212bc3a1904: 15 calls, inference mean 235 ms, max 242 ms
+INFO:     ('10.80.0.19', 36660) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:49:41.384 [INFO] (server.py:200) Connected to ('10.80.0.19', 36660)                                              
+01:49:41.505 [INFO] (policy.py:147) Session b1b5c6eff75e47738928fe2baf4301b1: left shoulder is view 1, scores [-14.185248  19.267334]
+01:49:46.076 [INFO] (policy.py:176) Session 220885234a984e27b98d0374e95a92ee: 15 calls, inference mean 235 ms, max 255 ms
+01:49:47.579 [INFO] (policy.py:176) Session 2de14714347743e9bdafda82aef5e4c5: 17 calls, inference mean 234 ms, max 248 ms
+01:49:52.785 [INFO] (policy.py:176) Session 99657da4e7e84b99b7c342ab0c9a6593: 27 calls, inference mean 233 ms, max 244 ms
+01:49:53.851 [INFO] (policy.py:176) Session 610a1714e1e545989ea6856bb017caa3: 27 calls, inference mean 235 ms, max 240 ms
+01:49:56.264 [INFO] (policy.py:176) Session f8512218f51441e890bdfd134d5215ec: 37 calls, inference mean 234 ms, max 248 ms
+INFO:     ('10.80.0.19', 58400) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:49:58.192 [INFO] (server.py:200) Connected to ('10.80.0.19', 58400)                                              
+INFO:     ('10.80.0.19', 58406) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:49:58.337 [INFO] (server.py:200) Connected to ('10.80.0.19', 58406)                                              
+01:49:58.364 [INFO] (policy.py:147) Session 1fa13ae80b44441a8233cc35a3805325: left shoulder is view 0, scores [ 19.62675  -14.917091]
+01:49:58.606 [INFO] (policy.py:147) Session fe4f5193c2b140cf87bf3aa99a389b70: left shoulder is view 1, scores [-20.646961  17.123112]
+INFO:     ('10.80.0.19', 58416) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:50:00.701 [INFO] (server.py:200) Connected to ('10.80.0.19', 58416)                                              
+01:50:00.873 [INFO] (policy.py:147) Session ea14487fb2e741a187d1231acabbd92c: left shoulder is view 1, scores [-9.248149 15.274665]
+01:50:08.638 [INFO] (policy.py:176) Session 1fa13ae80b44441a8233cc35a3805325: 8 calls, inference mean 235 ms, max 241 ms
+INFO:     ('10.80.0.19', 57958) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:50:10.383 [INFO] (server.py:200) Connected to ('10.80.0.19', 57958)                                              
+01:50:10.402 [INFO] (policy.py:147) Session 1b8ede684a784998be971c69e1f52259: left shoulder is view 1, scores [-13.473086  12.827089]
+INFO:     ('10.80.0.19', 50160) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:50:12.714 [INFO] (server.py:200) Connected to ('10.80.0.19', 50160)                                              
+01:50:12.736 [INFO] (policy.py:147) Session 1f99c07451494142896865dd1a3d4fe2: left shoulder is view 0, scores [ 17.71424 -16.01381]
+01:50:19.319 [INFO] (policy.py:176) Session 1f99c07451494142896865dd1a3d4fe2: 4 calls, inference mean 239 ms, max 242 ms
+INFO:     ('10.80.0.19', 39716) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:50:26.903 [INFO] (server.py:200) Connected to ('10.80.0.19', 39716)                                              
+01:50:27.321 [INFO] (policy.py:147) Session 4cd3291da42d42dba5016474635e5245: left shoulder is view 0, scores [ 24.165436 -13.690692]
+01:50:35.398 [INFO] (policy.py:176) Session 2215c0739f014fa29a43fdbbc1da95c6: 22 calls, inference mean 236 ms, max 258 ms
+01:50:48.882 [INFO] (policy.py:176) Session b1b5c6eff75e47738928fe2baf4301b1: 21 calls, inference mean 234 ms, max 254 ms
+01:50:51.369 [INFO] (policy.py:176) Session c884ecb8028544eba3881a320ad359c9: 56 calls, inference mean 235 ms, max 258 ms
+INFO:     ('10.80.0.19', 44902) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:50:54.212 [INFO] (server.py:200) Connected to ('10.80.0.19', 44902)                                              
+01:50:54.340 [INFO] (policy.py:147) Session 084b083a3ac743b487a4d0c91d0946cb: left shoulder is view 0, scores [ 23.344595 -10.604966]
+INFO:     ('10.80.0.19', 44916) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:50:56.997 [INFO] (server.py:200) Connected to ('10.80.0.19', 44916)                                              
+01:50:57.068 [INFO] (policy.py:147) Session fce913cb8fb4424197aaf1d6810dcfd4: left shoulder is view 1, scores [-9.266305 22.967484]
+01:51:00.277 [INFO] (policy.py:176) Session 1fc5803e4d484eb58ca8fe003ee426cb: 43 calls, inference mean 236 ms, max 260 ms
+INFO:     ('10.80.0.19', 49342) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:51:02.481 [INFO] (server.py:200) Connected to ('10.80.0.19', 49342)                                              
+01:51:02.624 [INFO] (policy.py:147) Session 45f5d55a4b184e6ba38818db71d37103: left shoulder is view 1, scores [-18.49994  23.56248]
+INFO:     ('10.80.0.19', 49354) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:51:04.460 [INFO] (server.py:200) Connected to ('10.80.0.19', 49354)                                              
+01:51:04.481 [INFO] (policy.py:147) Session d4fec01eff984aedae897e4cf92336a3: left shoulder is view 0, scores [ 22.172752 -16.968845]
+01:51:10.125 [INFO] (policy.py:176) Session fc6e007b2f134dfe88138c82c084a495: 42 calls, inference mean 235 ms, max 267 ms
+01:51:12.320 [INFO] (policy.py:176) Session d4fec01eff984aedae897e4cf92336a3: 5 calls, inference mean 238 ms, max 256 ms
+INFO:     ('10.80.0.19', 33046) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:51:15.912 [INFO] (server.py:200) Connected to ('10.80.0.19', 33046)                                              
+01:51:15.933 [INFO] (policy.py:147) Session 9c24dcb96d8f49ca858ed57dff97cc89: left shoulder is view 0, scores [ 10.268256 -12.767847]
+INFO:     ('10.80.0.19', 33052) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:51:20.240 [INFO] (server.py:200) Connected to ('10.80.0.19', 33052)                                              
+01:51:20.298 [INFO] (policy.py:147) Session f7bdbc67145f453a961f89e5d103ba72: left shoulder is view 1, scores [-15.072871  19.859861]
+01:51:20.821 [INFO] (policy.py:176) Session 9f22360948794498bf0cae2528b32fc8: 53 calls, inference mean 234 ms, max 259 ms
+01:51:25.988 [INFO] (policy.py:176) Session 084b083a3ac743b487a4d0c91d0946cb: 7 calls, inference mean 240 ms, max 252 ms
+INFO:     ('10.80.0.19', 41180) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:51:26.456 [INFO] (server.py:200) Connected to ('10.80.0.19', 41180)                                              
+01:51:26.478 [INFO] (policy.py:147) Session ff8d72cdf8794a6cbe329af7d14dc78d: left shoulder is view 0, scores [ 14.249299 -19.259909]
+INFO:     ('10.80.0.19', 41188) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:51:31.543 [INFO] (server.py:200) Connected to ('10.80.0.19', 41188)                                              
+01:51:31.630 [INFO] (policy.py:147) Session 7eabd6b342084b249107f14c444027f1: left shoulder is view 0, scores [23.475506 -5.617547]
+01:51:36.704 [INFO] (policy.py:176) Session fce913cb8fb4424197aaf1d6810dcfd4: 14 calls, inference mean 241 ms, max 274 ms
+INFO:     ('10.80.0.19', 58078) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:51:41.439 [INFO] (server.py:200) Connected to ('10.80.0.19', 58078)                                              
+01:51:41.785 [INFO] (policy.py:147) Session d85013df2682407487b233468725926c: left shoulder is view 1, scores [-16.947403  20.842272]
+01:51:45.071 [INFO] (policy.py:176) Session d85013df2682407487b233468725926c: 3 calls, inference mean 236 ms, max 237 ms
+INFO:     ('10.80.0.19', 38204) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:51:48.806 [INFO] (server.py:200) Connected to ('10.80.0.19', 38204)                                              
+01:51:48.825 [INFO] (policy.py:147) Session 53e37ff6a33e456da3d7f04e9df10574: left shoulder is view 1, scores [-15.584783  18.863089]
+01:51:57.891 [INFO] (policy.py:176) Session 9c24dcb96d8f49ca858ed57dff97cc89: 17 calls, inference mean 241 ms, max 272 ms
+INFO:     ('10.80.0.19', 43314) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:52:03.179 [INFO] (server.py:200) Connected to ('10.80.0.19', 43314)                                              
+01:52:03.198 [INFO] (policy.py:147) Session 2af0160be5e94b4ba73055bfb02061bb: left shoulder is view 0, scores [ 11.8633175 -16.380062 ]
+01:52:09.092 [INFO] (policy.py:176) Session ea14487fb2e741a187d1231acabbd92c: 27 calls, inference mean 235 ms, max 250 ms
+01:52:10.049 [INFO] (policy.py:176) Session ff8d72cdf8794a6cbe329af7d14dc78d: 18 calls, inference mean 239 ms, max 262 ms
+INFO:     ('10.80.0.19', 55820) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:52:13.819 [INFO] (server.py:200) Connected to ('10.80.0.19', 55820)                                              
+01:52:13.838 [INFO] (policy.py:147) Session 2bd863c4aa01489299e9dd84ac5d41ad: left shoulder is view 0, scores [ 20.944279 -22.901062]
+INFO:     ('10.80.0.19', 55828) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:52:16.471 [INFO] (server.py:200) Connected to ('10.80.0.19', 55828)                                              
+01:52:16.722 [INFO] (policy.py:147) Session db1cf9a624af40cfb4048c3f7918e53d: left shoulder is view 1, scores [-21.659317  16.47993 ]
+01:52:26.429 [INFO] (policy.py:176) Session 4cd3291da42d42dba5016474635e5245: 41 calls, inference mean 238 ms, max 265 ms
+INFO:     ('10.80.0.19', 47788) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:52:32.657 [INFO] (server.py:200) Connected to ('10.80.0.19', 47788)                                              
+01:52:32.696 [INFO] (policy.py:147) Session a8e205cb77894c10844ccc05398e0cb9: left shoulder is view 0, scores [ 26.118198 -18.606443]
+01:52:34.462 [INFO] (policy.py:176) Session 2af0160be5e94b4ba73055bfb02061bb: 12 calls, inference mean 236 ms, max 250 ms
+INFO:     ('10.80.0.19', 47790) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:52:39.110 [INFO] (server.py:200) Connected to ('10.80.0.19', 47790)                                              
+01:52:39.128 [INFO] (policy.py:147) Session c0a6ccd125614e76a836e00c1ac956b7: left shoulder is view 0, scores [ 13.305071 -12.519826]
+01:52:43.012 [INFO] (policy.py:176) Session 53e37ff6a33e456da3d7f04e9df10574: 41 calls, inference mean 237 ms, max 258 ms
+01:52:44.110 [INFO] (policy.py:176) Session 1b8ede684a784998be971c69e1f52259: 27 calls, inference mean 238 ms, max 258 ms
+01:52:49.743 [INFO] (policy.py:176) Session 2bd863c4aa01489299e9dd84ac5d41ad: 12 calls, inference mean 240 ms, max 265 ms
+INFO:     ('10.80.0.19', 46688) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:52:50.099 [INFO] (server.py:200) Connected to ('10.80.0.19', 46688)                                              
+01:52:50.119 [INFO] (policy.py:147) Session 385710612a094184836feaf73de31d73: left shoulder is view 1, scores [-17.89193   14.577075]
+INFO:     ('10.80.0.19', 46698) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:52:51.393 [INFO] (server.py:200) Connected to ('10.80.0.19', 46698)                                              
+01:52:51.764 [INFO] (policy.py:147) Session d3eda560729a47b0b15d3d720d0b0770: left shoulder is view 1, scores [-9.296262 23.67757 ]
+01:52:54.720 [INFO] (policy.py:176) Session 7eabd6b342084b249107f14c444027f1: 15 calls, inference mean 237 ms, max 255 ms
+INFO:     ('10.80.0.19', 34668) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:52:57.790 [INFO] (server.py:200) Connected to ('10.80.0.19', 34668)                                              
+01:52:57.812 [INFO] (policy.py:147) Session b0ec94a088e14b6dae77121a3627a083: left shoulder is view 0, scores [ 13.670892 -11.224586]
+INFO:     ('10.80.0.19', 34682) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:52:58.274 [INFO] (server.py:200) Connected to ('10.80.0.19', 34682)                                              
+01:52:58.560 [INFO] (policy.py:147) Session d399a8abf26d4a0295799b32f3a5cfe9: left shoulder is view 0, scores [ 10.888689 -17.45496 ]
+01:53:10.550 [INFO] (policy.py:176) Session f7bdbc67145f453a961f89e5d103ba72: 42 calls, inference mean 237 ms, max 264 ms
+INFO:     ('10.80.0.19', 32994) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:53:16.380 [INFO] (server.py:200) Connected to ('10.80.0.19', 32994)                                              
+01:53:16.402 [INFO] (policy.py:147) Session 29343e2ce40e42da88d6618a724e6dfd: left shoulder is view 1, scores [-16.619576  14.524974]
+01:53:26.430 [INFO] (policy.py:176) Session d399a8abf26d4a0295799b32f3a5cfe9: 19 calls, inference mean 242 ms, max 265 ms
+INFO:     ('10.80.0.19', 43638) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:53:29.336 [INFO] (server.py:200) Connected to ('10.80.0.19', 43638)                                              
+01:53:29.355 [INFO] (policy.py:147) Session d0ab2d67eea54d5cb983d3ff3d9c6657: left shoulder is view 0, scores [ 22.564373 -19.888882]
+01:53:32.733 [INFO] (policy.py:176) Session 29343e2ce40e42da88d6618a724e6dfd: 8 calls, inference mean 241 ms, max 255 ms
+01:53:37.198 [INFO] (policy.py:176) Session b0ec94a088e14b6dae77121a3627a083: 11 calls, inference mean 239 ms, max 244 ms
+INFO:     ('10.80.0.19', 45722) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:53:38.590 [INFO] (server.py:200) Connected to ('10.80.0.19', 45722)                                              
+01:53:38.612 [INFO] (policy.py:147) Session 97f29a407b0442ae81591a2837393b87: left shoulder is view 1, scores [-18.03944   17.888716]
+INFO:     ('10.80.0.19', 53324) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:53:42.832 [INFO] (server.py:200) Connected to ('10.80.0.19', 53324)                                              
+01:53:42.853 [INFO] (policy.py:147) Session 79b66526fd7d432ab9515bf0eb47ccf5: left shoulder is view 0, scores [  5.560496 -14.605549]
+01:53:45.060 [INFO] (policy.py:176) Session fe4f5193c2b140cf87bf3aa99a389b70: 53 calls, inference mean 239 ms, max 264 ms
+01:53:46.530 [INFO] (policy.py:176) Session d0ab2d67eea54d5cb983d3ff3d9c6657: 9 calls, inference mean 240 ms, max 247 ms
+INFO:     ('10.80.0.19', 53330) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:53:51.681 [INFO] (server.py:200) Connected to ('10.80.0.19', 53330)                                              
+01:53:51.703 [INFO] (policy.py:147) Session e82527d375da41d284c2a08b01b0d413: left shoulder is view 1, scores [-16.125647  14.268241]
+01:53:53.807 [INFO] (policy.py:176) Session c0a6ccd125614e76a836e00c1ac956b7: 21 calls, inference mean 239 ms, max 264 ms
+01:54:05.682 [INFO] (policy.py:176) Session a8e205cb77894c10844ccc05398e0cb9: 42 calls, inference mean 239 ms, max 258 ms
+INFO:     ('10.80.0.19', 53282) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:54:12.624 [INFO] (server.py:200) Connected to ('10.80.0.19', 53282)                                              
+01:54:12.644 [INFO] (policy.py:147) Session e05f057105cf4029bdd91c4a5d55394e: left shoulder is view 0, scores [ 16.894577 -10.599366]
+01:54:26.335 [INFO] (policy.py:176) Session e05f057105cf4029bdd91c4a5d55394e: 6 calls, inference mean 237 ms, max 242 ms
+INFO:     ('10.80.0.19', 35516) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:54:30.399 [INFO] (server.py:200) Connected to ('10.80.0.19', 35516)                                              
+01:54:30.419 [INFO] (policy.py:147) Session 7d856293a6814f1398066197871b0839: left shoulder is view 0, scores [ 13.696921 -11.446069]
+01:54:36.456 [INFO] (policy.py:176) Session 97f29a407b0442ae81591a2837393b87: 20 calls, inference mean 239 ms, max 257 ms
+INFO:     ('10.80.0.19', 37184) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:54:41.896 [INFO] (server.py:200) Connected to ('10.80.0.19', 37184)                                              
+01:54:41.981 [INFO] (policy.py:176) Session 385710612a094184836feaf73de31d73: 41 calls, inference mean 240 ms, max 271 ms
+01:54:41.985 [INFO] (policy.py:147) Session 67bfdb691e7040caba9fb1dbde9a1cc3: left shoulder is view 1, scores [-10.198161  19.294785]
+INFO:     ('10.80.0.19', 39318) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:54:48.448 [INFO] (server.py:200) Connected to ('10.80.0.19', 39318)                                              
+01:54:48.874 [INFO] (policy.py:147) Session 19956cac5bae46de838a939702619213: left shoulder is view 1, scores [-17.17581      0.60236895]
+01:54:50.865 [INFO] (policy.py:176) Session d3eda560729a47b0b15d3d720d0b0770: 21 calls, inference mean 239 ms, max 255 ms
+INFO:     ('10.80.0.19', 60692) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:54:53.714 [INFO] (server.py:200) Connected to ('10.80.0.19', 60692)                                              
+01:54:53.828 [INFO] (policy.py:147) Session 70353e6a03d840f48a6dd9364ff1f28a: left shoulder is view 1, scores [-18.380608  18.030264]
+01:54:58.212 [INFO] (policy.py:176) Session 7d856293a6814f1398066197871b0839: 13 calls, inference mean 238 ms, max 249 ms
+01:54:58.430 [INFO] (policy.py:176) Session 70353e6a03d840f48a6dd9364ff1f28a: 5 calls, inference mean 242 ms, max 250 ms
+INFO:     ('10.80.0.19', 47110) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:55:02.080 [INFO] (server.py:200) Connected to ('10.80.0.19', 47110)                                              
+01:55:02.324 [INFO] (policy.py:147) Session 7c9e787b97ed4940ba6da212a66edc2e: left shoulder is view 0, scores [ 10.213862 -17.637371]
+INFO:     ('10.80.0.19', 47116) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:55:05.772 [INFO] (server.py:200) Connected to ('10.80.0.19', 47116)                                              
+01:55:05.933 [INFO] (policy.py:147) Session ed09b6ec13ba472f9eba86d7e637890c: left shoulder is view 1, scores [-8.990531 15.467233]
+01:55:17.689 [INFO] (policy.py:176) Session 7c9e787b97ed4940ba6da212a66edc2e: 9 calls, inference mean 238 ms, max 241 ms
+INFO:     ('10.80.0.19', 36842) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:55:22.324 [INFO] (server.py:200) Connected to ('10.80.0.19', 36842)                                              
+01:55:22.535 [INFO] (policy.py:147) Session c680c3acd416485aa43669452ace5f8b: left shoulder is view 0, scores [ 16.609032 -19.552792]
+01:55:35.338 [INFO] (policy.py:176) Session 79b66526fd7d432ab9515bf0eb47ccf5: 22 calls, inference mean 239 ms, max 256 ms
+INFO:     ('10.80.0.19', 38452) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:55:38.256 [INFO] (server.py:200) Connected to ('10.80.0.19', 38452)                                              
+01:55:38.329 [INFO] (policy.py:147) Session 5108695cbb204658b4003baca6c2c188: left shoulder is view 0, scores [ 18.81905  -17.182165]
+01:55:42.957 [INFO] (policy.py:176) Session 67bfdb691e7040caba9fb1dbde9a1cc3: 27 calls, inference mean 240 ms, max 267 ms
+01:55:42.958 [INFO] (policy.py:176) Session 5108695cbb204658b4003baca6c2c188: 4 calls, inference mean 237 ms, max 242 ms
+01:55:43.436 [INFO] (policy.py:176) Session ed09b6ec13ba472f9eba86d7e637890c: 14 calls, inference mean 240 ms, max 250 ms
+INFO:     ('10.80.0.19', 57958) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:55:45.360 [INFO] (server.py:200) Connected to ('10.80.0.19', 57958)                                              
+01:55:45.382 [INFO] (policy.py:147) Session 9736b9237d214a83bfc1bab98618daf9: left shoulder is view 0, scores [ 18.724632  -12.6449375]
+INFO:     ('10.80.0.19', 57962) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:55:47.878 [INFO] (server.py:200) Connected to ('10.80.0.19', 57962)                                              
+01:55:47.897 [INFO] (policy.py:147) Session 5b6f93e595814400aad72c1240501ec6: left shoulder is view 1, scores [-18.460537   8.782132]
+INFO:     ('10.80.0.19', 57966) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:55:48.792 [INFO] (server.py:200) Connected to ('10.80.0.19', 57966)                                              
+01:55:48.876 [INFO] (policy.py:147) Session 3388f8f7a1674f55814941dbba829058: left shoulder is view 1, scores [-10.019559  19.686104]
+01:56:06.998 [INFO] (policy.py:176) Session 9736b9237d214a83bfc1bab98618daf9: 11 calls, inference mean 237 ms, max 250 ms
+01:56:28.796 [INFO] (policy.py:176) Session 19956cac5bae46de838a939702619213: 41 calls, inference mean 237 ms, max 247 ms
+INFO:     ('10.80.0.19', 47722) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:56:34.247 [INFO] (server.py:200) Connected to ('10.80.0.19', 47722)                                              
+01:56:34.267 [INFO] (policy.py:147) Session 469777ce58fa4c769de1398e2c15f5a9: left shoulder is view 1, scores [-11.434819  15.516722]
+01:56:41.975 [INFO] (policy.py:176) Session 469777ce58fa4c769de1398e2c15f5a9: 5 calls, inference mean 241 ms, max 243 ms
+INFO:     ('10.80.0.19', 53100) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:56:46.106 [INFO] (server.py:200) Connected to ('10.80.0.19', 53100)                                              
+01:56:46.126 [INFO] (policy.py:147) Session c0b2f11a5ad743088cefc4c9271e6095: left shoulder is view 1, scores [-20.770966  20.547173]
+01:56:48.591 [INFO] (policy.py:176) Session c680c3acd416485aa43669452ace5f8b: 25 calls, inference mean 242 ms, max 261 ms
+INFO:     ('10.80.0.19', 46372) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:56:56.199 [INFO] (server.py:200) Connected to ('10.80.0.19', 46372)                                              
+01:56:56.220 [INFO] (policy.py:147) Session 5ff2499256474796be68ecd378687666: left shoulder is view 0, scores [ 13.850119 -16.223194]
+01:57:22.507 [INFO] (policy.py:176) Session c0b2f11a5ad743088cefc4c9271e6095: 19 calls, inference mean 239 ms, max 251 ms
+INFO:     ('10.80.0.19', 58168) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:57:36.872 [INFO] (server.py:200) Connected to ('10.80.0.19', 58168)                                              
+01:57:36.968 [INFO] (policy.py:147) Session ca7234d0ff254ad0baf6ae6da75cf37d: left shoulder is view 1, scores [-14.170028  23.740625]
+01:57:38.247 [INFO] (policy.py:176) Session e82527d375da41d284c2a08b01b0d413: 55 calls, inference mean 241 ms, max 261 ms
+INFO:     ('10.80.0.19', 50566) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:57:46.006 [INFO] (server.py:200) Connected to ('10.80.0.19', 50566)                                              
+01:57:46.027 [INFO] (policy.py:147) Session bd4ecb6c83ab4087bb7c82040e01aeed: left shoulder is view 1, scores [-19.005215  26.892405]
+01:57:57.888 [INFO] (policy.py:176) Session 45f5d55a4b184e6ba38818db71d37103: 54 calls, inference mean 240 ms, max 263 ms
+01:57:59.441 [INFO] (policy.py:176) Session db1cf9a624af40cfb4048c3f7918e53d: 54 calls, inference mean 239 ms, max 266 ms
+INFO:     ('10.80.0.19', 35836) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:58:06.503 [INFO] (server.py:200) Connected to ('10.80.0.19', 35836)                                              
+01:58:06.528 [INFO] (policy.py:147) Session b2d4f7566d7e44aab173a1d1765d4402: left shoulder is view 1, scores [-16.760704  21.34568 ]
+01:58:50.867 [INFO] (policy.py:176) Session 5b6f93e595814400aad72c1240501ec6: 55 calls, inference mean 238 ms, max 245 ms
+INFO:     ('10.80.0.19', 56168) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:58:54.753 [INFO] (server.py:200) Connected to ('10.80.0.19', 56168)                                              
+01:58:54.771 [INFO] (policy.py:147) Session c4c393cd8680433583d8b4546145890a: left shoulder is view 1, scores [-14.940061  14.488519]
+01:59:01.695 [INFO] (policy.py:176) Session c4c393cd8680433583d8b4546145890a: 6 calls, inference mean 238 ms, max 243 ms
+INFO:     ('10.80.0.19', 45446) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:59:09.088 [INFO] (server.py:200) Connected to ('10.80.0.19', 45446)                                              
+01:59:09.106 [INFO] (policy.py:147) Session 8a129acca14d42a181fb788c18536a8f: left shoulder is view 1, scores [-10.683746  15.961767]
+01:59:40.642 [INFO] (policy.py:176) Session ca7234d0ff254ad0baf6ae6da75cf37d: 29 calls, inference mean 238 ms, max 248 ms
+01:59:41.603 [INFO] (policy.py:176) Session 3388f8f7a1674f55814941dbba829058: 57 calls, inference mean 239 ms, max 261 ms
+INFO:     ('10.80.0.19', 39520) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:59:45.169 [INFO] (server.py:200) Connected to ('10.80.0.19', 39520)                                              
+01:59:45.190 [INFO] (policy.py:147) Session 05671f58009c4354ba2e2924f5956cfb: left shoulder is view 1, scores [-12.530366   5.13709 ]
+INFO:     ('10.80.0.19', 39536) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:59:48.007 [INFO] (server.py:200) Connected to ('10.80.0.19', 39536)                                              
+01:59:48.031 [INFO] (policy.py:147) Session ec65f4d83a654a43b046ca406f6da5e3: left shoulder is view 1, scores [-15.334803  18.446451]
+01:59:51.140 [INFO] (policy.py:176) Session b2d4f7566d7e44aab173a1d1765d4402: 20 calls, inference mean 239 ms, max 246 ms
+INFO:     ('10.80.0.19', 35550) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+01:59:58.496 [INFO] (server.py:200) Connected to ('10.80.0.19', 35550)                                              
+01:59:58.739 [INFO] (policy.py:147) Session 0d5500c514334d46903a68810d93a512: left shoulder is view 1, scores [-17.271214   7.407184]
+02:00:41.654 [INFO] (policy.py:176) Session 5ff2499256474796be68ecd378687666: 56 calls, inference mean 239 ms, max 247 ms
+02:00:55.242 [INFO] (policy.py:176) Session bd4ecb6c83ab4087bb7c82040e01aeed: 43 calls, inference mean 239 ms, max 255 ms
+INFO:     ('10.80.0.19', 48166) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+02:00:58.230 [INFO] (server.py:200) Connected to ('10.80.0.19', 48166)                                              
+02:00:58.409 [INFO] (policy.py:147) Session dd0df9418e9746978618512fd4a6361d: left shoulder is view 1, scores [-9.479346 17.981785]
+02:01:01.638 [INFO] (policy.py:176) Session dd0df9418e9746978618512fd4a6361d: 4 calls, inference mean 238 ms, max 239 ms
+02:01:25.246 [INFO] (policy.py:176) Session ec65f4d83a654a43b046ca406f6da5e3: 21 calls, inference mean 238 ms, max 240 ms
+02:01:26.983 [INFO] (policy.py:176) Session 8a129acca14d42a181fb788c18536a8f: 34 calls, inference mean 238 ms, max 242 ms
+INFO:     ('10.80.0.19', 33150) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+02:01:30.034 [INFO] (server.py:200) Connected to ('10.80.0.19', 33150)                                              
+02:01:30.054 [INFO] (policy.py:147) Session 5d297e15688344b3b6d95483c087c876: left shoulder is view 1, scores [-12.2403     8.256831]
+INFO:     ('10.80.0.19', 41436) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+02:01:32.826 [INFO] (server.py:200) Connected to ('10.80.0.19', 41436)                                              
+02:01:32.848 [INFO] (policy.py:147) Session 4f30ddd4b17b423595561bcc011069ff: left shoulder is view 1, scores [-19.230572  22.976631]
+02:01:41.621 [INFO] (policy.py:176) Session 4f30ddd4b17b423595561bcc011069ff: 6 calls, inference mean 238 ms, max 240 ms
+02:02:01.823 [INFO] (policy.py:176) Session 0d5500c514334d46903a68810d93a512: 44 calls, inference mean 238 ms, max 249 ms
+INFO:     ('10.80.0.19', 40828) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+02:02:07.849 [INFO] (server.py:200) Connected to ('10.80.0.19', 40828)                                              
+02:02:07.867 [INFO] (policy.py:147) Session ea6f60bb8fe043de9731e2411eebe4cc: left shoulder is view 1, scores [-20.923662  18.851593]
+02:02:25.276 [INFO] (policy.py:176) Session 5d297e15688344b3b6d95483c087c876: 18 calls, inference mean 238 ms, max 245 ms
+02:02:29.441 [INFO] (policy.py:176) Session 05671f58009c4354ba2e2924f5956cfb: 58 calls, inference mean 239 ms, max 254 ms
+02:02:30.038 [INFO] (policy.py:176) Session ea6f60bb8fe043de9731e2411eebe4cc: 18 calls, inference mean 238 ms, max 243 ms
+INFO:     ('10.80.0.19', 53024) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+02:02:30.678 [INFO] (server.py:200) Connected to ('10.80.0.19', 53024)                                              
+02:02:30.703 [INFO] (policy.py:147) Session 50406fd96651426686dac613892840fb: left shoulder is view 1, scores [-8.545711 17.663694]
+INFO:     ('10.80.0.19', 50726) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+02:02:33.092 [INFO] (server.py:200) Connected to ('10.80.0.19', 50726)                                              
+02:02:33.301 [INFO] (policy.py:147) Session fcaec7937b4e4a929fa570effffae3c9: left shoulder is view 1, scores [-14.967706  21.792269]
+INFO:     ('10.80.0.19', 50734) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+02:02:35.139 [INFO] (server.py:200) Connected to ('10.80.0.19', 50734)                                              
+02:02:35.195 [INFO] (policy.py:147) Session ce870ea5869c4d589706e17be2f8dd42: left shoulder is view 1, scores [-17.930458  22.438278]
+02:03:13.954 [INFO] (policy.py:176) Session fcaec7937b4e4a929fa570effffae3c9: 45 calls, inference mean 237 ms, max 256 ms
+INFO:     ('10.80.0.19', 49208) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+02:03:17.778 [INFO] (server.py:200) Connected to ('10.80.0.19', 49208)                                              
+02:03:17.800 [INFO] (policy.py:147) Session 41608a8cd3b6460ebac8bd23e91fc38d: left shoulder is view 1, scores [-23.95736   18.638813]
+02:04:29.315 [INFO] (policy.py:176) Session 41608a8cd3b6460ebac8bd23e91fc38d: 45 calls, inference mean 238 ms, max 245 ms
+INFO:     ('10.80.0.19', 53828) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+02:04:35.728 [INFO] (server.py:200) Connected to ('10.80.0.19', 53828)                                              
+02:04:35.745 [INFO] (policy.py:147) Session b88aebf71c124ae6a421e558e1d9db2c: left shoulder is view 1, scores [-15.59765    -5.4556313]
+02:04:57.024 [INFO] (policy.py:176) Session 50406fd96651426686dac613892840fb: 44 calls, inference mean 239 ms, max 248 ms
+INFO:     ('10.80.0.19', 55272) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+02:04:59.937 [INFO] (server.py:200) Connected to ('10.80.0.19', 55272)                                              
+02:04:59.956 [INFO] (policy.py:147) Session 7cfc892a44174cd9839cb7b06c4c2e7f: left shoulder is view 1, scores [-20.42509   11.807297]
+02:05:01.216 [INFO] (policy.py:176) Session 7cfc892a44174cd9839cb7b06c4c2e7f: 2 calls, inference mean 238 ms, max 241 ms
+INFO:     ('10.80.0.19', 50148) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+02:05:08.379 [INFO] (server.py:200) Connected to ('10.80.0.19', 50148)                                              
+02:05:08.400 [INFO] (policy.py:147) Session c9a9b6be1f324677925da2b1e6a1773e: left shoulder is view 1, scores [-19.906963  17.729515]
+02:06:01.675 [INFO] (policy.py:176) Session b88aebf71c124ae6a421e558e1d9db2c: 44 calls, inference mean 238 ms, max 250 ms
+INFO:     ('10.80.0.19', 59498) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+02:06:05.939 [INFO] (server.py:200) Connected to ('10.80.0.19', 59498)                                              
+02:06:05.958 [INFO] (policy.py:147) Session 4a0de6c2d7d742ca90c0ead064b2316b: left shoulder is view 1, scores [-21.03104   18.286388]
+02:06:13.010 [INFO] (policy.py:176) Session c9a9b6be1f324677925da2b1e6a1773e: 45 calls, inference mean 237 ms, max 245 ms
+02:06:14.658 [INFO] (policy.py:176) Session ce870ea5869c4d589706e17be2f8dd42: 44 calls, inference mean 238 ms, max 248 ms
+INFO:     ('10.80.0.19', 53814) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+02:06:16.588 [INFO] (server.py:200) Connected to ('10.80.0.19', 53814)                                              
+02:06:16.608 [INFO] (policy.py:147) Session 0496a8d869294a3d9f882e05d07c4eb7: left shoulder is view 1, scores [-17.836433  13.987107]
+INFO:     ('10.80.0.19', 53826) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+02:06:17.467 [INFO] (server.py:200) Connected to ('10.80.0.19', 53826)                                              
+02:06:17.488 [INFO] (policy.py:147) Session 88dce483055143b8a23b8ebb8e017f4d: left shoulder is view 1, scores [-9.99821  22.610752]
+02:06:24.781 [INFO] (policy.py:176) Session 88dce483055143b8a23b8ebb8e017f4d: 7 calls, inference mean 236 ms, max 238 ms
+INFO:     ('10.80.0.19', 48540) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+02:06:29.422 [INFO] (server.py:200) Connected to ('10.80.0.19', 48540)                                              
+02:06:29.444 [INFO] (policy.py:147) Session 791e82cdffab4953aabf174d60ab8bc7: left shoulder is view 1, scores [-20.196514  20.9478  ]
+02:06:59.821 [INFO] (policy.py:176) Session 791e82cdffab4953aabf174d60ab8bc7: 34 calls, inference mean 239 ms, max 272 ms
+02:07:04.769 [INFO] (policy.py:176) Session 4a0de6c2d7d742ca90c0ead064b2316b: 41 calls, inference mean 236 ms, max 240 ms
+02:07:26.886 [INFO] (policy.py:176) Session 0496a8d869294a3d9f882e05d07c4eb7: 44 calls, inference mean 237 ms, max 266 ms
+INFO:     ('10.80.0.19', 60224) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+02:07:34.926 [INFO] (server.py:200) Connected to ('10.80.0.19', 60224)                                              
+02:07:34.948 [INFO] (policy.py:147) Session 4f96e1cf221a417a886d2383f871cd20: left shoulder is view 1, scores [-15.013878  18.737288]
+02:09:48.404 [INFO] (policy.py:176) Session 4f96e1cf221a417a886d2383f871cd20: 46 calls, inference mean 239 ms, max 250 ms
+INFO:     ('10.80.0.19', 55204) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+02:09:51.805 [INFO] (server.py:200) Connected to ('10.80.0.19', 55204)                                              
+02:09:51.831 [INFO] (policy.py:147) Session 632c5b0444a64c5d871a242c70db44da: left shoulder is view 1, scores [-16.810564  21.469418]
+02:09:55.311 [INFO] (policy.py:176) Session 632c5b0444a64c5d871a242c70db44da: 4 calls, inference mean 234 ms, max 237 ms
+INFO:     ('10.80.0.19', 39588) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+02:09:58.304 [INFO] (server.py:200) Connected to ('10.80.0.19', 39588)                                              
+02:09:58.326 [INFO] (policy.py:147) Session 9882bf5736f84c22b2b873742a03112f: left shoulder is view 1, scores [-18.945108  13.375558]
+02:10:15.578 [INFO] (policy.py:176) Session 9882bf5736f84c22b2b873742a03112f: 12 calls, inference mean 236 ms, max 239 ms
+INFO:     ('10.80.0.19', 60632) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+02:10:20.570 [INFO] (server.py:200) Connected to ('10.80.0.19', 60632)                                              
+02:10:20.592 [INFO] (policy.py:147) Session 4e1d25769f754f2bb92e72109d9d9784: left shoulder is view 1, scores [-15.052399   6.809091]
+02:11:18.936 [INFO] (policy.py:176) Session 4e1d25769f754f2bb92e72109d9d9784: 31 calls, inference mean 238 ms, max 257 ms
+INFO:     ('10.80.0.19', 48698) - "WebSocket /api/v1/session" [accepted]
+INFO:     connection open
+02:11:23.953 [INFO] (server.py:200) Connected to ('10.80.0.19', 48698)                                              
+02:11:23.977 [INFO] (policy.py:147) Session eb752a0b14ce459090513bf4be8738e2: left shoulder is view 1, scores [-9.11268  23.525879]
+02:14:47.413 [INFO] (policy.py:176) Session eb752a0b14ce459090513bf4be8738e2: 61 calls, inference mean 240 ms, max 253 ms

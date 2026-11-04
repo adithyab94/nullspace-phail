@@ -295,6 +295,8 @@ Risks: the simulated arm can lag the targets, so the state the model reads is no
 from, and grasps can fail. Each call covers less time, so the model is called more often and a call can wait
 longer. If the speed helps, the gain should show in open and close first.
 
+Submitted at 16:43 UTC: fps20 `12e16d3a8d442508`, fps25 `790d827cdac6d68`.
+
 ## Lessons so far
 
 - **Pick the model trained on the eval's own world.** A stock model trained in the same simulator beat a

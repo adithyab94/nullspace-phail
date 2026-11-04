@@ -90,9 +90,12 @@ droid_h16 = pipeline.override(horizon_sec=16 / 15)
 droid_h16_lead4 = pipeline.override(horizon_sec=16 / 15, inference_lead_sec=4 / 15)
 droid_h16_lead6 = pipeline.override(horizon_sec=16 / 15, inference_lead_sec=6 / 15)
 # The lead6 schedule in steps on a faster clock: each command keeps its joint target and comes sooner, so the arm
-# moves 4/3 or 5/3 as fast as in training.
+# moves fps / 15 as fast as in training.
 droid_h16_lead6_fps20 = pipeline.override(fps=20.0, horizon_sec=16 / 20, inference_lead_sec=6 / 20)
 droid_h16_lead6_fps25 = pipeline.override(fps=25.0, horizon_sec=16 / 25, inference_lead_sec=6 / 25)
+droid_h16_lead6_fps17_5 = pipeline.override(fps=17.5, horizon_sec=16 / 17.5, inference_lead_sec=6 / 17.5)
+droid_h16_lead6_fps22_5 = pipeline.override(fps=22.5, horizon_sec=16 / 22.5, inference_lead_sec=6 / 22.5)
+droid_h16_lead6_fps30 = pipeline.override(fps=30.0, horizon_sec=16 / 30, inference_lead_sec=6 / 30)
 
 
 # The empty key is the default command, so a no-argument launch starts the server.
@@ -128,6 +131,15 @@ COMMANDS = {
     ),
     'droid_h16_flow5_nohist_lead6_fps25': serve.override(
         model=molmobot_model.override(num_flow_steps=5, frame_lag=0, skip_steps=6), pipeline=droid_h16_lead6_fps25
+    ),
+    'droid_h16_flow5_nohist_lead6_fps17_5': serve.override(
+        model=molmobot_model.override(num_flow_steps=5, frame_lag=0, skip_steps=6), pipeline=droid_h16_lead6_fps17_5
+    ),
+    'droid_h16_flow5_nohist_lead6_fps22_5': serve.override(
+        model=molmobot_model.override(num_flow_steps=5, frame_lag=0, skip_steps=6), pipeline=droid_h16_lead6_fps22_5
+    ),
+    'droid_h16_flow5_nohist_lead6_fps30': serve.override(
+        model=molmobot_model.override(num_flow_steps=5, frame_lag=0, skip_steps=6), pipeline=droid_h16_lead6_fps30
     ),
     # Replans every 8 steps, as the upstream eval does, without the frames of the call before.
     'droid_lead4_flow5_nohist': serve.override(

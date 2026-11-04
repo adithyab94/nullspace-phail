@@ -47,6 +47,8 @@ nebius profile create           # name phai, federation, tenant-<id>, project-<i
 | `v7-img-h16-flow5-nohist-lead6` | `sha256:5b38555ad3fadb35126d4dc5df3555518de141619c2d1715f83405b621326227` | **MolmoBot-Img-DROID** weights (full recipe), lead6 |
 | `v7-img-h16-flow5-nohist-lead4` | `sha256:0c2799d94e585e31781eecc84f38b2c1b6385dc01bc55740a0445b4a9c2e0477` | Img-DROID, lead4 (patch on the above) |
 | `v7-img-lead4-flow5-nohist` | `sha256:d4e7882680cab7005a2d5c6368165fe559cc63877a885f8fc1249d58f1244750` | Img-DROID, executes 8 steps, lead4 |
+| `v8-h16-flow5-nohist-lead6-fps20` | `sha256:e9cbd7f2b444748e88d9d443f0454794621ed8ffcab9bd3e36a5750765613526` | lead6 at 20 commands a second: the arm moves 4/3 as fast |
+| `v8-h16-flow5-nohist-lead6-fps25` | `sha256:dacfaf61fc97d5797b5073cb64925c5ca378eac782a58132b53a2221e8a3981e` | lead6 at 25 commands a second: the arm moves 5/3 as fast |
 
 All are `docker.io/adibrao/nullspace-policy:<tag>`. Each scored submission's `result.json` and `policy.log`
 are in `nullspace/results/<submission id>-<image>/`. GR00T N1.7 DROID baseline:
@@ -132,7 +134,7 @@ it imports `platform_client` and reads the API key from the config file, without
 | `1c142769059d85b4` | `v6-h16-flow5-nohist-lead6` (rerun 2) | **0.625** | 86 | 90 | 3 | 4 | 17 |
 | `2409dd1e161c86b` | `molmobot-v5-h16-flow5-nohist` (rerun) | 0.597 | 85 | 87 | 1 | 2 | 16 |
 | `6bb5c83b1930b5a2` | `v6-h16-flow5-nohist-lead4` (rerun) | 0.613 | 75 | 93 | 3 | 4 | 21 |
-| `2735d2a09edd4190` | `v6-h16-flow5-nohist-lead6` (rerun 3) | running 2 Nov 02:40 UTC | | | | | |
+| `2735d2a09edd4190` | `v6-h16-flow5-nohist-lead6` (rerun 3) | 0.591 | 81 | 84 | 2 | 4 | 18 |
 
 Per-family counts: `python3 nullspace/tools/families.py nullspace/results/*`. Fetch a finished run's files with
 `nullspace/tools/fetch_result.sh <submission id> <tag>`.

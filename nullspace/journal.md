@@ -253,7 +253,7 @@ Results, scores out of 320 episodes:
 | 2 | `droid-lead6-rerun2` (`1c142769059d85b4`) | DROID | **0.625** | 86 | 90 | 3 | 4 | 17 |
 | 3 | `droid-nohist-rerun` (`2409dd1e161c86b`) | DROID | 0.597 | 85 | 87 | 1 | 2 | 16 |
 | 4 | `droid-lead4-rerun` (`6bb5c83b1930b5a2`) | DROID | 0.613 | 75 | 93 | 3 | 4 | 21 |
-| 5 | `droid-lead6-final` (`2735d2a09edd4190`) | DROID | running at 02:45 UTC; the Mac fetches it | | | | | |
+| 5 | `droid-lead6-final` (`2735d2a09edd4190`) | DROID | 0.591 | 81 | 84 | 2 | 4 | 18 |
 
 - **Img-DROID is not better.** 0.584 against the DROID lead6 mean of 0.616 (0.619, 0.603, 0.625), at the same
   speed (235 ms a call). It loses a little on pick, pick-and-place and close; one run, but 1.5 noise widths
@@ -265,6 +265,35 @@ Results, scores out of 320 episodes:
 - **Noise, now measured.** lead6 three times: 0.619, 0.603, 0.625 (spread 0.022). nohist twice: 0.600, 0.597.
   lead4 twice: 0.597, 0.613. All settings since 31 Oct sit at 0.60-0.625; only new skills (open, next-to) move
   the score now.
+
+## Day 6 (4 Nov): a faster arm
+
+The organisers extended five slots a day to 9 Nov. On 4 Nov we were 3rd: Chans 0.659, Natural Intelligence
+0.647, Null Space 0.625. lead6 has four runs: 0.619, 0.603, 0.625, 0.591 (mean 0.610).
+
+The leaders' replays, successes per family:
+
+| Team | Score | pick /116 | pnp /128 | next-to /16 | open /30 | close /30 |
+|---|---|---|---|---|---|---|
+| Chans | 0.659 | 78 | 93 | 5 | 13 | 22 |
+| Natural Intelligence | 0.647 | 83 | 91 | 3 | 7 | 23 |
+| Null Space | 0.625 | 86 | 90 | 3 | 4 | 17 |
+
+The gap is open and close. Each of our open and close failures is a 30 s timeout. On many close episodes that
+we fail, the other teams succeed in 1 to 6 s.
+
+**Hypothesis.** The arm is too slow for the 30 s limit, not only the model. The pipeline sends one command each
+`1 / fps` seconds, and `fps` was always 15, the training rate. Each command is an absolute joint target, so a
+higher `fps` with the same commands moves the arm faster. Two variants keep the lead6 schedule in steps:
+
+| Variant | fps | Arm speed | Digest |
+|---|---|---|---|
+| `droid_h16_flow5_nohist_lead6_fps20` | 20 | 4/3 | `e9cbd7f2b444…` |
+| `droid_h16_flow5_nohist_lead6_fps25` | 25 | 5/3 | `dacfaf61fc97…` |
+
+Risks: the simulated arm can lag the targets, so the state the model reads is not the state it planned
+from, and grasps can fail. Each call covers less time, so the model is called more often and a call can wait
+longer. If the speed helps, the gain should show in open and close first.
 
 ## Lessons so far
 

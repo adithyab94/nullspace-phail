@@ -1,5 +1,9 @@
 # Next submissions: 4 Nov 2026, wave 2
 
+**Status at 18:25 UTC.** Wave 1: fps20 0.628, fps25 0.591, so step 3 applies. Submitted fps17.5
+`2b78ec5d41c8e26f` and fps20 again `90660f4325a3d63`. fps22.5 was not submitted: a bad image reference made an
+errored submission that used the fifth slot (see `journal.md`, Day 6). The rule below is done.
+
 Five slots a day until 9 Nov. Wave 1 (16:43 UTC) tests a faster arm: fps20 `12e16d3a8d442508`, fps25
 `790d827cdac6d68`. The hypothesis is in `journal.md`, Day 6. Adithya approved this rule for wave 2 on
 4 Nov; the Mac agent applies it without asking.

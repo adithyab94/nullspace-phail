@@ -297,6 +297,24 @@ longer. If the speed helps, the gain should show in open and close first.
 
 Submitted at 16:43 UTC: fps20 `12e16d3a8d442508`, fps25 `790d827cdac6d68`.
 
+**Wave 1 results** (finished 18:15 and 18:21 UTC):
+
+| Run | Score | pick /116 | pnp /128 | next-to /16 | open /30 | close /30 | Inference mean |
+|---|---|---|---|---|---|---|---|
+| lead6, fps 15 (rerun 3) | 0.591 | 81 | 84 | 2 | 4 | 18 | |
+| fps20 `12e16d3a8d442508` | **0.628** | 86 | 88 | 4 | 7 | 16 | about 243 ms |
+| fps25 `790d827cdac6d68` | 0.591 | 78 | 85 | 5 | 5 | 16 | about 234 ms |
+
+fps20 is our best score so far, but only by 0.003 over lead6 rerun 2, which is well inside the noise of one run
+(about 0.025). Open went up a little at both speeds (7 and 5 against a mean of 4.5). Close did not go up
+(16 at both speeds against 17 to 19). At fps25 pick went down, which agrees with the grasp risk. Speed alone
+does not close the gap to the leaders on close.
+
+**Wave 2** (rule step 3, because S25 < S20): fps17.5 `2b78ec5d41c8e26f` and fps20 again `90660f4325a3d63`,
+both submitted at 18:22 UTC. The fps22.5 slot was lost: zsh read `$R:e…` and `$R:f…` as path modifiers, so
+two commands sent a bad image reference. One was rejected, but the other made an errored submission, which
+used a slot. Always write `${R}:<digest>` in zsh.
+
 ## Lessons so far
 
 - **Pick the model trained on the eval's own world.** A stock model trained in the same simulator beat a

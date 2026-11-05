@@ -383,6 +383,13 @@ Speed does not fix open. The open and close fine-tune and RTC are the next work.
   action expert trains, which should fit one Colab A100. MolmoBot-DROID itself was trained on 8 to 64 H100s for
   50k steps at a global batch of 1024; our run must be far smaller: mix the new demos with its pick data.
 
+**Scene split for the open/close demos (5 Nov).** The eval's open and close episodes come from four scene sets:
+iTHOR, ProcTHOR-10k, ProcTHOR-Objaverse and Holodeck-Objaverse (from the episode metadata of
+`2b78ec5d41c8e26f`). The iTHOR benchmarks (`FrankaOpenDataGenConfig`, `FrankaCloseDataGenConfig`,
+`FrankaOpenHardBench`, `FrankaCloseHardBench` in `molmospaces-bench-v1/20260408/ithor`) all use
+`data_split="val"`, houses 13 to 24, 213 to 224, 313 to 324 and 413 to 424. The iTHOR train split is houses 1 to 12,
+201 to 212, 301 to 312 and 401 to 412. Make demos only from the train split.
+
 ## Lessons so far
 
 - **Pick the model trained on the eval's own world.** A stock model trained in the same simulator beat a

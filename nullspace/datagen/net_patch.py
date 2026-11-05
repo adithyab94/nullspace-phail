@@ -7,7 +7,7 @@ _request = requests.Session.request
 
 
 def _request_with_timeout(self, *args, **kwargs):
-    kwargs.setdefault('timeout', (15, 60))
+    kwargs.setdefault('timeout', (15, 180))
     return _request(self, *args, **kwargs)
 
 

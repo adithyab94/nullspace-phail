@@ -327,7 +327,7 @@ fps17.5 is our best score: 0.025 above lead6 rerun 2, about one standard error. 
 and close (19), not from open. Next: rerun fps17.5 to check it, and try fps16.25 and fps22.5.
 
 The watcher for wave 2 called `positronic eval status <id>`, but the command needs `--id`. It printed help and
-never matched a status, so no result was fetched until 03:00 UTC the next morning.
+never matched a status, so no result was fetched until 02:00 UTC the next morning.
 
 ## Lessons so far
 

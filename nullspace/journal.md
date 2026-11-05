@@ -390,6 +390,21 @@ iTHOR, ProcTHOR-10k, ProcTHOR-Objaverse and Holodeck-Objaverse (from the episode
 `data_split="val"`, houses 13 to 24, 213 to 224, 313 to 324 and 413 to 424. The iTHOR train split is houses 1 to 12,
 201 to 212, 301 to 312 and 401 to 412. Make demos only from the train split.
 
+**First open/close demos (5 Nov), on the Mac.** `nullspace/datagen/gen_demos.py` runs the MolmoSpaces generator
+(`allenai/molmospaces` at `22ee21c`) with `molmospaces-skip-unjointed.patch`: without it, the open sampler stops
+on an assertion when a room holds a free object of an articulation type. The asset download (about 13 GB) needs
+`net_patch.py`, because the stock `requests` calls have no timeout and hung once.
+
+| Task | Rooms | Demos kept / tried | Time to success (sim) | Wall time per demo, one core |
+|---|---|---|---|---|
+| Open | 1, 201 | 4 / 4 | 4.9 to 8.8 s | about 30 s |
+| Close | 1, 201 | 4 / 5 | 4.6 to 10.4 s | about 30 s |
+
+Each demo runs the full 200 steps (13.2 s) and records the wrist, the DROID shoulder, three randomized exterior
+cameras and the wrist depth, in the MolmoBot-Data format (`trajectories_*.h5` and one MP4 per camera). The
+instructions are like "Open the drawer" and "Close the laptop". Every demo succeeds in less than the eval's 30 s.
+Some tries fail on IK or on robot placement; the generator keeps only the successes.
+
 ## Lessons so far
 
 - **Pick the model trained on the eval's own world.** A stock model trained in the same simulator beat a

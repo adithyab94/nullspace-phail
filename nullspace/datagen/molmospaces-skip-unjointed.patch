@@ -1,0 +1,16 @@
+diff --git a/molmo_spaces/tasks/opening_task_samplers.py b/molmo_spaces/tasks/opening_task_samplers.py
+index 827a714..38eec50 100644
+--- a/molmo_spaces/tasks/opening_task_samplers.py
++++ b/molmo_spaces/tasks/opening_task_samplers.py
+@@ -33,7 +33,10 @@ class OpenTaskSampler(PickTaskSampler):
+         super().__init__(config)
+ 
+     def _has_grasps(self, pickup_obj: MlSpacesObject, asset_uid: str):
+-        assert isinstance(pickup_obj, MlSpacesArticulationObject)
++        if not isinstance(pickup_obj, MlSpacesArticulationObject):
++            # A free object of an articulation type (e.g. a laptop that is not jointed here) cannot be opened.
++            log.info(f"Skipping {pickup_obj.name} (uid={asset_uid}) - not articulated")
++            return False
+         for joint_name in pickup_obj.joint_names:
+             thor_joint_name = (
+                 self.env.current_scene_metadata.get("objects", {})

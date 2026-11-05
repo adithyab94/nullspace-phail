@@ -329,6 +329,21 @@ and close (19), not from open. Next: rerun fps17.5 to check it, and try fps16.25
 The watcher for wave 2 called `positronic eval status <id>`, but the command needs `--id`. It printed help and
 never matched a status, so no result was fetched until 02:00 UTC the next morning.
 
+## Day 7 (5 Nov): check fps17.5, start the fine-tune
+
+Money: Nebius $140 (the $100 credit came in) and the Colab units. Split: stage 1 at most $45 on Nebius,
+$95 kept for stage 2. Colab is spent first.
+
+Five slots, all submitted at about 03:10 UTC:
+
+| Run | Submission | Why |
+|---|---|---|
+| fps17.5 rerun 1 | `6f471b3ecd67c995` | Three runs give a mean we can trust |
+| fps17.5 rerun 2 | `7b86c07eec5f599f` | |
+| fps16.25 | `66c101e78c2f9548` | Just below 17.5 |
+| fps18.75 | `3ee9c1f60f1c6bd6` | Just above 17.5 |
+| lead4 at fps17.5 | `3a24dd62bc3e83b2` | lead4 had the best close count (21); one change from fps17.5 |
+
 ## Lessons so far
 
 - **Pick the model trained on the eval's own world.** A stock model trained in the same simulator beat a

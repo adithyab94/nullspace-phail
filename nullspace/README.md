@@ -52,6 +52,9 @@ nebius profile create           # name phai, federation, tenant-<id>, project-<i
 | `v8-h16-flow5-nohist-lead6-fps17.5` | `sha256:29598e0899d039e8f7127bf3a78264510b9f9c8b653f68cce1a2b892f7b1d998` | lead6 at 17.5 commands a second |
 | `v8-h16-flow5-nohist-lead6-fps22.5` | `sha256:fce195f3487ba0667953fa075ad7f0b2fac38edf3c3eea44931b321bfcb9dc88` | lead6 at 22.5 commands a second |
 | `v8-h16-flow5-nohist-lead6-fps30` | `sha256:b819d8782bca2d2a6a536770594709dbcb777c2ec14b875dc45d3cc1e219147e` | lead6 at 30 commands a second: twice as fast |
+| `v9-h16-flow5-nohist-lead6-fps16-25` | `sha256:3c8f073b9e551d02df6cb6ca60826e83ea46e2bb72e5d4ce1672a0ddd1d7001b` | lead6 at 16.25 commands a second |
+| `v9-h16-flow5-nohist-lead6-fps18-75` | `sha256:5c02eae87c4b2f8d62a4da0ed683dbb9a1bf019ebf7069b742837fc828fc96ea` | lead6 at 18.75 commands a second |
+| `v9-h16-flow5-nohist-lead4-fps17-5` | `sha256:431ff94ff706add25f6573048c2d011750a79879007e2a81fa75a2c9ae04b2db` | lead4 at 17.5 commands a second |
 
 All are `docker.io/adibrao/nullspace-policy:<tag>`. Each scored submission's `result.json` and `policy.log`
 are in `nullspace/results/<submission id>-<image>/`. GR00T N1.7 DROID baseline:

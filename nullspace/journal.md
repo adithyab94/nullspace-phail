@@ -344,6 +344,25 @@ Five slots, all submitted at about 03:10 UTC:
 | fps18.75 | `3ee9c1f60f1c6bd6` | Just above 17.5 |
 | lead4 at fps17.5 | `3a24dd62bc3e83b2` | lead4 had the best close count (21); one change from fps17.5 |
 
+**Fine-tune scoping (5 Nov), from the code of `allenai/molmospaces` and `allenai/MolmoBot`:**
+
+- MolmoBot-Data has no Franka open or close configs (only pick, pick-and-place, next-to, color, and RB-Y1
+  open). So the open/close demos must be generated.
+- `FrankaOpenDataGenConfig` and `FrankaCloseDataGenConfig` are the configs that the MS-Bench Open-v1 and
+  Close-v1 benchmarks were made from. The task wording is therefore the eval's own.
+- Both use `FrankaOmniPurposeCameraSystem`: a wrist camera, a DROID-like left shoulder camera and three
+  randomized exocentric cameras. The MolmoBot-Data `OmniCam` configs that trained MolmoBot-DROID use the same
+  system, and our policy reads the left shoulder and the wrist. The cameras match.
+- The planner (`OpenClosePlannerPolicy`) runs on MuJoCo with no GPU (cuRobo is only for RB-Y1). The
+  generator runs on Linux and macOS, so demos can be made on the Mac or a Colab CPU at no cost.
+- The planner moves at 0.04 to 0.08 m/s, and an episode is at most 200 steps. The demos will be slow; check
+  the length of a typical demo before training on it.
+- Both generator configs use iTHOR scenes, `data_split="train"`. Check which split the benchmark uses before
+  we generate, so that no demo comes from an eval scene.
+- The trainer has no LoRA. It has `--ft_llm`, `--ft_vit` and `--ft_connector`; with all three `False` only the
+  action expert trains, which should fit one Colab A100. MolmoBot-DROID itself was trained on 8 to 64 H100s for
+  50k steps at a global batch of 1024; our run must be far smaller: mix the new demos with its pick data.
+
 ## Lessons so far
 
 - **Pick the model trained on the eval's own world.** A stock model trained in the same simulator beat a

@@ -9,7 +9,7 @@ from positronic.offboard.server_utils import warmup
 from positronic.offboard.spec import Model, PolicyDeployment
 from positronic.policy import Codec, Sequential
 from positronic.policy.codecs import ResizeMode, TransformImages
-from positronic.policy.processors import ChunkedSchedule, ConstantDuration
+from positronic.policy.processors import ChunkedSchedule, ConstantDuration, DelayEstimate, RTCSchedule
 from positronic.vendors.molmobot import codecs as molmobot_codecs
 from positronic.vendors.molmobot.policy import DEFAULT_MAX_JOINT_DELTA, MolmoBotModel, ShoulderSide, warm_observation
 
@@ -75,6 +75,16 @@ def pipeline(
     )
 
 
+# The client executes the old chunk until the answer arrives, then switches at the action due now: the skip follows
+# the latency of each call, so the model skips no steps. The model reads no prefix.
+@cfn.config(codec=molmobot_codecs.droid)
+def rtc_pipeline(codec: Codec, fps: float, call_after_sec: float, compress_images: bool = False):
+    schedule = RTCSchedule(fps, call_after_sec, latency_estimate=DelayEstimate.max())
+    return PolicyDeployment(
+        Sequential(schedule, TransformImages(640, 640, mode=ResizeMode.BOUND)), codec, compress_images=compress_images
+    )
+
+
 droid = pipeline
 droid_exterior = pipeline.override(codec=molmobot_codecs.droid_exterior)
 droid_exterior_2 = pipeline.override(codec=molmobot_codecs.droid_exterior_2)
@@ -98,6 +108,9 @@ droid_h16_lead6_fps22_5 = pipeline.override(fps=22.5, horizon_sec=16 / 22.5, inf
 droid_h16_lead6_fps30 = pipeline.override(fps=30.0, horizon_sec=16 / 30, inference_lead_sec=6 / 30)
 droid_h16_lead6_fps16_25 = pipeline.override(fps=16.25, horizon_sec=16 / 16.25, inference_lead_sec=6 / 16.25)
 droid_h16_lead6_fps18_75 = pipeline.override(fps=18.75, horizon_sec=16 / 18.75, inference_lead_sec=6 / 18.75)
+# A call each 10 steps, as lead6 calls at step 10 of 16; a call each 12 steps makes fewer calls.
+droid_rtc10_fps17_5 = rtc_pipeline.override(fps=17.5, call_after_sec=10 / 17.5)
+droid_rtc12_fps17_5 = rtc_pipeline.override(fps=17.5, call_after_sec=12 / 17.5)
 droid_h16_lead4_fps17_5 = pipeline.override(fps=17.5, horizon_sec=16 / 17.5, inference_lead_sec=4 / 17.5)
 
 
@@ -152,6 +165,12 @@ COMMANDS = {
     ),
     'droid_h16_flow5_nohist_lead4_fps17_5': serve.override(
         model=molmobot_model.override(num_flow_steps=5, frame_lag=0, skip_steps=4), pipeline=droid_h16_lead4_fps17_5
+    ),
+    'droid_h16_flow5_nohist_rtc10_fps17_5': serve.override(
+        model=molmobot_model.override(num_flow_steps=5, frame_lag=0), pipeline=droid_rtc10_fps17_5
+    ),
+    'droid_h16_flow5_nohist_rtc12_fps17_5': serve.override(
+        model=molmobot_model.override(num_flow_steps=5, frame_lag=0), pipeline=droid_rtc12_fps17_5
     ),
     # Replans every 8 steps, as the upstream eval does, without the frames of the call before.
     'droid_lead4_flow5_nohist': serve.override(

@@ -3,6 +3,7 @@ import pytest
 
 from positronic import keys
 from positronic.drivers.roboarm import command
+from positronic.policy import keys as policy_keys
 from positronic.policy.codecs import ACTION
 from positronic.vendors import molmobot
 from positronic.vendors.molmobot.codecs import GRIPPER_QPOS_CLOSED, droid, droid_exterior, droid_exterior_2
@@ -49,6 +50,23 @@ def test_droid_refuses_an_observation_without_a_shoulder_view():
 @pytest.mark.parametrize(('codec', 'expected'), [(droid_exterior, [1]), (droid_exterior_2, [2])])
 def test_the_pinned_codecs_send_one_exterior_view(codec, expected):
     assert _shoulders(codec.instantiate().encode(_obs())) == expected
+
+
+def test_droid_ignores_the_rtc_context_of_an_rtc_schedule():
+    obs = _obs()
+    rtc = {
+        policy_keys.RTC.ACTION_PREFIX: {
+            policy_keys.RTC.PREFIX_ACTIONS: [{'joints': np.zeros(7)}],
+            policy_keys.RTC.CHUNK_OFFSET_SEC: 0.5,
+            policy_keys.RTC.OBSERVATION_OFFSET_SEC: 0.0,
+        },
+        policy_keys.RTC.ESTIMATED_LATENCY_SEC: 0.2,
+        policy_keys.RTC.MEASURED_LATENCY_SEC: 0.2,
+    }
+    plain, with_rtc = droid.instantiate().encode(obs), droid.instantiate().encode({**obs, **rtc})
+
+    assert plain.keys() == with_rtc.keys()
+    np.testing.assert_array_equal(plain[molmobot.STATE], with_rtc[molmobot.STATE])
 
 
 def test_the_state_carries_the_finger_joint_position_of_the_grip():

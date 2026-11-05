@@ -55,6 +55,8 @@ nebius profile create           # name phai, federation, tenant-<id>, project-<i
 | `v9-h16-flow5-nohist-lead6-fps16-25` | `sha256:3c8f073b9e551d02df6cb6ca60826e83ea46e2bb72e5d4ce1672a0ddd1d7001b` | lead6 at 16.25 commands a second |
 | `v9-h16-flow5-nohist-lead6-fps18-75` | `sha256:5c02eae87c4b2f8d62a4da0ed683dbb9a1bf019ebf7069b742837fc828fc96ea` | lead6 at 18.75 commands a second |
 | `v9-h16-flow5-nohist-lead4-fps17-5` | `sha256:431ff94ff706add25f6573048c2d011750a79879007e2a81fa75a2c9ae04b2db` | lead4 at 17.5 commands a second |
+| `v10-h16-flow5-nohist-rtc10-fps17-5` | `sha256:d2e2ad8c576e5709fce76ef65860ae01dd3ffd6ff5fd305e7233dd936e7b4c22` | `RTCSchedule` at 17.5 commands a second, a call each 10 steps |
+| `v10-h16-flow5-nohist-rtc12-fps17-5` | `sha256:28e6bf00b66afcab64d8fbf18b588ba3dca41caec0eb931be3623e4a6f6d4bd5` | `RTCSchedule` at 17.5 commands a second, a call each 12 steps |
 
 All are `docker.io/adibrao/nullspace-policy:<tag>`. Each scored submission's `result.json` and `policy.log`
 are in `nullspace/results/<submission id>-<image>/`. GR00T N1.7 DROID baseline:

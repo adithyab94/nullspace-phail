@@ -344,6 +344,26 @@ Five slots, all submitted at about 03:10 UTC:
 | fps18.75 | `3ee9c1f60f1c6bd6` | Just above 17.5 |
 | lead4 at fps17.5 | `3a24dd62bc3e83b2` | lead4 had the best close count (21); one change from fps17.5 |
 
+Results:
+
+| Run | Score | pick /116 | pnp /128 | next-to /16 | open /30 | close /30 | Inference mean |
+|---|---|---|---|---|---|---|---|
+| fps17.5 rerun 1 | 0.638 | 82 | 94 | 4 | 5 | 19 | about 231 ms |
+| fps17.5 rerun 2 | 0.609 | 75 | 93 | 7 | 4 | 16 | about 236 ms |
+| fps16.25 | 0.591 | 75 | 90 | 2 | 2 | 20 | about 229 ms |
+| fps18.75 | 0.569 | 77 | 81 | 3 | 5 | 16 | about 238 ms |
+| lead4 at fps17.5 | 0.628 | 83 | 88 | 5 | 5 | 20 | about 217 ms |
+
+fps17.5 has three runs: 0.650, 0.638, 0.609, mean 0.632. lead6 at fps 15 has four runs with mean 0.610. The
+gain of 0.022 is about 1.5 standard errors of the difference, so it is probably real but not sure. pnp is the
+family that gains most (93, 94, 93 against 84 to 90). Open stays at 4 to 6 out of 30.
+
+fps16.25 and fps18.75 both scored below fps17.5, but one run each cannot show a peak at 17.5. The curve is
+flat inside the noise from 15 to 20 fps, and fps25 is worse. Keep fps17.5 as the base for the next changes.
+lead4 at fps17.5 (0.628) is the same as lead6 at fps17.5 inside the noise.
+
+Speed does not fix open. The open and close fine-tune and RTC are the next work.
+
 **Fine-tune scoping (5 Nov), from the code of `allenai/molmospaces` and `allenai/MolmoBot`:**
 
 - MolmoBot-Data has no Franka open or close configs (only pick, pick-and-place, next-to, color, and RB-Y1

@@ -140,6 +140,8 @@ it imports `platform_client` and reads the API key from the config file, without
 | `2735d2a09edd4190` | `v6-h16-flow5-nohist-lead6` (rerun 3) | 0.591 | 81 | 84 | 2 | 4 | 18 |
 | `12e16d3a8d442508` | `v8-h16-flow5-nohist-lead6-fps20` | **0.628** | 86 | 88 | 4 | 7 | 16 |
 | `790d827cdac6d68` | `v8-h16-flow5-nohist-lead6-fps25` | 0.591 | 78 | 85 | 5 | 5 | 16 |
+| `2b78ec5d41c8e26f` | `v8-h16-flow5-nohist-lead6-fps17.5` | **0.650** | 85 | 93 | 5 | 6 | 19 |
+| `90660f4325a3d63` | `v8-h16-flow5-nohist-lead6-fps20` (rerun) | 0.613 | 81 | 90 | 3 | 3 | 19 |
 
 Per-family counts: `python3 nullspace/tools/families.py nullspace/results/*`. Fetch a finished run's files with
 `nullspace/tools/fetch_result.sh <submission id> <tag>`.

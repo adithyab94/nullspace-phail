@@ -315,6 +315,20 @@ both submitted at 18:22 UTC. The fps22.5 slot was lost: zsh read `$R:e…` and `
 two commands sent a bad image reference. One was rejected, but the other made an errored submission, which
 used a slot. Always write `${R}:<digest>` in zsh.
 
+**Wave 2 results:**
+
+| Run | Score | pick /116 | pnp /128 | next-to /16 | open /30 | close /30 | Inference mean |
+|---|---|---|---|---|---|---|---|
+| fps17.5 `2b78ec5d41c8e26f` | **0.650** | 85 | 93 | 5 | 6 | 19 | about 240 ms |
+| fps20 rerun `90660f4325a3d63` | 0.613 | 81 | 90 | 3 | 3 | 19 | about 258 ms |
+
+fps17.5 is our best score: 0.025 above lead6 rerun 2, about one standard error. The two fps20 runs average
+0.620, near the lead6 mean of 0.610, so most of the 0.628 was noise. The gain at fps17.5 comes from pnp (93)
+and close (19), not from open. Next: rerun fps17.5 to check it, and try fps16.25 and fps22.5.
+
+The watcher for wave 2 called `positronic eval status <id>`, but the command needs `--id`. It printed help and
+never matched a status, so no result was fetched until 03:00 UTC the next morning.
+
 ## Lessons so far
 
 - **Pick the model trained on the eval's own world.** A stock model trained in the same simulator beat a

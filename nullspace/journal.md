@@ -405,6 +405,20 @@ cameras and the wrist depth, in the MolmoBot-Data format (`trajectories_*.h5` an
 instructions are like "Open the drawer" and "Close the laptop". Every demo succeeds in less than the eval's 30 s.
 Some tries fail on IK or on robot placement; the generator keeps only the successes.
 
+**Full iTHOR train run (5 to 6 Nov), on the Mac.** All 48 iTHOR train rooms, 6 demos a room asked, 8 workers.
+
+| Task | Successes / tries (log) | Demos in the files | Wall time |
+|---|---|---|---|
+| Open | 247 / 402 (61 %) | 243 | 70 min |
+| Close, run 1 | 182 / 562 (32 %) | 180 | 17.4 h |
+| Close, run 2 | 200 / 578 (35 %) | 198, of which 3 repeat run 1 | 14.4 h |
+
+The Mac slept during close run 1, and the run continued when it woke. Run 2 started because we thought run 1 had
+stopped. The two runs then shared the cores, which is most of the close wall time. The same seed gave almost no
+repeated demos, because the workers take the rooms in a different order. Thus the set has 243 open and 375 close
+demos. A close demo has 74 to 201 steps, median 127. Most failed tries are "IK failed for pregrasp pose" or
+"Failed to place robot near object". The demos stay outside the repository, in `~/projects/ext/demos/` (2.4 GB).
+
 ## Lessons so far
 
 - **Pick the model trained on the eval's own world.** A stock model trained in the same simulator beat a

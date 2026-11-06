@@ -195,3 +195,45 @@ def test_the_shipped_shoulder_side_head_scores_each_view():
     views = [np.zeros((368, 640, 3), np.uint8), np.full((368, 640, 3), 255, np.uint8)]
 
     assert side.scores(views).shape == (2,)
+
+
+def test_an_action_expert_replaces_the_weights_it_holds(monkeypatch, tmp_path):
+    class _Net(policy.torch.nn.Module):
+        def __init__(self):
+            super().__init__()
+            self.expert = policy.torch.nn.Linear(2, 2)
+            self.llm = policy.torch.nn.Linear(2, 2)
+
+    class _Agent(_FakeAgent):
+        def __init__(self, **kwargs):
+            super().__init__(**kwargs)
+            self.model = _Net()
+
+    wrapper = types.ModuleType('olmo.models.molmobot.inference_wrapper')
+    wrapper.SynthManipMolmoInferenceWrapper = _Agent
+    monkeypatch.setitem(sys.modules, 'olmo.models.molmobot.inference_wrapper', wrapper)
+    monkeypatch.setattr(policy.torch.cuda, 'is_available', lambda: True)
+    path = tmp_path / 'action_expert.pt'
+    policy.torch.save({'expert.weight': policy.torch.ones(2, 2)}, path)
+
+    tuned = MolmoBotModel('/opt/molmobot-droid', max_joint_delta=0.2, shoulder_side=None, action_expert=str(path))
+
+    assert policy.torch.equal(tuned._agent.model.expert.weight, policy.torch.ones(2, 2))
+    assert not policy.torch.equal(tuned._agent.model.llm.weight, policy.torch.ones(2, 2))
+
+
+def test_an_action_expert_with_unknown_weights_fails_to_load(monkeypatch, tmp_path):
+    class _Agent(_FakeAgent):
+        def __init__(self, **kwargs):
+            super().__init__(**kwargs)
+            self.model = policy.torch.nn.Linear(2, 2)
+
+    wrapper = types.ModuleType('olmo.models.molmobot.inference_wrapper')
+    wrapper.SynthManipMolmoInferenceWrapper = _Agent
+    monkeypatch.setitem(sys.modules, 'olmo.models.molmobot.inference_wrapper', wrapper)
+    monkeypatch.setattr(policy.torch.cuda, 'is_available', lambda: True)
+    path = tmp_path / 'action_expert.pt'
+    policy.torch.save({'other.weight': policy.torch.ones(2, 2)}, path)
+
+    with pytest.raises(ValueError, match='does not have'):
+        MolmoBotModel('/opt/molmobot-droid', max_joint_delta=0.2, shoulder_side=None, action_expert=str(path))

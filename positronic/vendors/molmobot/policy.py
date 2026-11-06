@@ -101,6 +101,8 @@ class MolmoBotModel(Model):
 
     With two candidate shoulder views, the first call of a session serves the one ``shoulder_side`` scores more left,
     and the session keeps it.
+
+    ``action_expert`` is a state dict of a fine-tune that trained part of the checkpoint; it replaces those weights.
     """
 
     def __init__(
@@ -112,6 +114,7 @@ class MolmoBotModel(Model):
         shoulder_side: ShoulderSide | None,
         frame_lag: int = 1,
         skip_steps: int = 0,
+        action_expert: str | None = None,
     ):
         # The wrapper falls back to the CPU without CUDA, and a 5B model there serves too slowly to act.
         if not torch.cuda.is_available():
@@ -122,6 +125,14 @@ class MolmoBotModel(Model):
         self._agent = SynthManipMolmoInferenceWrapper(
             checkpoint_path=checkpoint_dir, num_flow_steps=num_flow_steps, states_mode='cross_attn'
         )
+        checkpoint_id = checkpoint_dir.rstrip('/').split('/')[-1]
+        if action_expert is not None:
+            weights = torch.load(action_expert, map_location='cpu', weights_only=True)
+            unexpected = self._agent.model.load_state_dict(weights, strict=False).unexpected_keys
+            if unexpected:
+                raise ValueError(f'{action_expert} holds weights the checkpoint does not have: {unexpected[:5]}')
+            logger.info(f'Loaded {len(weights)} fine-tuned tensors from {action_expert}')
+            checkpoint_id = f'{checkpoint_id}+{Path(action_expert).name}'
         self._max_joint_delta = max_joint_delta
         self._shoulder_side = shoulder_side
         self._shoulder: dict[str, int] = {}
@@ -130,7 +141,6 @@ class MolmoBotModel(Model):
         # Per session: the number of calls and their total and longest seconds, which `end_session` logs.
         self._latency: dict[str, list[float]] = {}
         self._previous_frames: dict[str, deque[list[np.ndarray]]] = {}
-        checkpoint_id = checkpoint_dir.rstrip('/').split('/')[-1]
         self._meta = {
             policy_keys.TYPE: 'molmobot',
             'checkpoint_dir': checkpoint_dir,

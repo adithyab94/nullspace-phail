@@ -18,6 +18,8 @@ logger = logging.getLogger(__name__)
 DEFAULT_CHECKPOINT_DIR = '/opt/molmobot-droid'
 # The ImageNet ResNet-18 of torchvision, which the shoulder side head reads the features of.
 DEFAULT_SIDE_BACKBONE = '/opt/resnet18/resnet18-f37072fd.pth'
+# The trained weights of an open and close fine-tune, which `nullspace/finetune` makes.
+FINETUNE_ACTION_EXPERT = '/opt/molmobot-ft/action_expert.pt'
 
 
 @cfn.config(
@@ -27,6 +29,7 @@ DEFAULT_SIDE_BACKBONE = '/opt/resnet18/resnet18-f37072fd.pth'
     side_backbone=DEFAULT_SIDE_BACKBONE,
     frame_lag=1,
     skip_steps=0,
+    action_expert=None,
 )
 def molmobot_model(
     checkpoint_dir: str,
@@ -35,12 +38,14 @@ def molmobot_model(
     side_backbone: str | None,
     frame_lag: int,
     skip_steps: int,
+    action_expert: str | None,
 ) -> Model:
     """One MolmoBot checkpoint directory (``config.yaml`` + ``model.pt``), in process.
 
     ``side_backbone=None`` serves the first shoulder view the codec sends. ``frame_lag`` is how many calls back the
     frames of ``obs_step_delta`` steps before were taken: 8 divided by the steps the pipeline executes of each chunk.
     ``skip_steps`` drops the steps of each chunk that a pipeline's ``inference_lead_sec`` plays the old chunk over.
+    ``action_expert`` replaces the weights of the checkpoint that a fine-tune trained.
     """
     logger.info(f'Loading MolmoBot checkpoint {checkpoint_dir}')
     # Without CUDA the model refuses to load, and says so; the side head must not fail first.
@@ -53,6 +58,7 @@ def molmobot_model(
         shoulder_side=side,
         frame_lag=frame_lag,
         skip_steps=skip_steps,
+        action_expert=action_expert,
     )
     warmup(policy, warm_observation())
     return policy
@@ -165,6 +171,12 @@ COMMANDS = {
     ),
     'droid_h16_flow5_nohist_lead4_fps17_5': serve.override(
         model=molmobot_model.override(num_flow_steps=5, frame_lag=0, skip_steps=4), pipeline=droid_h16_lead4_fps17_5
+    ),
+    'droid_ft_h16_flow5_nohist_lead6_fps17_5': serve.override(
+        model=molmobot_model.override(
+            num_flow_steps=5, frame_lag=0, skip_steps=6, action_expert=FINETUNE_ACTION_EXPERT
+        ),
+        pipeline=droid_h16_lead6_fps17_5,
     ),
     'droid_h16_flow5_nohist_rtc10_fps17_5': serve.override(
         model=molmobot_model.override(num_flow_steps=5, frame_lag=0), pipeline=droid_rtc10_fps17_5

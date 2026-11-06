@@ -1,4 +1,5 @@
 """Download the iTHOR train scenes one at a time, before parallel workers would fetch them at once."""
+
 from pathlib import Path
 
 exec(open(Path(__file__).with_name('net_patch.py')).read())

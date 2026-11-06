@@ -4,6 +4,7 @@ Args: open|close houses samples_per_house workers [out_dir]. `houses` is a comma
 iTHOR train house. Run it with the Python of a `molmospaces` checkout that has `molmospaces-skip-unjointed.patch`
 applied.
 """
+
 import sys
 import time
 from pathlib import Path

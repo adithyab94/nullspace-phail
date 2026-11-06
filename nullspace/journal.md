@@ -419,6 +419,23 @@ repeated demos, because the workers take the rooms in a different order. Thus th
 demos. A close demo has 74 to 201 steps, median 127. Most failed tries are "IK failed for pregrasp pose" or
 "Failed to place robot near object". The demos stay outside the repository, in `~/projects/ext/demos/` (2.4 GB).
 
+## Day 8 (6 Nov): RTC, and the training set
+
+**Five slots: RTC against lead6, all at 17.5 commands a second.** `RTCSchedule` executes the old chunk until the
+answer arrives, then switches at the action due now. The model reads no prefix.
+
+| Variant | Runs | Mean | Open | Close |
+|---|---|---|---|---|
+| rtc10 (a call each 10 steps) | 0.619, 0.559 | 0.589 | 6, 3 | 19, 17 |
+| rtc12 (a call each 12 steps) | 0.597, 0.616 | 0.606 | 2, 3 | 19, 20 |
+| lead6 (control, same day) | 0.609 | — | 3 | 20 |
+| lead6, all 4 runs | 0.650, 0.638, 0.609, 0.609 | 0.627 | 3 to 6 | 19 to 20 |
+
+Neither RTC variant beats lead6, and rtc10 is 0.04 below. That is about 1.5 standard errors with two runs, so it
+can be noise, but there is no sign of a gain. RTC without prefix conditioning gives nothing that lead6 does not
+already give: lead6 already calls early enough to hide most of the wait. We stop the schedule changes. The
+fps17.5 lead6 image stays the base for the fine-tune. Open stays at 2 to 6 of 30 with every schedule.
+
 ## Lessons so far
 
 - **Pick the model trained on the eval's own world.** A stock model trained in the same simulator beat a

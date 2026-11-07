@@ -1,0 +1,18 @@
+# syntax=docker/dockerfile:1.7
+# The patch recipe of docker/Dockerfile.patch-molmobot-droid, plus the weights of a fine-tune at the path that the
+# `droid_ft_*` commands load. The `ft` build context is the dir that holds `action_expert.pt`.
+#
+# Usage (from the repository root)
+#   docker buildx build --platform linux/amd64 --provenance=false --sbom=false \
+#       -f docker/Dockerfile.patch-molmobot-droid-ft --build-context ft=<dir> \
+#       --build-arg PIPELINE=droid_ft_h16_flow5_nohist_lead6_fps17_5 \
+#       -t docker.io/<you>/nullspace-policy:<tag> --push .
+
+ARG BASE=docker.io/adibrao/nullspace-policy@sha256:eb75decd9ec7284687db3a258ea6380caff0d5078ce45cf0a5bfaf78b0652428
+FROM ${BASE}
+
+COPY --link positronic /positronic/positronic
+COPY --link --from=ft action_expert.pt /opt/molmobot-ft/action_expert.pt
+
+ARG PIPELINE=droid_ft_h16_flow5_nohist_lead6_fps17_5
+ENV MOLMOBOT_PIPELINE=${PIPELINE}

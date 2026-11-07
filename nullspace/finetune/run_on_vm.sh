@@ -21,6 +21,8 @@ export PATH=$HOME/.local/bin:$PATH
 [ -x venv/bin/python ] || uv venv -q -p 3.11 venv
 export VIRTUAL_ENV=$W/venv PATH=$W/venv/bin:$PATH
 uv pip install -q -e "MolmoBot/MolmoBot[train]" "omegaconf==2.3.0" decord zstandard datasets "huggingface_hub[cli]"
+# The newest torch wheel needs a newer driver than the Nebius CUDA 12 image has.
+uv pip install -q torch==2.9.1 torchvision==0.24.1 --index-url https://download.pytorch.org/whl/cu128
 python -c "import torch; assert torch.cuda.is_available(); print(torch.__version__, torch.cuda.get_device_name())"
 
 # MolmoBot-DROID at the revision that the policy image serves.

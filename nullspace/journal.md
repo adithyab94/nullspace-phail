@@ -465,3 +465,26 @@ SFSSSSSSSSSSFFSFSSFFSSSSSSSFSSSSSSSSFSFFSSSSSFSFSSSFSSSSSSFFSFSSSSSFSFSFFFSFSSSS
 
 Episodes 0–155 cycle in tens: pick, pick-and-place, pick, pick-and-place, pick-and-place, next-to, close, open,
 open, close. From episode 156 they alternate pick and pick-and-place.
+
+## Day 9 (7 Nov): reruns, and the fine-tune on Nebius
+
+The board on 7 Nov: we are 6th with 0.650. Ranks 1 to 5 have 0.659 to 0.672, and the top 4 sent their runs on
+6 Nov. Five reruns of `v8-h16-flow5-nohist-lead6-fps17.5` (`29598e08…`) went at 15:40 UTC:
+`201d2e1ba1953a4c`, `4b78c7d21ebe97f6`, `539103fee1347654`, `7ed65398eec7a73e`, `5ce3ccbb22865bbf`. The platform
+now needs `positronic-platform-client` 0.47.10 or later: `uv tool upgrade positronic`.
+
+The organizers ran `1c142769059d85b4` on RoboLab (120 tasks, one episode each) and on the real robot (5 tasks):
+
+- RoboLab: mean subtask score 0.248, 13 of 120 tasks succeeded. Single-object pick and place works; packing,
+  shelves, ordering, relations and size words fail. The shoulder detector chose view 0 in all 121 sessions, and a
+  call took 231 ms on average. The files are in `results/1c142769059d85b4-*/check_2026-11/`.
+- Real robot: 0 of 5. Two episodes grasped the wrong item.
+
+We asked the organizers by email whether one image may hold two models and choose one per episode from the
+observations (MolmoBot for MolmoSpaces, a real-data DROID model for RoboLab and the real robot).
+
+Colab was not used. The fine-tune runs on a Nebius VM instead: `gpu-h100-sxm` `1gpu-16vcpu-200gb`, a 400 GiB
+network SSD, `nullspace/finetune/run_on_vm.sh`. The default torch wheel needs a newer driver than the Nebius CUDA
+12 image has, so the script pins torch 2.9.1 for CUDA 12.8. With `--device_batch_size 4` a step takes about
+2.2 s, so 3000 steps take about 2 hours. The VM started at 15:40 UTC and powers itself off 30 minutes after the
+run. Expected spend: about $10.

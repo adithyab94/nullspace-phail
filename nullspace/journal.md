@@ -506,3 +506,12 @@ The fine-tune ended at 18:02 UTC with exit code 0. The loss of the action expert
 
 Step 2000 has the lowest sum, so the image uses `action_expert_step2000.pt`. A lower loss on demos does not
 prove a higher success rate in the eval: only a submission shows that.
+
+The VM and its disk were deleted at 18:16 UTC. The instance, disk, endpoint and job lists are empty. The VM ran
+for about 2.6 hours, so the spend is about $8. The weights are on the Mac in `~/projects/ext/ft_out/`
+(SHA-256 of step 2000: `852008be…`). The step 2000 file holds 662 tensors. Each one has a key and a shape that
+the base checkpoint has, and each one changed in training.
+
+The image `v11-ft-openclose-s2000-lead6-fps17-5` (`sha256:73ee2509…`) is `v8-h16-flow5-nohist-lead6-fps17.5`
+with these weights at `/opt/molmobot-ft/action_expert.pt`.
+The offline check reached `RuntimeError: MolmoBot found no CUDA GPU.`.

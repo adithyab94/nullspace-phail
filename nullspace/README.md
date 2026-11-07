@@ -157,6 +157,11 @@ it imports `platform_client` and reads the API key from the config file, without
 | `2152ab2574283d4b` | `v10-h16-flow5-nohist-rtc12-fps17-5` | 0.597 | 74 | 91 | 5 | 2 | 19 |
 | `74026c778fe6ae89` | `v10-h16-flow5-nohist-rtc12-fps17-5` (rerun) | 0.616 | 82 | 87 | 5 | 3 | 20 |
 | `7663c1ac13347b06` | `v8-h16-flow5-nohist-lead6-fps17.5` (rerun 3) | 0.609 | 81 | 87 | 4 | 3 | 20 |
+| `201d2e1ba1953a4c` | `v8-h16-flow5-nohist-lead6-fps17.5` (rerun 4) | 0.638 | 84 | 92 | 5 | 6 | 17 |
+| `4b78c7d21ebe97f6` | `v8-h16-flow5-nohist-lead6-fps17.5` (rerun 5) | 0.581 | 80 | 82 | 4 | 2 | 18 |
+| `539103fee1347654` | `v8-h16-flow5-nohist-lead6-fps17.5` (rerun 6) | 0.578 | 79 | 84 | 2 | 2 | 18 |
+| `7ed65398eec7a73e` | `v8-h16-flow5-nohist-lead6-fps17.5` (rerun 7) | 0.575 | 73 | 88 | 2 | 2 | 19 |
+| `5ce3ccbb22865bbf` | `v8-h16-flow5-nohist-lead6-fps17.5` (rerun 8) | 0.650 | 81 | 98 | 4 | 5 | 20 |
 
 Per-family counts: `python3 nullspace/tools/families.py nullspace/results/*`. Fetch a finished run's files with
 `nullspace/tools/fetch_result.sh <submission id> <tag>`.

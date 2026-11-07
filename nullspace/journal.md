@@ -488,3 +488,21 @@ network SSD, `nullspace/finetune/run_on_vm.sh`. The default torch wheel needs a 
 12 image has, so the script pins torch 2.9.1 for CUDA 12.8. With `--device_batch_size 4` a step takes about
 2.2 s, so 3000 steps take about 2 hours. The VM started at 15:40 UTC and powers itself off 30 minutes after the
 run. Expected spend: about $10.
+
+The five reruns scored 0.638, 0.581, 0.578, 0.575 and 0.650. None is better than 0.650. The mean call time was
+225 to 254 ms in each run, so the spread is noise. The nine runs of this image now have a mean of 0.614.
+
+The fine-tune ended at 18:02 UTC with exit code 0. The loss of the action expert on the held-out demos (houses
+12, 212, 312 and 412):
+
+| Step | open | close |
+|---|---|---|
+| 500 | 0.0341 | 0.0369 |
+| 1000 | 0.0289 | 0.0301 |
+| 1500 | 0.0194 | 0.0307 |
+| 2000 | 0.0196 | 0.0201 |
+| 2500 | 0.0211 | 0.0221 |
+| 3000 | 0.0197 | 0.0254 |
+
+Step 2000 has the lowest sum, so the image uses `action_expert_step2000.pt`. A lower loss on demos does not
+prove a higher success rate in the eval: only a submission shows that.

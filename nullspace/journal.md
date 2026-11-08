@@ -515,3 +515,25 @@ the base checkpoint has, and each one changed in training.
 The image `v11-ft-openclose-s2000-lead6-fps17-5` (`sha256:73ee2509…`) is `v8-h16-flow5-nohist-lead6-fps17.5`
 with these weights at `/opt/molmobot-ft/action_expert.pt`.
 The offline check reached `RuntimeError: MolmoBot found no CUDA GPU.`.
+
+## Day 10 (8 Nov): the fine-tune scores less
+
+Two runs of `v11-ft-openclose-s2000-lead6-fps17-5` went at 01:30 UTC: `652539baee65aa5b` scored 0.513 and
+`2952de2a268823b0` scored 0.500. The policy log shows `Loaded 662 fine-tuned tensors`, and the mean call took
+244 ms, so the weights loaded and the speed did not change. The base image has a mean of 0.614 over 9 runs.
+
+| Family | base (best run, 0.650) | fine-tune r1 | fine-tune r2 |
+|---|---|---|---|
+| pick /116 | 81 | 70 | 66 |
+| pick-and-place /128 | 98 | 69 | 72 |
+| next-to /16 | 4 | 3 | 2 |
+| open /30 | 5 | 4 | 3 |
+| close /30 | 20 | 18 | 17 |
+
+The fine-tune lost about 12 pick and 25 pick-and-place successes, and open and close did not improve. One shard
+each of pick and pick-and-place data did not keep those skills. The held-out loss on our own demos did not
+predict the eval score. Do not use this fine-tune. A next attempt needs more pick and pick-and-place data in the
+mix, a lower learning rate or fewer steps, and a check on held-out pick episodes before a submission.
+
+The other 3 slots of the day went to the base image `29598e08…`: `21963b4d5d85eb4c`, `574f05c0de570951`,
+`1b77728583ef2e3`.

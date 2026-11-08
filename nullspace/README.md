@@ -165,6 +165,9 @@ it imports `platform_client` and reads the API key from the config file, without
 | `5ce3ccbb22865bbf` | `v8-h16-flow5-nohist-lead6-fps17.5` (rerun 8) | 0.650 | 81 | 98 | 4 | 5 | 20 |
 | `652539baee65aa5b` | `v11-ft-openclose-s2000-lead6-fps17-5` | 0.513 | 70 | 69 | 3 | 4 | 18 |
 | `2952de2a268823b0` | `v11-ft-openclose-s2000-lead6-fps17-5` (rerun) | 0.500 | 66 | 72 | 2 | 3 | 17 |
+| `21963b4d5d85eb4c` | `v8-h16-flow5-nohist-lead6-fps17.5` (rerun 9) | 0.603 | 82 | 85 | 3 | 4 | 19 |
+| `574f05c0de570951` | `v8-h16-flow5-nohist-lead6-fps17.5` (rerun 10) | 0.628 | 80 | 88 | 6 | 7 | 20 |
+| `1b77728583ef2e3` | `v8-h16-flow5-nohist-lead6-fps17.5` (rerun 11) | 0.616 | 75 | 92 | 2 | 7 | 21 |
 
 Per-family counts: `python3 nullspace/tools/families.py nullspace/results/*`. Fetch a finished run's files with
 `nullspace/tools/fetch_result.sh <submission id> <tag>`.

@@ -537,3 +537,9 @@ mix, a lower learning rate or fewer steps, and a check on held-out pick episodes
 
 The other 3 slots of the day went to the base image `29598e08…`: `21963b4d5d85eb4c`, `574f05c0de570951`,
 `1b77728583ef2e3`.
+
+The 3 reruns scored 0.603, 0.628 and 0.616. The base image now has a mean of 0.615 over 12 runs.
+
+The board on 8 Nov at 06:00 UTC: we are 7th with 0.650. Ranks 1 to 5 have 0.678 to 0.709, and 6th has 0.666.
+A rerun has a chance of about 1% to reach 0.678. Reruns cannot bring us back into the top 5. Only a change to the
+policy can do that.

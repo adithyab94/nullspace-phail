@@ -237,3 +237,55 @@ def test_an_action_expert_with_unknown_weights_fails_to_load(monkeypatch, tmp_pa
 
     with pytest.raises(ValueError, match='does not have'):
         MolmoBotModel('/opt/molmobot-droid', max_joint_delta=0.2, shoulder_side=None, action_expert=str(path))
+
+
+class _FlowModel:
+    """The parts of a MolmoBot model that `generate_actions` reads, with a velocity of zero."""
+
+    config = types.SimpleNamespace(flow_matching_num_steps=4, action_horizon=16, action_dim=8, states_mode='cross_attn')
+
+    def __init__(self):
+        self.generate_actions = None
+
+    def _get_encoder_attention_mask(self, input_ids, attention_mask):
+        return None
+
+    def _run_backbone(self, **kwargs):
+        return None, [policy.torch.zeros(1, 3, 4)]
+
+    def _select_layer_states(self, layer_states):
+        return layer_states
+
+    def adapt_state_based_on_mode(self, states):
+        return states
+
+    def action_expert(self, trajectory, t, layer_states, **kwargs):
+        return policy.torch.zeros_like(trajectory)
+
+
+@pytest.mark.parametrize('noise_scale', [0.0, 0.5, 1.0])
+def test_the_noise_scale_multiplies_the_initial_flow_noise(noise_scale):
+    generate = policy.scaled_noise_generate_actions(_FlowModel(), noise_scale)
+
+    seeded = policy.torch.Generator().manual_seed(3)
+    actions = generate(input_ids=None, states=policy.torch.zeros(1, 8), generator=seeded)
+
+    expected = noise_scale * policy.torch.randn((1, 16, 8), generator=policy.torch.Generator().manual_seed(3))
+    assert policy.torch.allclose(actions, expected)
+
+
+@pytest.mark.parametrize('noise_scale, replaced', [(1.0, False), (0.5, True)])
+def test_only_a_noise_scale_other_than_one_replaces_the_flow_sampling(monkeypatch, noise_scale, replaced):
+    class _Agent(_FakeAgent):
+        def __init__(self, **kwargs):
+            super().__init__(**kwargs)
+            self.model = _FlowModel()
+
+    wrapper = types.ModuleType('olmo.models.molmobot.inference_wrapper')
+    wrapper.SynthManipMolmoInferenceWrapper = _Agent
+    monkeypatch.setitem(sys.modules, 'olmo.models.molmobot.inference_wrapper', wrapper)
+    monkeypatch.setattr(policy.torch.cuda, 'is_available', lambda: True)
+
+    scaled = MolmoBotModel('/opt/molmobot-droid', max_joint_delta=0.2, shoulder_side=None, noise_scale=noise_scale)
+
+    assert (scaled._agent.model.generate_actions is not None) == replaced

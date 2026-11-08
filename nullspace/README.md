@@ -58,6 +58,9 @@ nebius profile create           # name phai, federation, tenant-<id>, project-<i
 | `v10-h16-flow5-nohist-rtc10-fps17-5` | `sha256:d2e2ad8c576e5709fce76ef65860ae01dd3ffd6ff5fd305e7233dd936e7b4c22` | `RTCSchedule` at 17.5 commands a second, a call each 10 steps |
 | `v10-h16-flow5-nohist-rtc12-fps17-5` | `sha256:28e6bf00b66afcab64d8fbf18b588ba3dca41caec0eb931be3623e4a6f6d4bd5` | `RTCSchedule` at 17.5 commands a second, a call each 12 steps |
 | `v11-ft-openclose-s2000-lead6-fps17-5` | `sha256:73ee2509268b02b3eb3e19bf2ebc40be0cffa94072c4eb300029f8c0ff1ea9d4` | lead6 at 17.5 commands a second, with the action expert of the open and close fine-tune at step 2000 |
+| `v12-lead6-fps17-5-noise0` | `sha256:eda139c2cbd8740be38d22877c5f4c260dab6be15f90b662433f981e2c074737` | lead6 at 17.5 commands a second, initial flow noise times 0 |
+| `v12-lead6-fps17-5-noise0_5` | `sha256:9ab3a24c150539725d4d525d89a14e59e1e3325c89a4943bccbb04cd7f603d32` | lead6 at 17.5 commands a second, initial flow noise times 0.5 |
+| `v12-lead6-fps17-5-noise0_75` | `sha256:ce238d8c3689b21372814f4da6527806fd54cf7c97a31d4b448ac1916e563f2e` | lead6 at 17.5 commands a second, initial flow noise times 0.75 |
 
 All are `docker.io/adibrao/nullspace-policy:<tag>`. Each scored submission's `result.json` and `policy.log`
 are in `nullspace/results/<submission id>-<image>/`. GR00T N1.7 DROID baseline:

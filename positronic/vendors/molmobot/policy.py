@@ -27,6 +27,88 @@ DEFAULT_MAX_JOINT_DELTA = 0.2
 SHOULDER_SIDE_HEAD = Path(__file__).with_name('shoulder_side.npz')
 
 
+def scaled_noise_generate_actions(model: Any, noise_scale: float):
+    """``model.generate_actions`` with the initial flow-matching noise multiplied by ``noise_scale``."""
+
+    # HACK: a copy of `MolmoBot.generate_actions` at MolmoBot 33c0ca7, which takes no noise scale. Only the
+    # `noise_scale *` factor differs. Keep it in step with the MolmoBot revision that the image installs.
+    @torch.no_grad()
+    def generate_actions(
+        input_ids,
+        input_embeddings=None,
+        attention_mask=None,
+        attention_bias=None,
+        response_mask=None,
+        subsegment_ids=None,
+        position_ids=None,
+        labels=None,
+        loss_masks=None,
+        images=None,
+        image_masks=None,
+        token_pooling=None,
+        low_res_token_pooling=None,
+        response_logits_only=False,
+        past_key_values=None,
+        use_cache=False,
+        last_logits_only=False,
+        append_last_valid_logits=None,
+        states=None,
+        num_steps=None,
+        generator=None,
+    ):
+        if states is None:
+            raise ValueError('States must be provided for action generation')
+        encoder_attention_mask = model._get_encoder_attention_mask(input_ids, attention_mask)
+        _, layer_states = model._run_backbone(
+            collect_layer_hidden_states=True,
+            output_hidden_states=False,
+            input_ids=input_ids,
+            input_embeddings=input_embeddings,
+            attention_mask=attention_mask,
+            attention_bias=attention_bias,
+            response_mask=response_mask,
+            subsegment_ids=subsegment_ids,
+            position_ids=position_ids,
+            labels=labels,
+            loss_masks=loss_masks,
+            images=images,
+            image_masks=image_masks,
+            token_pooling=token_pooling,
+            low_res_token_pooling=low_res_token_pooling,
+            response_logits_only=response_logits_only,
+            past_key_values=past_key_values,
+            use_cache=use_cache,
+            last_logits_only=last_logits_only,
+            append_last_valid_logits=append_last_valid_logits,
+        )
+        if layer_states is None:
+            raise RuntimeError('Failed to capture hidden states for action generation.')
+        layer_states = model._select_layer_states(layer_states)
+        states = model.adapt_state_based_on_mode(states)
+
+        steps = num_steps or model.config.flow_matching_num_steps
+        batch_size = layer_states[0].shape[0]
+        device = layer_states[0].device
+        trajectory = noise_scale * torch.randn(
+            (batch_size, model.config.action_horizon, model.config.action_dim), device=device, generator=generator
+        )
+        dt = 1.0 / steps
+        for i in range(steps):
+            t = torch.full((batch_size,), i / steps, device=device)
+            velocity = model.action_expert(
+                trajectory,
+                t,
+                layer_states,
+                encoder_attention_mask=encoder_attention_mask,
+                state_embeddings=states,
+                states_mode=model.config.states_mode,
+            )
+            trajectory = trajectory + dt * velocity
+        return trajectory
+
+    return generate_actions
+
+
 def warm_observation() -> dict[str, Any]:
     """Zero-filled inputs one inference can run on, so the model's first-call cost is paid before it serves."""
     return {
@@ -103,6 +185,7 @@ class MolmoBotModel(Model):
     and the session keeps it.
 
     ``action_expert`` is a state dict of a fine-tune that trained part of the checkpoint; it replaces those weights.
+    ``noise_scale`` multiplies the noise that flow matching starts from: 0 always gives the same chunk.
     """
 
     def __init__(
@@ -115,6 +198,7 @@ class MolmoBotModel(Model):
         frame_lag: int = 1,
         skip_steps: int = 0,
         action_expert: str | None = None,
+        noise_scale: float = 1.0,
     ):
         # The wrapper falls back to the CPU without CUDA, and a 5B model there serves too slowly to act.
         if not torch.cuda.is_available():
@@ -133,6 +217,10 @@ class MolmoBotModel(Model):
                 raise ValueError(f'{action_expert} holds weights the checkpoint does not have: {unexpected[:5]}')
             logger.info(f'Loaded {len(weights)} fine-tuned tensors from {action_expert}')
             checkpoint_id = f'{checkpoint_id}+{Path(action_expert).name}'
+        if noise_scale != 1.0:
+            model = self._agent.model
+            model.generate_actions = scaled_noise_generate_actions(model, noise_scale)
+            logger.info(f'The initial flow noise is scaled by {noise_scale}')
         self._max_joint_delta = max_joint_delta
         self._shoulder_side = shoulder_side
         self._shoulder: dict[str, int] = {}

@@ -543,3 +543,20 @@ The 3 reruns scored 0.603, 0.628 and 0.616. The base image now has a mean of 0.6
 The board on 8 Nov at 06:00 UTC: we are 7th with 0.650. Ranks 1 to 5 have 0.678 to 0.709, and 6th has 0.666.
 A rerun has a chance of about 1% to reach 0.678. Reruns cannot bring us back into the top 5. Only a change to the
 policy can do that.
+
+### The board, the check of the leaders, and a new setting
+
+The organizers published the RoboLab and real-robot check of 9 teams (`https://competition.phail.ai/robot-check.json`).
+All 9 teams score below pi0.5 (0.427) and GR00T N1.7 (0.368) on RoboLab. The teams finished 5 of 45 real-robot
+episodes, and the baselines finished 15 of 24. FLUX 3 Action (0.554) and Cosmos 3 Nano (0.416) need about 35 GB of
+GPU memory, which is more than the 24 GB limit.
+
+The 12 runs of the base image give each episode a different result from run to run. About 100 pick and
+pick-and-place episodes succeed in 70% to 90% of the runs, and about 50 succeed in about half. The leader Mario
+Gemoll succeeds on most of the same episodes, with fewer failures.
+
+Flow matching starts from Gaussian noise, and the scale of that noise was always 1. We did not test it before.
+`noise_scale` in `positronic/vendors/molmobot/policy.py` sets it. Hypothesis: a lower scale makes the chunks
+closer to the most likely action, and turns some episodes of 80% into near-certain successes. A part of the spread
+comes from timing, and this setting does not change that part. The estimated chance of a mean gain of 0.02 or more
+is about 30%. `nullspace/tools/submit_20261109.sh` runs the test on the five slots of 9 Nov.

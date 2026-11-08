@@ -30,6 +30,7 @@ FINETUNE_ACTION_EXPERT = '/opt/molmobot-ft/action_expert.pt'
     frame_lag=1,
     skip_steps=0,
     action_expert=None,
+    noise_scale=1.0,
 )
 def molmobot_model(
     checkpoint_dir: str,
@@ -39,13 +40,15 @@ def molmobot_model(
     frame_lag: int,
     skip_steps: int,
     action_expert: str | None,
+    noise_scale: float,
 ) -> Model:
     """One MolmoBot checkpoint directory (``config.yaml`` + ``model.pt``), in process.
 
     ``side_backbone=None`` serves the first shoulder view the codec sends. ``frame_lag`` is how many calls back the
     frames of ``obs_step_delta`` steps before were taken: 8 divided by the steps the pipeline executes of each chunk.
     ``skip_steps`` drops the steps of each chunk that a pipeline's ``inference_lead_sec`` plays the old chunk over.
-    ``action_expert`` replaces the weights of the checkpoint that a fine-tune trained.
+    ``action_expert`` replaces the weights of the checkpoint that a fine-tune trained. ``noise_scale`` multiplies the
+    noise that flow matching starts from.
     """
     logger.info(f'Loading MolmoBot checkpoint {checkpoint_dir}')
     # Without CUDA the model refuses to load, and says so; the side head must not fail first.
@@ -59,6 +62,7 @@ def molmobot_model(
         frame_lag=frame_lag,
         skip_steps=skip_steps,
         action_expert=action_expert,
+        noise_scale=noise_scale,
     )
     warmup(policy, warm_observation())
     return policy
@@ -168,6 +172,18 @@ COMMANDS = {
     ),
     'droid_h16_flow5_nohist_lead6_fps18_75': serve.override(
         model=molmobot_model.override(num_flow_steps=5, frame_lag=0, skip_steps=6), pipeline=droid_h16_lead6_fps18_75
+    ),
+    'droid_h16_flow5_nohist_lead6_fps17_5_noise0': serve.override(
+        model=molmobot_model.override(num_flow_steps=5, frame_lag=0, skip_steps=6, noise_scale=0.0),
+        pipeline=droid_h16_lead6_fps17_5,
+    ),
+    'droid_h16_flow5_nohist_lead6_fps17_5_noise0_5': serve.override(
+        model=molmobot_model.override(num_flow_steps=5, frame_lag=0, skip_steps=6, noise_scale=0.5),
+        pipeline=droid_h16_lead6_fps17_5,
+    ),
+    'droid_h16_flow5_nohist_lead6_fps17_5_noise0_75': serve.override(
+        model=molmobot_model.override(num_flow_steps=5, frame_lag=0, skip_steps=6, noise_scale=0.75),
+        pipeline=droid_h16_lead6_fps17_5,
     ),
     'droid_h16_flow5_nohist_lead4_fps17_5': serve.override(
         model=molmobot_model.override(num_flow_steps=5, frame_lag=0, skip_steps=4), pipeline=droid_h16_lead4_fps17_5

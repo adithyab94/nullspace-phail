@@ -20,7 +20,7 @@ log() { echo "$(date -u +%H:%M) $*"; }
 
 submit() { # name digest; prints the submission id
   local out id try
-  for try in 1 2 3; do
+  for try in $(seq 1 30); do # A retry with the same transaction key does not make a second submission.
     out=$("$P" eval run --policy-image="${R}:$2" --transaction-key="nullspace-$1-20261109" 2>&1)
     id=$(grep -oE 'submission [0-9a-f]{15,16}' <<<"$out" | head -1 | cut -d' ' -f2)
     [ -n "$id" ] && break
@@ -52,7 +52,13 @@ wait_end() { # id...; gives up after 6 hours, so that a stuck run does not lose 
 }
 
 score() { # id; prints the score, or nothing if the run did not finish with one
-  local s; s=$(state "$1")
+  local s="" try
+  [ -n "$1" ] || return 0
+  for try in $(seq 1 30); do
+    s=$(state "$1")
+    [ -n "$s" ] && break
+    sleep 60
+  done
   case "$s" in finished*) s=${s#finished }; [ "$s" != None ] && echo "$s";; esac
 }
 

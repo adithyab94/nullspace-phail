@@ -7,9 +7,9 @@ We aim at all five prizes. Each needs something different, so each step below na
 
 | Prize | Credits | Decided by | When | What it rewards |
 |---|---|---|---|---|
-| Mid-season | $1,500 | The 5 best Totals on the stage-1 board; each team's **best** submission re-run with more episodes on unpublished tasks like the stage-1 tasks | 15 Nov, 23:59 UTC | A best stage-1 policy that **generalises**, not one tuned to the 320 board episodes |
+| Mid-season leader | $2,500 | The 5 best Totals on the stage-1 board; each team's **best** submission re-run with more episodes on unpublished tasks like the stage-1 tasks | 15 Nov, 23:59 UTC | A best stage-1 policy that **generalises**, not one tuned to the 320 board episodes |
 | 1st / 2nd / 3rd | $12k / $6k / $3k | The finale on a real Franka + Robotiq, 3 ZED cameras. Finalists: top 10 of a re-run of each **final entry** on unpublished tasks, in both simulators, that beat the best baseline | Close 13 Dec; finale 15–17 Dec | A policy that works on a **real robot** within a time cap, and scores well in MolmoSpaces **and** RoboLab |
-| Best open-source write-up | $1,000 | Positronic and Nebius judges: **reproducible** (our code builds the submitted image, and it scores), **clear** (another team can follow it), **useful** (a method, an ablation or a negative result) | Published within 7 days after the close | The method and the evidence, not the score |
+| Best open-source write-up | $1,500 | Positronic and Nebius judges: **reproducible** (our code builds the submitted image, and it scores), **clear** (another team can follow it), **useful** (a method, an ablation or a negative result) | Published within 7 days after the close | The method and the evidence, not the score |
 | Early bird | $100 | First 50 teams scored by 2 Nov | Done (29 Oct) | — |
 
 Rules that shape the plan:
@@ -22,6 +22,82 @@ Rules that shape the plan:
   mid-season prize and the finale.
 - Thinking time counts in simulation and, by nature, on the real robot. Latency work pays twice.
 - The finale uses the same image. There is no separate real-robot policy.
+
+## The general policy (written 9 Nov; this section overrides the older sections where they differ)
+
+Goal: one final entry that does well in MolmoSpaces, in RoboLab and on the real robot. The real robot decides
+the prizes, so it has the most weight.
+
+### Evidence
+
+| Model | MolmoSpaces | RoboLab | Real robot | GPU memory |
+|---|---|---|---|---|
+| Null Space (MolmoBot) | 0.650 best, 0.613 mean | 0.248 | 0 of 5 | fits |
+| FLUX 3 Action | not measured | 0.554 | 7 of 7 | 33 GB, over the limit |
+| Cosmos 3 Nano | not measured | 0.416 | 8 of 8 | 35 GB, over the limit |
+| pi0.5 | 0.178 | 0.427 | not in the check | 10 GB |
+| GR00T N1.7 | 0.253 | 0.368 | 2 of 8 | 10 GB |
+| MolmoAct2 | 0.306 | 0.265 | 7 of 8 | 15 GB |
+| Galaxea G0.5 | 0.156 | 0.266 | 6 of 8 | not checked |
+
+- No known model is good on all three. MolmoBot is good only in its own simulator.
+- MolmoBot fails fast on the real robot: 16 s to 37 s in 4 of 5 episodes, and it grasped a wrong item.
+- FLUX 3 Action beats MolmoBot on all RoboLab tasks except 2 (one episode of ours against three of FLUX).
+- 33 RoboLab task texts have no success from any of the 9 compared policies. Do not plan for those tasks.
+- Sampling and timing settings are exhausted: lower flow noise lost, and the fine-tune of the MolmoBot action expert
+  lost. More work on MolmoBot alone cannot fix RoboLab or the real robot.
+
+### Candidates, in order
+
+The Total values are estimates from the table. Only the first gate result can make a value real.
+
+1. **FLUX 3 Action alone, on a prequantized variant (`variants/gd-fp8r` first).** Total = about (x + 0.5) / 2. The
+   value x is the unmeasured MolmoSpaces score. This is the true single general model. Quantization can lower the
+   0.554 and the 7 of 7, so we must measure them again.
+2. **Router: MolmoBot in MolmoSpaces, FLUX 3 Action elsewhere.** Total = about 0.58. It needs both models in 24 GB,
+   which is doubtful, and it needs the organizers' answer on two models.
+3. **Router: MolmoBot in MolmoSpaces, pi0.5 elsewhere.** Total = about 0.52. Both models have open licences and
+   probably fit. The real-robot result of pi0.5 is weak (13 of 30 in the table of BFL, not checked by the organizers).
+4. **Fine-tune of FLUX 3 Action or pi0.5** on simulator demos from the MolmoBot data, mixed with DROID data. Start
+   this only after candidate 1 or 3 gives a measured gap. A fine-tune can damage real-robot skill, and our first
+   fine-tune lost. Clause 4b of the FLUX licence needs a check first.
+
+For comparison, the current best teams have about (0.74 + 0.25) / 2 = 0.49 if their RoboLab score did not change.
+
+### Gates, cheapest first
+
+Do a gate only when the earlier gates did not stop the candidate. Each spend or submission needs approval.
+
+| # | Gate | Who | Cost | Stops |
+|---|---|---|---|---|
+| 1 | Ask the organizers: may an image hold two models? May an entry use FLUX 3 Action, given its licence and the prize money? | Adithya | none | Routers, FLUX |
+| 2 | Ask hi@phail.ai for a real-robot check of a new image. `docs/evaluation.md` says the first check is free | Adithya | none | none |
+| 3 | Accept the BFL terms for both repositories and make a read token | Adithya | none | FLUX |
+| 4 | Find a registry that the platform can read but the public cannot. `adibrao/nullspace-policy` is public, and gated weights must not go in a public image | Agent | none | FLUX |
+| 5 | Build `droid_3cam` with `variants/gd-fp8r` on a Nebius VM. Measure the peak GPU memory and the call time | Agent | about $5 | FLUX if over about 23 GB |
+| 6 | Submit to the stage-1 board with one daily slot. This gives x, the call time under load, and warmup under 30 min | Agent | one slot | Candidate 1 if x is low |
+| 7 | On 16 Nov, send the best candidate to stage 2 to get its RoboLab score | Agent | one slot | none |
+| 8 | Measure pi0.5 and MolmoBot together in 24 GB, and test a route signal | Agent | about $5 | Candidates 2, 3 |
+
+The call time decides gate 6. BFL reports about 140 ms on an RTX 5090. We have a quarter of an RTX PRO 6000, and up to
+12 episodes share it in MolmoSpaces. A chunk of FLUX 3 Action lasts about 2.1 s, so the arm moves for about
+2.1 / (12 x call time) of the episode when the server is saturated. A call of 400 ms gives about 44%. Batched
+calls are the remedy to test if this is the limit.
+
+**A route signal** must default to the general model when it is not sure. A wrong route on the real robot costs more
+than a wrong route in the simulator. Use a route only if the organizers allow it, and say so in the write-up.
+
+### Decision rule on 16 Nov
+
+- FLUX 3 Action fits, the licence is clear, and x >= 0.50: candidate 1 becomes the base of stage 2.
+- FLUX 3 Action fits and the licence is clear, x < 0.50, and two models are allowed: candidate 2 if it fits.
+- FLUX 3 Action is blocked and two models are allowed: candidate 3.
+- All are blocked: keep MolmoBot for the score, and test a fine-tune of pi0.5 as the only general path left.
+
+### What we stop
+
+- No more reruns or settings for the stage-1 score. From 10 Nov each daily slot tests a general candidate.
+- The old 0.650 entry stays on the board, because the board keeps the best run. The stage-1 prize is not the aim now.
 
 ## What we know (30 Oct)
 

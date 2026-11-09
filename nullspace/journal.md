@@ -583,3 +583,8 @@ The one run at scale 0.75 is inside the base spread. It shows neither a gain nor
 The board at 03:30 UTC: Mario Gemoll 0.738, Chans 0.703, Natural Intelligence 0.691, The Risers 0.684, syouya_tobita
 0.678, Lev Kozlov 0.678, Sleem 0.666, jlamperez 0.663, Null Space 0.650 (9th). We make no more changes to the
 sampling. The plan for stage 2 starts from this result.
+
+The published replays of the check (`robot-check.json`) show that no known model is good in all three places.
+`PLAN.md` now has the plan for a general policy, with gates in order of cost. FLUX 3 Action comes first, because it
+has the best RoboLab score and 7 of 7 on the real robot. Its MolmoSpaces score, its fit in 24 GB and its licence
+are not known. A new web search found `RLDX-1-MT-DROID` (non-commercial licence), which is not checked.

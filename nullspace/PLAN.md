@@ -42,14 +42,15 @@ the prizes, so it has the most weight.
 
 - No known model is good on all three. MolmoBot is good only in its own simulator.
 - MolmoBot fails fast on the real robot: 16 s to 37 s in 4 of 5 episodes, and it grasped a wrong item.
-- FLUX 3 Action beats MolmoBot on all RoboLab tasks except 2 (one episode of ours against three of FLUX).
+- MolmoBot has a higher success rate than FLUX 3 Action on only 2 RoboLab task texts. MolmoBot ran each task once,
+  and FLUX 3 Action ran each task three times.
 - 33 RoboLab task texts have no success from any of the 9 compared policies. Do not plan for those tasks.
 - Sampling and timing settings are exhausted: lower flow noise lost, and the fine-tune of the MolmoBot action expert
   lost. More work on MolmoBot alone cannot fix RoboLab or the real robot.
 
 ### Candidates, in order
 
-The Total values are estimates from the table. Only the first gate result can make a value real.
+The Total values are estimates from the table. Only a measurement can confirm a value.
 
 1. **FLUX 3 Action alone, on a prequantized variant (`variants/gd-fp8r` first).** Total = about (x + 0.5) / 2. The
    value x is the unmeasured MolmoSpaces score. This is the true single general model. Quantization can lower the

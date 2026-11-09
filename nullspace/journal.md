@@ -588,3 +588,14 @@ The published replays of the check (`robot-check.json`) show that no known model
 `PLAN.md` now has the plan for a general policy, with gates in order of cost. FLUX 3 Action comes first, because it
 has the best RoboLab score and 7 of 7 on the real robot. Its MolmoSpaces score, its fit in 24 GB and its licence
 are not known. A new web search found `RLDX-1-MT-DROID` (non-commercial licence), which is not checked.
+
+## Day 11 (9 Nov), continued: FLUX 3 Action fits in 24 GB
+
+`nullspace/tools/build_flux.sh` built FLUX 3 Action DROID with `variants/gd-fp8r` and `droid_3cam` on a Nebius H100.
+The image is 28.6 GB on disk. The peak GPU memory was 19,538 MiB through the load, the warm-up and 40 calls with 4
+new instructions. The limit is 24,192 MiB. The server was ready after 186 s, and the limit is 30 min.
+
+A call took 197 ms on the H100, and 225 ms to 247 ms with a new instruction. A competition slice has a quarter of an
+RTX PRO 6000, so its call time is not known. Only a board run can measure it. No robot or simulator ran in this test,
+so this test does not show the skill of the FP8r weights. The VM is stopped until the image can go to a private
+repository.

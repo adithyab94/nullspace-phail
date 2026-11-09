@@ -560,3 +560,26 @@ Flow matching starts from Gaussian noise, and the scale of that noise was always
 closer to the most likely action, and turns some episodes of 80% into near-certain successes. A part of the spread
 comes from timing, and this setting does not change that part. The estimated chance of a mean gain of 0.02 or more
 is about 30%. `nullspace/tools/submit_20261109.sh` runs the test on the five slots of 9 Nov.
+
+## Day 11 (9 Nov): less flow noise scores less
+
+`nullspace/tools/submit_20261109.sh` ran the noise test on the five slots of the day. All five runs finished, and
+each policy log shows the correct noise scale. The inference time did not change (about 230 ms).
+
+| Noise scale | Runs | Scores | Mean |
+|---|---|---|---|
+| 0 | 1 | 0.563 | 0.563 |
+| 0.5 | 2 | 0.572, 0.566 | 0.569 |
+| 0.75 | 1 | 0.628 | 0.628 |
+| 1 (base image) | 13 | 0.594 in this batch | 0.613 |
+
+The three runs at scale 0 and 0.5 are all below the lowest of the 13 base runs (0.575). Their mean is about 0.046
+below the base mean, and the run-to-run deviation is about 0.027, so this is not chance. The pick family lost about
+8 of 116 episodes and the pick-and-place family about 6 of 128. The hypothesis is false: the flow noise does not
+only add spread, and the model needs it to pick a good action.
+
+The one run at scale 0.75 is inside the base spread. It shows neither a gain nor a loss.
+
+The board at 03:30 UTC: Mario Gemoll 0.738, Chans 0.703, Natural Intelligence 0.691, The Risers 0.684, syouya_tobita
+0.678, Lev Kozlov 0.678, Sleem 0.666, jlamperez 0.663, Null Space 0.650 (9th). We make no more changes to the
+sampling. The plan for stage 2 starts from this result.

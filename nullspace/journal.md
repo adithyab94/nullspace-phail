@@ -635,3 +635,18 @@ Success by the order of the shoulder views: 50/135 with left first, 26/74 with r
 
 Estimates for stage 2: FLUX alone about (0.37 + 0.55) / 2 = 0.46, if FP8r keeps the RoboLab score. MolmoBot alone
 about (0.65 + 0.25) / 2 = 0.45.
+
+## Day 12 (10 Nov): FLUX 3 Action with RTC, and a smoke test that did not start
+
+`droid_3cam_rtc20` serves FLUX 3 Action with `RTCSchedule`: the client requests the next chunk 20 steps into each
+32-step chunk, and switches at the action that is due when the answer arrives. FLUX predicts absolute joint
+positions, so the switch can skip the actions whose time passed. `docker/Dockerfile.patch-flux3-action` builds it
+over the v1 image on the Mac in 31 s: `nullspace-flux@sha256:ee06daa4…`.
+
+The Nebius smoke test (`serverless_eval.py`, `molmo.franka_pick_mini`, two L40S `1gpu-8vcpu-32gb`) ran from 07:07 to
+07:44 UTC. The FLUX backend did not become ready in 28 minutes; on the H100 VM it was ready in 186 s, and on the
+board in 167 s. The weights loaded at once, so the slow step is after the load: probably the compile on 8 vCPUs, or
+the 32 GB of memory. We deleted the job and the endpoint at 07:43, and the lists are empty. The cost was about $2.
+
+Rule: the default smoke preset cannot start FLUX 3 Action. Check the CPU and memory of a test machine against the
+image before a test. The test did not reach the schedule, so it says nothing about RTC.

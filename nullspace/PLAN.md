@@ -42,6 +42,11 @@ start needs approval, a cost estimate and a self-delete timer (see `nullspace/AG
 | 11–12 Dec | 2 | Final entry | Send the chosen image on 11 Dec, and again on 12 Dec before 20:00 UTC, so that it is the last scored submission |
 | 13–17 Dec | — | Finale | Send nothing. Be ready to answer the organizers |
 
+**The mid-season prize rewards a place in the top 5.** At 23:59 UTC on 15 Nov the organizers take the 5 teams with the
+best stage-1 Total. They run each team's best submission again, with more episodes, on unpublished tasks like the
+stage-1 tasks. The best Total in that run wins. A place in the top 5 gives a chance at the prize, and a policy that
+generalises has an advantage in that run. On 10 Nov 5th place has 0.703 (226 of 320). Our best run has 208.
+
 Rules for the whole period:
 
 - One hypothesis for each slot, written in `journal.md` before the submission.

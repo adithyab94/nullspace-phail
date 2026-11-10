@@ -607,3 +607,17 @@ hour for an H100, this is about $35; most of it was not necessary. The VM and th
 empty. Rule: a wait on a remote process must use a PID file or `pgrep -x`, and a long wait must have a time limit.
 
 FLUX 3 Action went to the board at 02:01 UTC on 10 Nov: `2b7a5b99eb32bd61`.
+
+The replays of the board on 10 Nov, by family (pick and pick-and-place together, 244 episodes):
+
+| Team | Total | pick + pnp | next-to /16 | open /30 | close /30 | median time of a success |
+|---|---|---|---|---|---|---|
+| Mario Gemoll | 238 | 205 | 8 | 8 | 17 | 8.2 s |
+| Sleem | 238 | 198 | 4 | 11 | 25 | 10.6 s |
+| Chans | 230 | 185 | 5 | 14 | 26 | 12.7 s |
+| syouya_tobita | 227 | 194 | 5 | 10 | 18 | 9.8 s |
+| Natural Intelligence | 225 | 192 | 3 | 7 | 23 | 10.5 s |
+| Null Space | 208 | 178 | 5 | 6 | 19 | 9.0 s |
+
+Mario Gemoll gains in pick and pick-and-place (27 more than us) and is the fastest. Sleem and Chans gain in open and
+close. The top 5 needs about 18 more successes than our best run, and about 30 more than our mean.

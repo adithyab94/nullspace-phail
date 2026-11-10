@@ -95,8 +95,10 @@ What this changes:
 - Candidate 2 stops. FLUX 3 Action alone uses 19.5 GB of the 24 GB, so MolmoBot cannot fit beside it.
 - Candidate 3 stays allowed, but its route signal must work on new tasks and on the real robot, and it must choose
   the general model when it is not sure. It stays a fallback if FLUX is blocked.
-- Candidate 1, one general model, is the main line. The answer does not cover the FLUX licence and the prize
-  money. Ask that question again.
+- Candidate 1, one general model, is the main line.
+
+The FLUX licence and the prize money: the organizers allow an entry with FLUX 3 Action, if Black Forest Labs does not
+object. Adithya asked Black Forest Labs on 10 Nov; there is no reply yet.
 
 ### Candidates, in order
 
@@ -121,7 +123,7 @@ Do a gate only when the earlier gates did not stop the candidate. Each spend or 
 
 | # | Gate | Who | Cost | Stops |
 |---|---|---|---|---|
-| 1 | Ask the organizers: may an image hold two models? (Answered 10 Nov: yes, but not advised.) May an entry use FLUX 3 Action, given its licence and the prize money? (Open.) | Adithya | none | Routers, FLUX |
+| 1 | Ask the organizers: may an image hold two models? (Answered 10 Nov: yes, but not advised.) May an entry use FLUX 3 Action, given its licence and the prize money? (Yes, if Black Forest Labs does not object. Asked BFL on 10 Nov.) | Adithya | none | Routers, FLUX |
 | 2 | Ask hi@phail.ai for a real-robot check of a new image. `docs/evaluation.md` says the first check is free | Adithya | none | none |
 | 3 | Accept the BFL terms for both repositories and make a read token | Adithya | none | FLUX |
 | 4 | Find a registry that the platform can read but the public cannot. `adibrao/nullspace-policy` is public, and gated weights must not go in a public image | Agent | none | FLUX |

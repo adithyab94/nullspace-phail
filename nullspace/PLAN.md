@@ -23,6 +23,32 @@ Rules that shape the plan:
 - Thinking time counts in simulation and, by nature, on the real robot. Latency work pays twice.
 - The finale uses the same image. There is no separate real-robot policy.
 
+## Strategy to the finale (written 10 Nov; it holds until 15 December)
+
+Every slot and every spend serves one aim: the best final entry on 13 Dec, and a policy that works on the real robot
+from 15 to 17 Dec. The stage-1 board does not decide money. On 10 Nov five teams have 0.70 or more there, but the
+best teams scored about 0.2 on RoboLab and failed on the real robot in the check.
+
+Budget: about $60 of Nebius credit is left for the whole competition. Board submissions cost nothing. Each Nebius
+start needs approval, a cost estimate and a self-delete timer (see `nullspace/AGENTS.md`).
+
+| Dates | Slots | Aim | Work |
+|---|---|---|---|
+| 10–15 Nov | 6 | Measure FLUX 3 Action in MolmoSpaces and make it fast | 10 Nov: `2b7a5b99eb32bd61`. Then lead or RTC on the FLUX server, built on the Mac (free). Then `sd-fp8r` if calls stay slow |
+| 16 Nov | 1 | First stage-2 Total | Send the best FLUX image. MolmoBot has 0.248 on RoboLab already, so it needs no slot |
+| 17–30 Nov | 14 | Raise the Total | Schedule and camera settings of FLUX, one change for each slot. A router only if the organizers allow two models. Ask for a real-robot check |
+| By 1 Dec | — | Licence decision | No answer, or a no, on FLUX: change to the router with pi0.5, or to MolmoBot |
+| 1–10 Dec | 10 | Confirm, do not explore | Rerun the two best candidates to know their spread. Use Nebius money only for one job that a measured gap justifies |
+| 11–12 Dec | 2 | Final entry | Send the chosen image on 11 Dec, and again on 12 Dec before 20:00 UTC, so that it is the last scored submission |
+| 13–17 Dec | — | Finale | Send nothing. Be ready to answer the organizers |
+
+Rules for the whole period:
+
+- One hypothesis for each slot, written in `journal.md` before the submission.
+- A change that wins only on the stage-1 board, and that can hurt RoboLab or the real robot, does not go in.
+- On the real robot one episode serves alone and has a cap of 2 minutes. Prefer settings that are fast and safe.
+- The write-up (by 20 Dec) uses the same records; keep them complete.
+
 ## The general policy (written 9 Nov; this section overrides the older sections where they differ)
 
 Goal: one final entry that does well in MolmoSpaces, in RoboLab and on the real robot. The real robot decides

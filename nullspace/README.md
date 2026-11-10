@@ -177,6 +177,7 @@ it imports `platform_client` and reads the API key from the config file, without
 | `3fdbe05d200b8bea` | `v12-lead6-fps17-5-noise0` | 0.563 | 76 | 81 | 4 | 4 | 15 |
 | `319b0f1a06650f58` | `v12-lead6-fps17-5-noise0_75` | 0.628 | 87 | 85 | 6 | 4 | 19 |
 | `332e36d73023482d` | `v8-h16-flow5-nohist-lead6-fps17.5` (rerun 12) | 0.594 | 74 | 91 | 3 | 4 | 18 |
+| `2b7a5b99eb32bd61` | `nullspace-flux:v1-gd-fp8r-3cam` (FLUX 3 Action) | 0.366 | 44 | 41 | 0 | 10 | 22 |
 
 Per-family counts: `python3 nullspace/tools/families.py nullspace/results/*`. Fetch a finished run's files with
 `nullspace/tools/fetch_result.sh <submission id> <tag>`.

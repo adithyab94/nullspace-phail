@@ -621,3 +621,17 @@ The replays of the board on 10 Nov, by family (pick and pick-and-place together,
 
 Mario Gemoll gains in pick and pick-and-place (27 more than us) and is the fastest. Sleem and Chans gain in open and
 close. The top 5 needs about 18 more successes than our best run, and about 30 more than our mean.
+
+FLUX 3 Action (`2b7a5b99eb32bd61`) scored 0.366: pick 44/116, pick-and-place 41/128, next-to 0/16, open 10/30, close
+22/30. It is better than MolmoBot on open and close, and much worse on pick and pick-and-place. The run had no error.
+The backend was ready after 167 s.
+
+`tools/episode_stats.py` on 209 of the 320 episodes (the download of the others failed): in a failed episode the arm
+had commands for a median of 50% of the horizon, and a call waited a median of 0.50 s (p90 0.72 s). The server plays
+each chunk of 32 actions whole and then waits for the next call. A lead or RTC schedule can give back most of the idle
+half. The skill gap in pick is larger than this loss, so a schedule change alone cannot reach MolmoBot.
+
+Success by the order of the shoulder views: 50/135 with left first, 26/74 with right first. The difference is small.
+
+Estimates for stage 2: FLUX alone about (0.37 + 0.55) / 2 = 0.46, if FP8r keeps the RoboLab score. MolmoBot alone
+about (0.65 + 0.25) / 2 = 0.45.

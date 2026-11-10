@@ -19,6 +19,7 @@ from positronic import keys
 from positronic.offboard import roboarena
 from positronic.offboard.client import InferenceClient
 from positronic.offboard.server import PolicyServer
+from positronic.policy import keys as policy_keys
 from positronic.vendors.flux3_action import server
 from positronic.vendors.flux3_action.tests import bfl_stand_in
 
@@ -125,6 +126,35 @@ def test_a_session_reaches_bfls_server_in_its_fields_and_gets_the_whole_chunk(tm
         '--subfolder': SUBFOLDER,
     }
     assert not _alive(started['pid']), 'the server left the backend running after it stopped'
+
+
+def test_an_rtc_session_sends_bfls_server_only_its_fields(tmp_path):
+    model = server.flux3_action_model.override(
+        checkpoint=REPOSITORY, flux_python=_flux_python(tmp_path, bfl_stand_in.Mode.SERVE), backend_port=_free_port()
+    )
+    pipeline = server.rtc_pipeline.override(codec=server.codecs.droid_3cam, call_after_sec=20 / server.codecs.FPS)
+    rtc = policy_keys.RTC
+    obs = {
+        keys.WRIST_IMAGE: np.zeros((360, 640, 3), dtype=np.uint8),
+        keys.EXTERIOR_IMAGE: np.zeros((360, 640, 3), dtype=np.uint8),
+        keys.EXTERIOR_IMAGE_2: np.zeros((360, 640, 3), dtype=np.uint8),
+        keys.JOINTS: np.zeros(7, dtype=np.float32),
+        keys.GRIP: 0.0,
+        keys.TASK: 'open the drawer',
+        rtc.ACTION_PREFIX: {
+            rtc.PREFIX_ACTIONS: [{'joints': np.zeros(7)}],
+            rtc.CHUNK_OFFSET_SEC: 1.3,
+            rtc.OBSERVATION_OFFSET_SEC: 0.0,
+        },
+        rtc.ESTIMATED_LATENCY_SEC: 0.4,
+        rtc.MEASURED_LATENCY_SEC: 0.5,
+    }
+
+    actions = _infer_in_a_session(PolicyServer(model, pipeline, auth_token=TOKEN), obs)
+
+    assert len(actions) == len(bfl_stand_in.CHUNK)
+    request = _log(tmp_path)[-1]['request']
+    assert not {rtc.ACTION_PREFIX, rtc.ESTIMATED_LATENCY_SEC, rtc.MEASURED_LATENCY_SEC} & request.keys()
 
 
 def test_a_local_policy_directory_reaches_the_backend_with_no_revision_and_no_subfolder(tmp_path):

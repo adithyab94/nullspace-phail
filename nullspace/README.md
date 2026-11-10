@@ -62,6 +62,7 @@ nebius profile create           # name phai, federation, tenant-<id>, project-<i
 | `v12-lead6-fps17-5-noise0_5` | `sha256:9ab3a24c150539725d4d525d89a14e59e1e3325c89a4943bccbb04cd7f603d32` | lead6 at 17.5 commands a second, initial flow noise times 0.5 |
 | `v12-lead6-fps17-5-noise0_75` | `sha256:ce238d8c3689b21372814f4da6527806fd54cf7c97a31d4b448ac1916e563f2e` | lead6 at 17.5 commands a second, initial flow noise times 0.75 |
 | `nullspace-flux:v1-gd-fp8r-3cam` | `sha256:d0f73914669971b28b5d1b339ab8e9d11bd7be460baf11b05628771c27e13689` | FLUX 3 Action DROID, `variants/gd-fp8r`, `droid_3cam`; private repository `docker.io/adibrao/nullspace-flux` |
+| `nullspace-flux:v2-gd-fp8r-3cam-rtc20` | `sha256:ee06daa428f5bf44248aa4250225fcebfe54828e24d9da6e27c666f1a7c36f67` | v1 with `RTCSchedule`: a call each 20 steps of the 32-step chunk (`droid_3cam_rtc20`); built with `docker/Dockerfile.patch-flux3-action` |
 
 All are `docker.io/adibrao/nullspace-policy:<tag>`. Each scored submission's `result.json` and `policy.log`
 are in `nullspace/results/<submission id>-<image>/`. GR00T N1.7 DROID baseline:

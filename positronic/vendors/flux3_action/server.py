@@ -28,7 +28,7 @@ from positronic.policy import Sequential
 from positronic.policy import keys as policy_keys
 from positronic.policy.base import Obs
 from positronic.policy.codecs import ACTION, Codec, ResizeMode, TransformImages
-from positronic.policy.processors import ChunkedSchedule
+from positronic.policy.processors import ChunkedSchedule, DelayEstimate, RTCSchedule
 from positronic.vendors import flux3_action
 from positronic.vendors.flux3_action import codecs
 
@@ -130,9 +130,24 @@ def pipeline(codec: Codec) -> PolicyDeployment:
     )
 
 
+@cfn.config(codec=codecs.droid)
+def rtc_pipeline(codec: Codec, call_after_sec: float) -> PolicyDeployment:
+    """The client requests the next chunk ``call_after_sec`` into each chunk and switches at the action due on arrival.
+
+    The model reads no prefix: the switch skips the actions whose time passed during the call.
+    """
+    schedule = RTCSchedule(codecs.FPS, call_after_sec, latency_estimate=DelayEstimate.max())
+    return PolicyDeployment(Sequential(schedule, TransformImages(*codecs.VIEW_SIZE, mode=ResizeMode.BOUND)), codec)
+
+
 COMMANDS = {
     'droid': serve.override(model=flux3_action_model, pipeline=pipeline),
     'droid_3cam': serve.override(model=flux3_action_model, pipeline=pipeline.override(codec=codecs.droid_3cam)),
+    # A chunk holds 32 actions; a call each 20 steps leaves about 0.8 s for the call before the chunk ends.
+    'droid_3cam_rtc20': serve.override(
+        model=flux3_action_model,
+        pipeline=rtc_pipeline.override(codec=codecs.droid_3cam, call_after_sec=20 / codecs.FPS),
+    ),
 }
 
 

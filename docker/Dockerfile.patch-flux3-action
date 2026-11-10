@@ -1,0 +1,25 @@
+# syntax=docker/dockerfile:1.7
+# A FLUX 3 Action DROID policy image with this checkout's positronic source over a pushed one: its environments and
+# weights stay. It has no `RUN` step, so a machine of another architecture builds it with no emulation, and with
+# `--link` the build needs none of the base image's layers on the machine.
+#
+# Usage (from the repository root)
+#   docker buildx create --use --name patch --driver docker-container   # once
+#   docker buildx build --platform linux/amd64 --provenance=false --sbom=false \
+#       -f docker/Dockerfile.patch-flux3-action --build-arg PIPELINE=droid_3cam_rtc20 \
+#       -t docker.io/<you>/flux3-action:v2-rtc20 --push .
+#
+# A change of a dependency or of the weights needs the full recipe, docker/Dockerfile.serve-flux3-action.
+
+ARG BASE=docker.io/adibrao/nullspace-flux@sha256:d0f73914669971b28b5d1b339ab8e9d11bd7be460baf11b05628771c27e13689
+FROM ${BASE}
+
+COPY --link positronic /positronic/positronic
+
+ARG PIPELINE=droid_3cam
+ENV FLUX_PIPELINE=${PIPELINE}
+
+ENTRYPOINT ["/bin/sh", "-c", \
+  "exec /positronic/.venv/bin/python -m positronic.vendors.flux3_action.server \"$FLUX_PIPELINE\" \
+   --model.flux_python=/opt/flux-action/.venv/bin/python --model.checkpoint=\"$FLUX_POLICY_REPO\" \
+   --model.revision=\"$FLUX_POLICY_REVISION\" --model.subfolder=\"$FLUX_POLICY_SUBFOLDER\" \"$@\"", "--"]

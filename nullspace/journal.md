@@ -599,3 +599,11 @@ A call took 197 ms on the H100, and 225 ms to 247 ms with a new instruction. A c
 RTX PRO 6000, so its call time is not known. Only a board run can measure it. No robot or simulator ran in this test,
 so this test does not show the skill of the FP8r weights. The VM is stopped until the image can go to a private
 repository.
+
+The push ended at about 15:30 UTC with the digest `sha256:d0f73914…`. The loop that waited for the push did not end:
+`pgrep -f "docker push"` found its own shell, because that shell's command line holds the same words. So the VM ran
+until 02:01 UTC on 10 Nov, about 11 hours more than necessary. In all, the VM ran about 11.8 hours. At about $3 an
+hour for an H100, this is about $35; most of it was not necessary. The VM and the disk are deleted, and the lists are
+empty. Rule: a wait on a remote process must use a PID file or `pgrep -x`, and a long wait must have a time limit.
+
+FLUX 3 Action went to the board at 02:01 UTC on 10 Nov: `2b7a5b99eb32bd61`.

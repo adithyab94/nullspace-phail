@@ -36,7 +36,7 @@ start needs approval, a cost estimate and a self-delete timer (see `nullspace/AG
 |---|---|---|---|
 | 10–15 Nov | 6 | Measure FLUX 3 Action in MolmoSpaces and make it fast | 10 Nov: `2b7a5b99eb32bd61`. Then lead or RTC on the FLUX server, built on the Mac (free). Then `sd-fp8r` if calls stay slow |
 | 16 Nov | 1 | First stage-2 Total | Send the best FLUX image. MolmoBot has 0.248 on RoboLab already, so it needs no slot |
-| 17–30 Nov | 14 | Raise the Total | Schedule and camera settings of FLUX, one change for each slot. A router only if the organizers allow two models. Ask for a real-robot check |
+| 17–30 Nov | 14 | Raise the Total | Schedule and camera settings of FLUX, one change for each slot. No router with FLUX: it does not fit (see the organizers' answer). Ask for a real-robot check |
 | By 1 Dec | — | Licence decision | No answer, or a no, on FLUX: change to the router with pi0.5, or to MolmoBot |
 | 1–10 Dec | 10 | Confirm, do not explore | Rerun the two best candidates to know their spread. Use Nebius money only for one job that a measured gap justifies |
 | 11–12 Dec | 2 | Final entry | Send the chosen image on 11 Dec, and again on 12 Dec before 20:00 UTC, so that it is the last scored submission |
@@ -79,6 +79,25 @@ the prizes, so it has the most weight.
 - Sampling and timing settings are exhausted: lower flow noise lost, and the fine-tune of the MolmoBot action expert
   lost. More work on MolmoBot alone cannot fix RoboLab or the real robot.
 
+### The organizers' answer on two models (10 Nov)
+
+Sergey wrote on 10 Nov: the rules do not forbid an image with several models that picks one for each episode. He does
+not expect it to do well, for three reasons (see https://competition.phail.ai/updates.html#stage-2-one-policy):
+
+- In stage 2, MolmoSpaces and RoboLab episodes run against one container at the same time, up to 12 in any mix, on
+  one 24 GB slice.
+- The mid-season winner and the finalists are chosen on new tasks. The start pose, the scenes and the camera images
+  can differ from the board, so a route that is tuned to the board can choose the wrong model.
+- The finale runs on a real robot with the same image. There is no separate policy for the real robot.
+
+What this changes:
+
+- Candidate 2 stops. FLUX 3 Action alone uses 19.5 GB of the 24 GB, so MolmoBot cannot fit beside it.
+- Candidate 3 stays allowed, but its route signal must work on new tasks and on the real robot, and it must choose
+  the general model when it is not sure. It stays a fallback if FLUX is blocked.
+- Candidate 1, one general model, is the main line. The answer does not cover the FLUX licence and the prize
+  money. Ask that question again.
+
 ### Candidates, in order
 
 The Total values are estimates from the table. Only a measurement can confirm a value.
@@ -102,7 +121,7 @@ Do a gate only when the earlier gates did not stop the candidate. Each spend or 
 
 | # | Gate | Who | Cost | Stops |
 |---|---|---|---|---|
-| 1 | Ask the organizers: may an image hold two models? May an entry use FLUX 3 Action, given its licence and the prize money? | Adithya | none | Routers, FLUX |
+| 1 | Ask the organizers: may an image hold two models? (Answered 10 Nov: yes, but not advised.) May an entry use FLUX 3 Action, given its licence and the prize money? (Open.) | Adithya | none | Routers, FLUX |
 | 2 | Ask hi@phail.ai for a real-robot check of a new image. `docs/evaluation.md` says the first check is free | Adithya | none | none |
 | 3 | Accept the BFL terms for both repositories and make a read token | Adithya | none | FLUX |
 | 4 | Find a registry that the platform can read but the public cannot. `adibrao/nullspace-policy` is public, and gated weights must not go in a public image | Agent | none | FLUX |

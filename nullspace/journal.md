@@ -650,3 +650,33 @@ the 32 GB of memory. We deleted the job and the endpoint at 07:43, and the lists
 
 Rule: the default smoke preset cannot start FLUX 3 Action. Check the CPU and memory of a test machine against the
 image before a test. The test did not reach the schedule, so it says nothing about RTC.
+
+## Day 13 (11 Nov): RTC made FLUX 3 Action worse
+
+The RTC image (`125173183a7e5a35`, `droid_3cam_rtc20`) went to the board at 00:02 UTC and scored 0.163: pick 14/116,
+pick-and-place 15/128, next-to 1/16, open 1/30, close 21/30. The v1 image without RTC scored 0.366. The run had no
+error.
+
+The arm commands (`robot_command.joints.parquet`, 283 RTC episodes and 320 v1 episodes) show the cause:
+
+| | v1 (chunked) | RTC |
+|---|---|---|
+| Commands in an episode, median | 200 | 58 |
+| Stall between commands, median | 1.58 s | 1.32 s |
+| Stall, p90 | 3.17 s | 11.1 s |
+| Longest stall | 5.9 s | 33.7 s |
+| Most frequent run of commands | 32 | 15 |
+
+A call on the board takes about 1.1 to 1.6 s, not the 0.5 s that we used for the design. `RTCSchedule` counts a new
+chunk from the time of its observation, not from the time of its answer. With a call each 1.33 s and a latency of
+more than 1.33 s, the next call starts as soon as an answer arrives, so the calls run back to back. Each chunk then
+starts with about 15 of its 32 actions already past due. When a call takes more than 32 / 15 = 2.13 s, all of its
+actions are past due on arrival, and the arm gets no command at all. The calls that run back to back also put more
+load on the server, so the latency increases. The 10 episodes that we read in full show this: after the first
+chunk, the arm often held one pose for 20 s or more.
+
+Close tasks did not change (21/30 against 22/30), because the arm often closes the door with the first one or two
+chunks.
+
+Conclusion: RTC with absolute joint actions only helps when the call is much shorter than the chunk. On the board it
+is not. v1 (`sha256:d0f73914…`) stays our best FLUX image. Do not use `droid_3cam_rtc20` again.

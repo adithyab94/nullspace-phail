@@ -180,6 +180,7 @@ it imports `platform_client` and reads the API key from the config file, without
 | `332e36d73023482d` | `v8-h16-flow5-nohist-lead6-fps17.5` (rerun 12) | 0.594 | 74 | 91 | 3 | 4 | 18 |
 | `2b7a5b99eb32bd61` | `nullspace-flux:v1-gd-fp8r-3cam` (FLUX 3 Action) | 0.366 | 44 | 41 | 0 | 10 | 22 |
 | `125173183a7e5a35` | `nullspace-flux:v2-gd-fp8r-3cam-rtc20` (FLUX 3 Action, RTC) | 0.163 | 14 | 15 | 1 | 1 | 21 |
+| `4dcaa0443fafac05` | `nullspace-flux:v1-gd-fp8r-3cam` (stage 2; RoboLab 0.486, Total 0.407) | 0.328 | 42 | 36 | 1 | 4 | 22 |
 
 Per-family counts: `python3 nullspace/tools/families.py nullspace/results/*`. Fetch a finished run's files with
 `nullspace/tools/fetch_result.sh <submission id> <tag>`.

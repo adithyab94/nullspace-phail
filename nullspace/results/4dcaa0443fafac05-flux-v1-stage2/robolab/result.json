@@ -1,0 +1,459 @@
+{
+  "artifact_location": "s3://pp-artifacts/users/39a56be9e0ffe77e/submissions/1144d046342a3895/",
+  "attempt_location": "s3://pp-artifacts/users/39a56be9e0ffe77e/submissions/1144d046342a3895/attempts/2/",
+  "error": null,
+  "reason_code": null,
+  "run_id": "7f14d5bc1978196a",
+  "scores": {
+    "episodes": 40,
+    "per_task": {
+      "BBQSauceInBinTask": {
+        "mean_subtask_score": 0.0,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "BananasInBinOneMoreTask": {
+        "mean_subtask_score": 1.0,
+        "success_rate": 1.0,
+        "successes": 1,
+        "trials": 1
+      },
+      "BananasOutOfBinTask": {
+        "mean_subtask_score": 1.0,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "BlackItemsInBinTask": {
+        "mean_subtask_score": 0.20000000298023224,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "BlockStackingSpecifiedOrderTask": {
+        "mean_subtask_score": 0.0,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "BowlStackingRightOnLeftTask": {
+        "mean_subtask_score": 1.0,
+        "success_rate": 1.0,
+        "successes": 1,
+        "trials": 1
+      },
+      "CannedFoodInBinTask": {
+        "mean_subtask_score": 1.0,
+        "success_rate": 1.0,
+        "successes": 1,
+        "trials": 1
+      },
+      "ClutterPumpkinTask": {
+        "mean_subtask_score": 0.0,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "CondimentsInBinTask": {
+        "mean_subtask_score": 0.5,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "CookingPickPastaToolTask": {
+        "mean_subtask_score": 0.0,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "ElectronicsInBinTask": {
+        "mean_subtask_score": 0.5,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "FoodPacking1CansTask": {
+        "mean_subtask_score": 0.0,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "FoodPacking3BoxesTask": {
+        "mean_subtask_score": 0.0,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "FruitsMovingTask": {
+        "mean_subtask_score": 0.0,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "FruitsOrangesOnPlateTask": {
+        "mean_subtask_score": 0.5,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "GrabABagelTask": {
+        "mean_subtask_score": 1.0,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "GreenSpoonsInPotTask": {
+        "mean_subtask_score": 1.0,
+        "success_rate": 1.0,
+        "successes": 1,
+        "trials": 1
+      },
+      "KeyboardOutOfBinTask": {
+        "mean_subtask_score": 0.0,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "LargerObjectRaisinBoxInBinTask": {
+        "mean_subtask_score": 0.0,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "MustardInRightBinTask": {
+        "mean_subtask_score": 1.0,
+        "success_rate": 1.0,
+        "successes": 1,
+        "trials": 1
+      },
+      "OneBottleOnShelfTask": {
+        "mean_subtask_score": 0.0,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "PickOrangeObjectTask": {
+        "mean_subtask_score": 1.0,
+        "success_rate": 1.0,
+        "successes": 1,
+        "trials": 1
+      },
+      "PickUpBluePitcherTask": {
+        "mean_subtask_score": 0.5,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "PutMugsOnShelfTask": {
+        "mean_subtask_score": 0.0,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "RecycleCartonsVerticalCrateTask": {
+        "mean_subtask_score": 0.0,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "RedDishesInBinTask": {
+        "mean_subtask_score": 1.0,
+        "success_rate": 1.0,
+        "successes": 1,
+        "trials": 1
+      },
+      "RedItemsInBinTask": {
+        "mean_subtask_score": 0.5,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "ReorientRedMugTask": {
+        "mean_subtask_score": 0.0,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "RubiksCubeBehindBowlTask": {
+        "mean_subtask_score": 1.0,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "RubiksCubeOrBananaTask": {
+        "mean_subtask_score": 1.0,
+        "success_rate": 1.0,
+        "successes": 1,
+        "trials": 1
+      },
+      "RubiksCubesInBinTask": {
+        "mean_subtask_score": 1.0,
+        "success_rate": 1.0,
+        "successes": 1,
+        "trials": 1
+      },
+      "SmallerObjectButterInBinTask": {
+        "mean_subtask_score": 1.0,
+        "success_rate": 1.0,
+        "successes": 1,
+        "trials": 1
+      },
+      "Stack3RubiksCubeTask": {
+        "mean_subtask_score": 1.0,
+        "success_rate": 1.0,
+        "successes": 1,
+        "trials": 1
+      },
+      "TakeMugsOffOfShelfTask": {
+        "mean_subtask_score": 0.5,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "ThrowAwayAppleTask": {
+        "mean_subtask_score": 0.0,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "ToolOrganizationBothTask": {
+        "mean_subtask_score": 0.0,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "ToolsPickingAllHammersTask": {
+        "mean_subtask_score": 0.25,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "UnstackRubiksCubeTask": {
+        "mean_subtask_score": 1.0,
+        "success_rate": 1.0,
+        "successes": 1,
+        "trials": 1
+      },
+      "WhiteMugInCenterOfTableTask": {
+        "mean_subtask_score": 1.0,
+        "success_rate": 1.0,
+        "successes": 1,
+        "trials": 1
+      },
+      "WoodSpatulaToBowlTask": {
+        "mean_subtask_score": 0.0,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      }
+    },
+    "primary": 0.4862500000745058,
+    "sim_time": [
+      {
+        "limit_s": 250.0,
+        "sim_s": 240.0000012,
+        "task": "FoodPacking3BoxesTask"
+      },
+      {
+        "limit_s": 190.0,
+        "sim_s": 75.400000377,
+        "task": "GreenSpoonsInPotTask"
+      },
+      {
+        "limit_s": 190.0,
+        "sim_s": 180.0000009,
+        "task": "ToolOrganizationBothTask"
+      },
+      {
+        "limit_s": 100.0,
+        "sim_s": 90.00000045,
+        "task": "BananasOutOfBinTask"
+      },
+      {
+        "limit_s": 100.0,
+        "sim_s": 90.00000045,
+        "task": "FruitsOrangesOnPlateTask"
+      },
+      {
+        "limit_s": 70.0,
+        "sim_s": 9.666666715,
+        "task": "BananasInBinOneMoreTask"
+      },
+      {
+        "limit_s": 70.0,
+        "sim_s": 60.0000003,
+        "task": "CookingPickPastaToolTask"
+      },
+      {
+        "limit_s": 70.0,
+        "sim_s": 60.0000003,
+        "task": "KeyboardOutOfBinTask"
+      },
+      {
+        "limit_s": 70.0,
+        "sim_s": 57.066666952,
+        "task": "RedDishesInBinTask"
+      },
+      {
+        "limit_s": 70.0,
+        "sim_s": 45.000000225,
+        "task": "Stack3RubiksCubeTask"
+      },
+      {
+        "limit_s": 40.0,
+        "sim_s": 30.00000015,
+        "task": "GrabABagelTask"
+      },
+      {
+        "limit_s": 40.0,
+        "sim_s": 12.733333397,
+        "task": "MustardInRightBinTask"
+      },
+      {
+        "limit_s": 40.0,
+        "sim_s": 12.00000006,
+        "task": "RubiksCubeOrBananaTask"
+      },
+      {
+        "limit_s": 30.0,
+        "sim_s": 16.600000083,
+        "task": "BowlStackingRightOnLeftTask"
+      },
+      {
+        "limit_s": 250.0,
+        "sim_s": 240.0000012,
+        "task": "ToolsPickingAllHammersTask"
+      },
+      {
+        "limit_s": 190.0,
+        "sim_s": 180.0000009,
+        "task": "PutMugsOnShelfTask"
+      },
+      {
+        "limit_s": 130.0,
+        "sim_s": 120.0000006,
+        "task": "BlackItemsInBinTask"
+      },
+      {
+        "limit_s": 130.0,
+        "sim_s": 54.66666694,
+        "task": "RubiksCubesInBinTask"
+      },
+      {
+        "limit_s": 100.0,
+        "sim_s": 90.00000045,
+        "task": "ClutterPumpkinTask"
+      },
+      {
+        "limit_s": 100.0,
+        "sim_s": 17.200000086,
+        "task": "UnstackRubiksCubeTask"
+      },
+      {
+        "limit_s": 70.0,
+        "sim_s": 60.0000003,
+        "task": "FoodPacking1CansTask"
+      },
+      {
+        "limit_s": 70.0,
+        "sim_s": 60.0000003,
+        "task": "OneBottleOnShelfTask"
+      },
+      {
+        "limit_s": 70.0,
+        "sim_s": 60.0000003,
+        "task": "RedItemsInBinTask"
+      },
+      {
+        "limit_s": 70.0,
+        "sim_s": 60.0000003,
+        "task": "ThrowAwayAppleTask"
+      },
+      {
+        "limit_s": 40.0,
+        "sim_s": 30.00000015,
+        "task": "LargerObjectRaisinBoxInBinTask"
+      },
+      {
+        "limit_s": 40.0,
+        "sim_s": 30.00000015,
+        "task": "PickUpBluePitcherTask"
+      },
+      {
+        "limit_s": 40.0,
+        "sim_s": 15.133333409,
+        "task": "SmallerObjectButterInBinTask"
+      },
+      {
+        "limit_s": 190.0,
+        "sim_s": 180.0000009,
+        "task": "CondimentsInBinTask"
+      },
+      {
+        "limit_s": 190.0,
+        "sim_s": 180.0000009,
+        "task": "ElectronicsInBinTask"
+      },
+      {
+        "limit_s": 190.0,
+        "sim_s": 180.0000009,
+        "task": "TakeMugsOffOfShelfTask"
+      },
+      {
+        "limit_s": 100.0,
+        "sim_s": 90.00000045,
+        "task": "BBQSauceInBinTask"
+      },
+      {
+        "limit_s": 100.0,
+        "sim_s": 90.00000045,
+        "task": "BlockStackingSpecifiedOrderTask"
+      },
+      {
+        "limit_s": 100.0,
+        "sim_s": 90.00000045,
+        "task": "RecycleCartonsVerticalCrateTask"
+      },
+      {
+        "limit_s": 70.0,
+        "sim_s": 45.866666896,
+        "task": "CannedFoodInBinTask"
+      },
+      {
+        "limit_s": 70.0,
+        "sim_s": 60.0000003,
+        "task": "FruitsMovingTask"
+      },
+      {
+        "limit_s": 70.0,
+        "sim_s": 49.933333583,
+        "task": "PickOrangeObjectTask"
+      },
+      {
+        "limit_s": 70.0,
+        "sim_s": 60.0000003,
+        "task": "ReorientRedMugTask"
+      },
+      {
+        "limit_s": 70.0,
+        "sim_s": 60.0000003,
+        "task": "WoodSpatulaToBowlTask"
+      },
+      {
+        "limit_s": 40.0,
+        "sim_s": 30.00000015,
+        "task": "RubiksCubeBehindBowlTask"
+      },
+      {
+        "limit_s": 40.0,
+        "sim_s": 12.733333397,
+        "task": "WhiteMugInCenterOfTableTask"
+      }
+    ],
+    "success_rate": 0.325,
+    "unscored": 0
+  },
+  "started_at": "2026-11-16T04:37:11.937975Z",
+  "state": "succeeded"
+}

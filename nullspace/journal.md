@@ -680,3 +680,29 @@ chunks.
 
 Conclusion: RTC with absolute joint actions only helps when the call is much shorter than the chunk. On the board it
 is not. v1 (`sha256:d0f73914…`) stays our best FLUX image. Do not use `droid_3cam_rtc20` again.
+
+## Day 14 (16 Nov): the first stage-2 run puts FLUX 3 Action first on the board
+
+The FLUX v1 image (`4dcaa0443fafac05`, `sha256:d0f73914…`, unchanged) went to the board at 03:34 UTC. It ran
+MolmoSpaces (320 episodes, 04:37 to 06:21 UTC) and `robolab.competition_40` (40 tasks, one episode each, 04:37 to
+about 13:15 UTC) against the same container. The run had no error and no late call.
+
+| | Score |
+|---|---|
+| MolmoSpaces | 0.328 (105/320: pick 42/116, pick-and-place 36/128, next-to 1/16, open 4/30, close 22/30) |
+| RoboLab (mean subtask score) | 0.486 (success rate 0.325; 16 of 40 tasks have subtask score 1.0) |
+| Total | 0.407 |
+
+The board at about 13:20 UTC: Null Space first with 0.407. The next team with a full stage-2 Total is yume with 0.371
+(MolmoSpaces 0.281, RoboLab 0.461). The other teams still show half their stage-1 score (best 0.384). The best
+baseline is GR00T N1.7 with 0.319; pi0.5 has RoboLab 0.437 on the same 40 tasks.
+
+MolmoSpaces is 12 successes lower than on 10 Nov (0.366). This is about 1.4 standard deviations of the run-to-run
+noise, so it is not a clear change. RoboLab sessions now share the GPU.
+
+FP8r and RoboLab: in the robot check of 7 Nov (120 tasks), the public BF16 FLUX scored 0.554 and pi0.5 0.427, a ratio
+of 1.30. Here, FP8r FLUX scores 0.486 and pi0.5 0.437 on the board's 40 tasks, a ratio of 1.11. This suggests that FP8r
+or the guidance distillation loses some RoboLab skill. With 40 single episodes the evidence is weak.
+
+The RoboLab part took about 8.6 hours, against 1.7 hours for MolmoSpaces. Expect a stage-2 result about 9 to 10 hours
+after the submission, not 2 hours.

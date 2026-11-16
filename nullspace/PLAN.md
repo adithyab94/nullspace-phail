@@ -54,6 +54,27 @@ Rules for the whole period:
 - On the real robot one episode serves alone and has a cap of 2 minutes. Prefer settings that are fast and safe.
 - The write-up (by 20 Dec) uses the same records; keep them complete.
 
+## Stage 2 opens (16 Nov; this section overrides the older sections where they differ)
+
+Facts from the updates page, the rules and the board on 16 Nov:
+
+- Each submission runs in MolmoSpaces and RoboLab. The Total is the mean of the two scores. Up to 12 sessions from
+  both simulators share one 24 GB slice. A call that takes more than 15 s fails the submission, and it counts.
+- No team has a stage-2 score yet. The best baseline is GR00T N1.7: Total 0.319 (MolmoSpaces 0.225, RoboLab 0.412).
+  pi0.5 is 0.306, MolmoAct2 0.286. A finalist must beat the best baseline on new tasks.
+- The mid-season prize uses each team's best stage-1 run. We were 10th (0.65), so it is out of reach.
+- Real-robot check of the top 10 teams (10 to 13 Nov, 10 tasks x 3 episodes): our MolmoBot run finished 1 of 30 and
+  had 5 safety stops. All 10 teams finished 7 of 270. The public FLUX 3 Action finished 6 of 10, with RoboLab 0.755
+  on the same 12 tasks (teams: 0.28 to 0.56).
+- JPEG: raw frames make a real-robot call 1.2 to 4.6 s slower. The FLUX image already sends JPEG at quality 90.
+  The MolmoBot server sends raw frames (`compress_images=False`); a MolmoBot entry must turn JPEG on and measure again.
+- RTC: our own RTC run on 11 Nov scored 0.163 because a board call takes 1.1 to 1.6 s. Do not use RTC.
+- The client must be 0.47.24 or later. We upgraded it on 16 Nov.
+
+Decision on 16 Nov: the first stage-2 submission is the FLUX v1 image (`sha256:d0f73914…`), unchanged. It measures
+the RoboLab score of FP8r. If RoboLab is 0.45 or more, FLUX stays the finale entry. If it is clearly lower,
+build MolmoBot with JPEG for the next submission.
+
 ## The general policy (written 9 Nov; this section overrides the older sections where they differ)
 
 Goal: one final entry that does well in MolmoSpaces, in RoboLab and on the real robot. The real robot decides

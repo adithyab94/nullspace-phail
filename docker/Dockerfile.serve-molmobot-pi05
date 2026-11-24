@@ -1,0 +1,130 @@
+# syntax=docker/dockerfile:1.7
+# A policy image the platform can run: MolmoBot-DROID for MolmoSpaces sessions, openpi pi05_droid_jointpos for every
+# other session (RoboLab, the real robot), in one server. `positronic/vendors/router` says how a session is routed.
+#
+# Usage (from the repository root)
+#   docker buildx build --platform linux/amd64 --provenance=false --sbom=false \
+#       -f docker/Dockerfile.serve-molmobot-pi05 -t docker.io/<you>/molmobot-pi05:v1 --push .
+#   docker run --rm --network none docker.io/<you>/molmobot-pi05:v1        # the offline pre-flight
+#
+# The base is openpi's, which pi0.5 runs in as a subprocess (/openpi, its venv /.venv). MolmoBot runs in the server
+# process, in a second venv (/positronic/.venv, Python 3.11, the `molmoact2` and `openpi` extras). JAX does not
+# preallocate (the openpi subprocess sets XLA_PYTHON_CLIENT_PREALLOCATE=false), so both fit on one GPU.
+
+ARG BASE_IMAGE=positro/openpi-base:latest
+ARG CLOUD_SDK_IMAGE=google/cloud-sdk:slim@sha256:c70885ba9f0450ea9987b1c5dc1ab80acc768bac2fe783962dc98a64ea74c806
+ARG MODEL=allenai/MolmoBot-DROID
+ARG MODEL_REVISION=cbe6ec358958d07ddfb20d3aa54e560e9e1b18c9
+ARG TOKENIZER=Qwen/Qwen3-4B-Instruct-2507
+ARG TOKENIZER_REVISION=cdbee75f17c01a7cc42f958dc650907174af0554
+ARG MOLMOBOT_COMMIT=33c0ca77bf6062a23d60ffd4a6859334c4a46d30
+ARG COMMAND=molmobot_pi05
+
+# pi0.5 DROID jointpos, as in Dockerfile.serve-pi05-droid.
+FROM ${CLOUD_SDK_IMAGE} AS pi05
+ARG CHECKPOINT_URI=gs://openpi-assets-simeval/pi05_droid_jointpos
+ARG TOKENIZER_URL=https://storage.eu-north1.nebius.cloud/positronic-public/assets/paligemma_tokenizer.model
+RUN gcloud config set auth/disable_credentials true \
+ && mkdir -p /assets/checkpoints/0 \
+ && gcloud storage rsync --recursive "${CHECKPOINT_URI}" /assets/checkpoints/0
+RUN mkdir -p /assets/openpi-data/big_vision \
+ && curl -fsSL "${TOKENIZER_URL}" -o /assets/openpi-data/big_vision/paligemma_tokenizer.model
+
+# MolmoBot-DROID, as in Dockerfile.serve-molmobot-droid.
+FROM python:3.12-slim@sha256:05cda9777409a9c3ffddd94a4c476b79f0769a0b4857f0c7ed9226b6800b0d6f AS molmobot
+ARG MODEL MODEL_REVISION TOKENIZER TOKENIZER_REVISION
+ENV HF_HOME=/opt/hf
+RUN pip install --no-cache-dir huggingface_hub==0.35.3 \
+ && pip install --no-cache-dir --index-url https://download.pytorch.org/whl/cpu torch==2.7.1
+RUN hf download "$MODEL" config.yaml model.pt --revision "$MODEL_REVISION" --local-dir /opt/molmobot-droid > /dev/null \
+ && rm -rf /opt/molmobot-droid/.cache
+RUN python -c "import torch; \
+p = '/opt/molmobot-droid/model.pt'; \
+sd = torch.load(p, map_location='cpu', weights_only=True, mmap=True); \
+torch.save({k: v.to(torch.bfloat16) if v.is_floating_point() else v for k, v in sd.items()}, p + '.bf16')" \
+ && mv /opt/molmobot-droid/model.pt.bf16 /opt/molmobot-droid/model.pt
+RUN hf download "$TOKENIZER" tokenizer.json tokenizer_config.json vocab.json merges.txt config.json \
+      --revision "$TOKENIZER_REVISION" > /dev/null \
+ && refs="$HF_HOME/hub/models--$(echo "$TOKENIZER" | sed 's|/|--|g')/refs" \
+ && mkdir -p "$refs" && printf %s "$TOKENIZER_REVISION" > "$refs/main"
+ADD --checksum=sha256:f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec \
+    https://download.pytorch.org/models/resnet18-f37072fd.pth /opt/resnet18/resnet18-f37072fd.pth
+
+FROM ${BASE_IMAGE}
+# openpi's `serve_policy.py` resolves the container's hostname, which `--network none` leaves unresolved without
+# nss-myhostname. robosuite's cv2 loads libGL at import.
+RUN apt-get update && apt-get install -y --no-install-recommends libnss-myhostname libgl1 \
+ && rm -rf /var/lib/apt/lists/* && grep -E '^hosts:.*myhostname' /etc/nsswitch.conf
+
+ENV CHECKPOINTS_DIR=/opt/positronic/checkpoints/pi05_droid_jointpos \
+    OPENPI_DATA_HOME=/opt/positronic/openpi-data \
+    HF_HOME=/opt/hf \
+    PYTHONUNBUFFERED=1 \
+    PYTHONPATH=/positronic:/positronic/client:/positronic/wire:/positronic/model_server:/positronic/vocabulary:/positronic/evals:/opt/molmobot:/openpi \
+    UV_LINK_MODE=copy \
+    UV_HTTP_TIMEOUT=600
+
+# openpi's environment, which the subprocess runs in.
+RUN UV_PROJECT_ENVIRONMENT=/.venv uv sync --frozen --project /openpi && uv cache clean
+
+# The server's environment: MolmoBot's torch and the openpi websocket client.
+WORKDIR /positronic
+COPY pyproject.toml uv.lock ./
+COPY client/pyproject.toml client/
+COPY wire/pyproject.toml wire/
+COPY model_server/pyproject.toml model_server/
+COPY vocabulary/pyproject.toml vocabulary/
+COPY evals/pyproject.toml evals/
+ENV UV_PROJECT_ENVIRONMENT=/positronic/.venv
+RUN uv sync --locked --python 3.11 --extra molmoact2 --extra openpi --no-dev --no-install-workspace && uv cache clean
+RUN uv export --frozen --extra molmoact2 --extra openpi --no-dev --no-hashes --no-emit-workspace \
+  | grep -v '^rich==' > /tmp/constraints.txt \
+ && uv pip install --constraint /tmp/constraints.txt \
+      --extra-index-url https://download.pytorch.org/whl/cu128 --index-strategy unsafe-best-match \
+      fiddle==0.3.0 omegaconf==2.3.0 cached-path==1.8.10 einops-exts==0.0.4 torchmetrics==1.9.0 \
+      datasets==4.1.1 decord==0.6.0 av rich absl-py cached_property imageio \
+ && rm /tmp/constraints.txt && uv cache clean
+
+COPY README.md LICENSE ./
+COPY client/README.md client/
+COPY wire/README.md wire/
+COPY model_server/README.md model_server/
+COPY vocabulary/README.md vocabulary/
+COPY evals/README.md evals/
+COPY positronic/__init__.py positronic/
+COPY pimm/__init__.py pimm/
+COPY client/platform_client/py.typed client/platform_client/
+COPY wire/positronic_wire/py.typed wire/positronic_wire/
+COPY model_server/positronic_model_server/py.typed model_server/positronic_model_server/
+COPY vocabulary/eval_vocabulary/py.typed vocabulary/eval_vocabulary/
+COPY evals/positronic_evals/py.typed evals/positronic_evals/
+RUN uv sync --locked --python 3.11 --extra molmoact2 --extra openpi --no-dev --inexact && uv cache clean
+
+ARG MOLMOBOT_COMMIT
+ADD --keep-git-dir=false https://github.com/allenai/MolmoBot.git#${MOLMOBOT_COMMIT} /tmp/molmobot
+RUN mkdir -p /opt/molmobot && mv /tmp/molmobot/MolmoBot/olmo /tmp/molmobot/MolmoBot/LICENSE /opt/molmobot/ \
+ && rm -rf /tmp/molmobot
+
+COPY --link . /positronic
+
+COPY --link --from=pi05 /assets/checkpoints /opt/positronic/checkpoints/pi05_droid_jointpos
+COPY --link --from=pi05 /assets/openpi-data /opt/positronic/openpi-data
+COPY --link --from=molmobot /opt/molmobot-droid /opt/molmobot-droid
+COPY --link --from=molmobot /opt/hf /opt/hf
+COPY --link --from=molmobot /opt/resnet18 /opt/resnet18
+
+# The openpi subprocess starts through `uv run --project /openpi`, which reads UV_PROJECT_ENVIRONMENT: it must name
+# openpi's venv. The server itself runs its own venv's python by path. A fetch the build did not make fails at once.
+ENV UV_PROJECT_ENVIRONMENT=/.venv \
+    UV_OFFLINE=1 \
+    UV_NO_SYNC=1 \
+    HF_HUB_OFFLINE=1 \
+    TRANSFORMERS_OFFLINE=1
+
+ARG COMMAND
+ENV ROUTER_COMMAND=${COMMAND}
+
+EXPOSE 8000
+
+ENTRYPOINT ["/bin/sh", "-c", \
+  "exec /positronic/.venv/bin/python -m positronic.vendors.router.server \"$ROUTER_COMMAND\" \"$@\"", "--"]

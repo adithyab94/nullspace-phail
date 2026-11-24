@@ -775,3 +775,28 @@ pick and pick-and-place), then RoboLab. MolmoBot alone would give about (0.62 + 
   about 0.44). Raw frames, as in stage 1. Expect the result 9-10 hours after the start.
 - Nebius balance: **$64** (team, 24 Nov). Positronic credits: 15.00.
 - This becomes the final entry only if nothing later scores; plan the last submission before 13 Dec on purpose.
+
+### 24 Nov: the router image (MolmoBot + pi0.5 in one container)
+
+The top teams said at office hours that they choose the model for each task type. Every observation carries
+`descriptor`: `remote.molmo_spaces.droid` in MolmoSpaces, `remote.robolab.droid` in RoboLab, and an empty string on
+the real Franka (`positronic/cfg/eval/sim/*.py`, `cfg/embodiment.py`). `positronic/vendors/router` routes each
+session by the descriptor of its first observation: MolmoSpaces to MolmoBot-DROID, everything else (RoboLab, the
+real robot, any new environment) to openpi `pi05_droid_jointpos`, the RoboLab baseline (0.477 on the board). So the
+real robot never runs MolmoBot, which finished 1 of 30 there with 5 safety stops.
+
+- The client stack is sent before the first observation, so it is the same for both models: 15 Hz, 16-step
+  horizon, request 4 steps early, each route drops those 4 steps (MolmoBot `skip_steps=4`, pi0.5 chunk of 15 ->
+  11). MolmoBot loses fps17.5 (stage-1 mean 0.64 -> about 0.61 at 15 Hz). Frames go as JPEG q90.
+- MolmoBot runs in the server process (torch, venv `/positronic/.venv`, Python 3.11); pi0.5 in openpi's
+  `serve_policy.py` subprocess (JAX, `/.venv`, no preallocation). Weights: MolmoBot 9.4 GB bf16, pi0.5 restored
+  as bf16 (about 6.6 GB). One GPU lock serves both.
+- Image `router-v1-molmobot-pi05` = `sha256:752fd9f5a4a1b48ec93a7bb186651c6f1a3525b0bb4d457d75117ccb565d9782`,
+  37.2 GB compressed, `docker/Dockerfile.serve-molmobot-pi05`. Offline check passes (`MolmoBot found no CUDA GPU.`).
+- 14 unit tests (`positronic/vendors/router/tests`), with the real codecs: both routes decode to `JointPosition`
+  under the same DROID impedance.
+- Test without a daily slot: private runs on the platform's 24 GB slice, paid from Positronic credits
+  (`--org=user-39a56be9e0ffe77e`): `robolab.subset_12` `2be34dd5bb06d6af` (holds at most 3 credits) and
+  `molmo.franka_pick_mini` `1db796393d59ab1b` (at most 0.3). They show whether both models fit and whether each
+  route scores like its model alone.
+- Expected stage-2 Total if it works: (0.61 + 0.48) / 2 = about 0.54, around 10th on the 24 Nov board.

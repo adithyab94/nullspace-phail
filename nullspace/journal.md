@@ -765,5 +765,5 @@ pick and pick-and-place), then RoboLab. MolmoBot alone would give about (0.62 + 
 - Write-up prize: OSI licence for code and write-up, published within 7 days after the close; judged on
   reproducible, clear, useful (negative results count).
 - Container: 24 GB slice, 14 CPU cores, 150 GiB memory, up to 12 sessions from both simulators.
-- `positronic account redeem` now needs the platform terms v1.4 accepted first (`account accept-terms`); not
-  accepted yet: the team decides.
+- Platform terms v1.4 accepted 24 Nov (needed before `positronic account redeem`). Coupon redeemed: +15.00
+  Positronic credits (likely for real-robot or self-run evals; check what they buy before spending).

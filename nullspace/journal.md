@@ -767,3 +767,11 @@ pick and pick-and-place), then RoboLab. MolmoBot alone would give about (0.62 + 
 - Container: 24 GB slice, 14 CPU cores, 150 GiB memory, up to 12 sessions from both simulators.
 - Platform terms v1.4 accepted 24 Nov (needed before `positronic account redeem`). Coupon redeemed: +15.00
   Positronic credits (likely for real-robot or self-run evals; check what they buy before spending).
+
+### 24 Nov submission and budget
+
+- Submitted `285c75f553ec3110`: MolmoBot `v8-h16-flow5-nohist-lead6-fps17.5` (`sha256:29598e08…`), our best stage-1
+  image (0.650, 0.638, 0.638, 0.650). It tests MolmoBot's real stage-2 RoboLab score (estimate 0.25, so Total
+  about 0.44). Raw frames, as in stage 1. Expect the result 9-10 hours after the start.
+- Nebius balance: **$64** (team, 24 Nov). Positronic credits: 15.00.
+- This becomes the final entry only if nothing later scores; plan the last submission before 13 Dec on purpose.

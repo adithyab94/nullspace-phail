@@ -706,3 +706,64 @@ or the guidance distillation loses some RoboLab skill. With 40 single episodes t
 
 The RoboLab part took about 8.6 hours, against 1.7 hours for MolmoSpaces. Expect a stage-2 result about 9 to 10 hours
 after the submission, not 2 hours.
+
+## Day 15 (24 Nov): back after a week; the field moved past us
+
+No submission since 16 Nov: eight daily slots unused. Our only stage-2 run stays FLUX v1, Total 0.407. The
+board now ranks us 16th. The client had to be upgraded first (`uv tool upgrade positronic`, platform client
+0.47.36; the platform refuses clients below 0.47.24), and `rankings.get` is gone: read the board with
+`python -m positronic.cli.examples.nebius_competition.standings --board=competition.sim_stage_2`, or
+`PlatformClient.get_leaderboard(LeaderboardRef('competition.sim_stage_2'))` for the per-part metrics.
+
+| Rank | Team | Total | MolmoSpaces | RoboLab | Submitted |
+|---|---|---|---|---|---|
+| 1 | Natural Intelligence | 0.673 | 0.731 | 0.615 | 23 Nov |
+| 2 | syouya_tobita | 0.662 | 0.706 | 0.617 | 19 Nov |
+| 3 | Mario Gemoll | 0.659 | 0.713 | 0.606 | 18 Nov |
+| 4 | The Risers | 0.634 | 0.659 | 0.609 | 19 Nov |
+| 5 | Sleem | 0.617 | 0.697 | 0.537 | 17 Nov |
+| 6 | JL_W | 0.613 | 0.631 | 0.595 | 24 Nov |
+| 7 | Chans | 0.577 | 0.703 | 0.452 | 20 Nov |
+| 10 | Loop | 0.526 | 0.597 | 0.455 | 24 Nov |
+| 16 | **Null Space** | 0.407 | 0.328 | 0.486 | 16 Nov |
+| baseline | pi0.5 | 0.345 | 0.212 | 0.477 | |
+| baseline | GR00T N1.7 | 0.319 | | | |
+
+The top four score about 0.70 on MolmoSpaces and 0.61 on RoboLab. Our gap is mostly MolmoSpaces (FLUX is weak on
+pick and pick-and-place), then RoboLab. MolmoBot alone would give about (0.62 + 0.25) / 2 = 0.44.
+
+### Organizer updates since 16 Nov (competition.phail.ai/updates.html)
+
+- **17 Nov:** office hours 19 Nov, 16:00 UTC.
+- **20 Nov, office hours recap:**
+  - Mid-season winner: syouya_tobita; top 3 close (syouya_tobita, Natural Intelligence, Mario Gemoll).
+  - What the top teams said: scores are noisy, run a change more than once; start from a baseline, fine-tuning
+    gave small gains, mostly on task types the base saw less (open); **choose the model for each task type**;
+    speed matters; a local test setup saves submissions.
+  - **Stage-2 scoring changes soon:** each regular submission will score on a mix of the open tasks and new
+    simulator tasks that copy the real-robot lab. Split and date to be announced.
+  - **Finale tasks** come from the DROID task set on phail.ai (286 tasks, folding included) or new tasks of the
+    same kind; some go into the simulator too.
+  - Real robot: active teams may get credits to test on the real robot, on tasks they choose.
+  - Speed and safety: a fast arm does well in sim; on the real robot a collision gives a safety stop. Lower
+    latency always helps.
+  - RoboLab tip: `--num-envs` runs copies of a scene in parallel at almost no cost: 10-20 episodes per task, or
+    several policy versions at once. Part of the slow RoboLab runs that week was on their side.
+  - Compute: they will ask Nebius for more for teams; no promise.
+- **20 Nov, RoboLab end-effector frame:** RoboLab sends `robot_state.ee_pose` only if the server metadata states
+  `ee_frames` (site `"gripper"`). Needed only by a server that reads the pose or sends `CartesianPosition` /
+  `CartesianDelta`. **Our FLUX and MolmoBot servers read no pose and send joint commands: no change needed**
+  (`grep ee_pose` finds nothing in `vendors/flux3_action` or `vendors/molmobot`). Re-check for any new image.
+
+### Rules that decide the rest of the season (re-read 24 Nov)
+
+- Final entry = the **last** scored stage-2 submission sent before the close (13 Dec). A failed one does not
+  replace it. After the close the final entry runs again on **unpublished** tasks; the 10 best Totals there that
+  beat the best baseline go to the finale. The board rank itself does not pick the finalists.
+- Finale 15-17 Dec, results 18 Dec. Same image, three ZED cameras (two outside, one wrist), Robotiq gripper,
+  success only within 2 minutes; ties go to the final sim Total.
+- Write-up prize: OSI licence for code and write-up, published within 7 days after the close; judged on
+  reproducible, clear, useful (negative results count).
+- Container: 24 GB slice, 14 CPU cores, 150 GiB memory, up to 12 sessions from both simulators.
+- `positronic account redeem` now needs the platform terms v1.4 accepted first (`account accept-terms`); not
+  accepted yet: the team decides.

@@ -816,3 +816,7 @@ The offline check missed it because it stops at MolmoBot's CUDA check, before th
 
 router-v2: `uv pip install --python /positronic/.venv/bin/python`, plus a build step that imports openpi's policy
 server in `/.venv` and the olmo packages and the router in `/positronic/.venv`, so a mixed-up venv fails the build.
+
+- Image `router-v2-molmobot-pi05` = `sha256:ad6866b4f8adfec72a7d312a0a4594d376c820999a065f387d34f9d4dfff6f90`. Offline
+  on CPU, the pi0.5 half starts, loads the checkpoint and answers its warm-up; the build imports MolmoBot's olmo code
+  in the server venv. Not yet run on a GPU: both models together need a private run (about 3 credits).

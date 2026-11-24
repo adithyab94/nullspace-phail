@@ -800,3 +800,19 @@ real robot never runs MolmoBot, which finished 1 of 30 there with 5 safety stops
   `molmo.franka_pick_mini` `1db796393d59ab1b` (at most 0.3). They show whether both models fit and whether each
   route scores like its model alone.
 - Expected stage-2 Total if it works: (0.61 + 0.48) / 2 = about 0.54, around 10th on the 24 Nov board.
+
+### 24 Nov: router-v1 crashed at setup; the cause and router-v2
+
+Both private runs ended `errored`, `policy_setup_crash`, 0 episodes: "1 of its episodes reached the delivery limit
+of the queue, each on a fault of the policy". RoboLab ran 15:11 to 18:07 UTC, MolmoSpaces 15:11 to 17:18. The
+diagnostics hold only defaults ("No box reported"), with no policy log. No credits were charged (posted balance still
+15.00; the RoboLab hold of 2.92 was still reserved at 19:15 UTC).
+
+Cause, reproduced offline on CPU by starting the pi0.5 half alone in the image: openpi's subprocess dies on import,
+`ImportError: huggingface-hub>=0.30.0,<1.0 is required ... but found huggingface-hub==1.19.0`. The base image sets
+`VIRTUAL_ENV=/.venv`, and the `uv pip install` of MolmoBot's olmo packages (fiddle, omegaconf, datasets, ...) obeyed
+it: it went into openpi's venv, under the server venv's constraints, and the server venv never got those packages.
+The offline check missed it because it stops at MolmoBot's CUDA check, before the subprocess starts.
+
+router-v2: `uv pip install --python /positronic/.venv/bin/python`, plus a build step that imports openpi's policy
+server in `/.venv` and the olmo packages and the router in `/positronic/.venv`, so a mixed-up venv fails the build.

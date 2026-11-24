@@ -67,7 +67,8 @@ ENV CHECKPOINTS_DIR=/opt/positronic/checkpoints/pi05_droid_jointpos \
 # openpi's environment, which the subprocess runs in.
 RUN UV_PROJECT_ENVIRONMENT=/.venv uv sync --frozen --project /openpi && uv cache clean
 
-# The server's environment: MolmoBot's torch and the openpi websocket client.
+# The server's environment: MolmoBot's torch and the openpi websocket client. The base sets VIRTUAL_ENV=/.venv, which
+# `uv pip` installs into unless told otherwise: every `uv pip` here names the server's python.
 WORKDIR /positronic
 COPY pyproject.toml uv.lock ./
 COPY client/pyproject.toml client/
@@ -79,7 +80,7 @@ ENV UV_PROJECT_ENVIRONMENT=/positronic/.venv
 RUN uv sync --locked --python 3.11 --extra molmoact2 --extra openpi --no-dev --no-install-workspace && uv cache clean
 RUN uv export --frozen --extra molmoact2 --extra openpi --no-dev --no-hashes --no-emit-workspace \
   | grep -v '^rich==' > /tmp/constraints.txt \
- && uv pip install --constraint /tmp/constraints.txt \
+ && uv pip install --python /positronic/.venv/bin/python --constraint /tmp/constraints.txt \
       --extra-index-url https://download.pytorch.org/whl/cu128 --index-strategy unsafe-best-match \
       fiddle==0.3.0 omegaconf==2.3.0 cached-path==1.8.10 einops-exts==0.0.4 torchmetrics==1.9.0 \
       datasets==4.1.1 decord==0.6.0 av rich absl-py cached_property imageio \
@@ -106,6 +107,11 @@ RUN mkdir -p /opt/molmobot && mv /tmp/molmobot/MolmoBot/olmo /tmp/molmobot/Molmo
  && rm -rf /tmp/molmobot
 
 COPY --link . /positronic
+
+# Each venv imports what it serves with: openpi's the policy server (the router-v1 image's openpi venv took MolmoBot's
+# packages, and its subprocess died on import), the server's MolmoBot's olmo code.
+RUN cd /openpi && /.venv/bin/python -c "import openpi.policies.policy, openpi.training.config" \
+ && /positronic/.venv/bin/python -c "import fiddle, omegaconf, datasets, olmo, positronic.vendors.router.server"
 
 COPY --link --from=pi05 /assets/checkpoints /opt/positronic/checkpoints/pi05_droid_jointpos
 COPY --link --from=pi05 /assets/openpi-data /opt/positronic/openpi-data

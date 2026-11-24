@@ -1,0 +1,8 @@
+submission 2be34dd5bb06d6af errored
+  resolved: None
+  reason_code: policy_setup_crash
+  reason: 1 of its episodes reached the delivery limit of the queue, each on a fault of the policy, the last where the policy failed on the VM that served it
+  scores: None
+  artifacts: {'result': 'https://storage.eu-north1.nebius.cloud/pp-artifacts/users/39a56be9e0ffe77e/submissions/2be34dd5bb06d6af/result.json?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=NAKIA0EOFA3GTCD453SX%2F20261124%2Feu-north1%2Fs3%2Faws4_request&X-Amz-Date=20261124T181033Z&X-Amz-Expires=900&X-Amz-SignedHeaders=host&X-Amz-Signature=8411f8b646eb6d8813cdbeb8dc3caa2fd564dadfcca941fd54c3a7c5b6109db7', 'diagnostics': 'https://storage.eu-north1.nebius.cloud/pp-artifacts/users/39a56be9e0ffe77e/submissions/2be34dd5bb06d6af/diagnostics.json?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=NAKIA0EOFA3GTCD453SX%2F20261124%2Feu-north1%2Fs3%2Faws4_request&X-Amz-Date=20261124T181033Z&X-Amz-Expires=900&X-Amz-SignedHeaders=host&X-Amz-Signature=6114c619b71c028ee15c6a518eeec9ea549b3c5ab29124792e32b6a516e5913a', 'policy_log': None}
+  episodes: {'total': 0, 'done': 0, 'outstanding': 0}
+  runs: [{'run_tag': '5e9c691261967038', 'started_at': '2026-11-24T15:11:07.921849Z', 'ended_at': '2026-11-24T18:07:44.230791Z', 'episodes': None}]

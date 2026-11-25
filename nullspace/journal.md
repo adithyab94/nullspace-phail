@@ -944,3 +944,35 @@ From the organizers' email and `competition.phail.ai/rules` (read 25 Nov):
   the registry. Prizes are Positronic or Nebius credits, not cash.
 - Local strict test: `molmo.franka_pick_mini_strict` (20) and `_strict_smoke` (5), positronic from GitHub, local
   simulator only. The platform catalog (CLI upgraded to GitHub main `7f7775ff`) lists no v5 or strict private eval.
+
+### 25 Nov: the FLUX router on robolab.subset_12 (private, `dfbf97579d56e14`)
+
+Image `nullspace-flux:molmobot-flux-v1` (`sha256:f8567654...`), MolmoBot and FLUX gd-fp8r (text encoder on the CPU,
+float32) in one container. It started, so both models fit on the 24 GB slice; no setup crash, no error in
+`policy.log`. All 12 sessions logged `descriptor 'remote.robolab.droid', route flux`. The `keepalive 401` lines
+appear in router-v2's log too and do no harm.
+
+| Task | router-v2 (pi0.5) | FLUX router |
+|---|---|---|
+| BananaInBowl | 1.0 | 1.0 |
+| BananasInCrate | 1.0 | 1.0 |
+| BowlStackingLeftOnRight | 0.0 | **1.0** |
+| GrabABagel | 0.0 | **1.0** (subtasks; not a success) |
+| MarkerInMug | 0.0 | 0.0 |
+| PickUpGreenObject | 0.5 | 0.5 |
+| PutBowlOnShelfTop | 0.0 | 0.0 |
+| ReorientAllMugs | 0.0 | 0.0 |
+| RubiksCubeAndBanana | 0.5 | **1.0** |
+| RubiksCubesInBin | 1.0 | 1.0 |
+| SmallerObjectButterInBin | 1.0 | 1.0 |
+| StackYellowOnRed | 0.5 | 0.5 |
+| **primary** | **0.458** | **0.667** |
+| success rate | 0.33 | 0.50 |
+
+No task got worse; three got better. BFL's own number on these 12 tasks is 0.755. One episode per task, so the
+gap carries noise, but it agrees with FLUX alone on robolab.competition_40 (0.486, 16 Nov) against pi0.5 there
+(0.415-0.477). Wall time: 90 min for 12 episodes against 24 min for router-v2; the FLUX-only stage-2 run of
+16 Nov took 8.6 h for 40 RoboLab episodes and finished, and nothing limits wall time, only the 15 s per call.
+
+Plan: submit this image to `competition.sim_stage_2_v5` with the 26 Nov daily slot, if the user agrees.
+MolmoSpaces goes to MolmoBot as in router-v2, so only RoboLab changes.

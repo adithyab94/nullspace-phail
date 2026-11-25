@@ -976,3 +976,12 @@ gap carries noise, but it agrees with FLUX alone on robolab.competition_40 (0.48
 
 Plan: submit this image to `competition.sim_stage_2_v5` with the 26 Nov daily slot, if the user agrees.
 MolmoSpaces goes to MolmoBot as in router-v2, so only RoboLab changes.
+
+### 25 Nov, evening: the FLUX repository is public; submission moved to 26 Nov
+
+An anonymous pull of `adibrao/nullspace-flux@sha256:f8567654...` returns 200: Docker Hub made the repository public
+on the first push. That is how the private test pulled it with no credential. To do on 26 Nov, before the
+submission: set the repository to Private on Docker Hub, make a read-only personal access token, save it to
+`~/.config/positronic/registry-password` (mode 600, never in chat), check that an anonymous pull fails and one with the
+token works, then submit with `--eval=competition.sim_stage_2_v5 --registry-username=adibrao
+--registry-password-file=~/.config/positronic/registry-password`. The user agreed to the submission.

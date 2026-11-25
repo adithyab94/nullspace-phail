@@ -920,3 +920,27 @@ Image `nullspace-flux:molmobot-flux-v1` = `sha256:f856765492361b88512e911ef86e15
 (47.7 GB on disk, private repository). Offline pre-flight: the router starts the FLUX backend first, which stops at
 CUDA as expected on a machine without a GPU in Docker. Next: private `robolab.subset_12` to see whether FLUX and
 MolmoBot fit together on the slice.
+
+### 25 Nov: the new set (competition.sim_stage_2_v5) and the strict check
+
+From the organizers' email and `competition.phail.ai/rules` (read 25 Nov):
+- The new set adds lab tasks (scenes that copy the real-robot lab) in both simulators. The Combined board changes
+  to it at about 18:00 UTC on 26 Nov; scores do not carry over. Until then `--eval=competition.sim_stage_2_v5`
+  sends a submission to the new set, no `--eval` to the old one; after it, only the new set takes stage-2
+  submissions. One submission a day for both sets together.
+- Each team's ranked submission re-runs on the new set for free, if its image pulls with no login. Ours is
+  router-v2 (`docker.io/adibrao/nullspace-policy`, public), so it re-runs. The re-run is not the final entry.
+- MolmoSpaces standard tasks now use `strict_v1` (from 25 Nov, 13:30 UTC): the check must hold at every step for
+  1 s. Pick: object 3 cm or more above its start, the robot touches it, no other body holds up half its weight.
+  Place on or in: the receptacle holds half or more of its weight, its centre is above the receptacle, the robot
+  does not touch it, the receptacle did not rise over 1 cm or tilt. Next to: the native check and no touch. Open:
+  30% of range. Close: 95% closed. A lab task keeps its own check (object in place, released, at rest) and ends at
+  the first step it passes.
+- RoboLab lab tasks score 1 or 0, with no partial credit.
+- Lab tasks in MolmoSpaces carry the same descriptor `remote.molmo_spaces.droid` (upstream `cfg/eval/sim/molmo.py`),
+  so the router sends them to MolmoBot. Nothing in the observation marks a lab scene except its images and
+  instruction text.
+- Private images are allowed with a read-only registry credential; the finale pulls the final entry's digest from
+  the registry. Prizes are Positronic or Nebius credits, not cash.
+- Local strict test: `molmo.franka_pick_mini_strict` (20) and `_strict_smoke` (5), positronic from GitHub, local
+  simulator only. The platform catalog (CLI upgraded to GitHub main `7f7775ff`) lists no v5 or strict private eval.

@@ -843,3 +843,11 @@ alone picked 77 of 116 (0.66) in the 24 Nov stage-2 run, less two standard devia
 The user approved: pick-mini first, then the daily slot if it looked normal. Stage-2 submission
 `7bcacaef9ef0a41e` (router-v2, `sha256:ad6866b4...6f90`), 25 Nov about 09:45 UTC. It is now the final entry unless a
 later one replaces it. Expected Total about (0.60 + 0.46) / 2 = 0.53, against 0.443 for `285c75f553ec3110`.
+
+Stage-2 `7bcacaef9ef0a41e` (router-v2), 09:42 to 11:28 UTC: **Total 0.501** = (MolmoSpaces 0.5875 + RoboLab 0.415) / 2.
+13th, the same place; 10th (Loop) is 0.530. MolmoSpaces 188 of 320, inside MolmoBot's 184 to 208. RoboLab 11 of 40
+successes, subtask score 0.415, against pi0.5's 0.477 on the board: 0.06 lower, within one standard deviation of
+40 episodes (about 0.08), so not yet a sign the router's client stack (15 Hz, 4-step lead, JPEG q90) hurts pi0.5.
+Zero errors in either log. Wins: BananasInBinOneMore, BananasOutOfBin, BowlStackingRightOnLeft, CannedFoodInBin,
+RedDishesInBin, ReorientRedMug, RubiksCubeBehindBowl, RubiksCubesInBin, SmallerObjectButterInBin, Stack3RubiksCube,
+WoodSpatulaToBowl.

@@ -1,0 +1,71 @@
+{
+ "status": "finished",
+ "evals": [
+  {
+   "eval": "molmo.competition_v2",
+   "status": "finished",
+   "scores": {
+    "primary": 0.5875
+   },
+   "artifacts": {
+    "result": "<url>",
+    "diagnostics": null,
+    "policy_log": "<url>"
+   },
+   "episodes": {
+    "total": 320,
+    "done": 320,
+    "outstanding": 0
+   },
+   "runs": [
+    {
+     "run_tag": "67eac293b6c38066",
+     "started_at": "2026-11-25T09:43:05.688886Z",
+     "ended_at": "2026-11-25T10:24:21.231448Z",
+     "episodes": {
+      "total": 320,
+      "done": 320,
+      "outstanding": 0
+     }
+    }
+   ]
+  },
+  {
+   "eval": "robolab.competition_40",
+   "status": "finished",
+   "scores": {
+    "primary": 0.4150000013411045
+   },
+   "artifacts": {
+    "result": "<url>",
+    "diagnostics": null,
+    "policy_log": "<url>"
+   },
+   "episodes": {
+    "total": 40,
+    "done": 40,
+    "outstanding": 0
+   },
+   "runs": [
+    {
+     "run_tag": "77d5d3a6f6ba613c",
+     "started_at": "2026-11-25T09:44:24.744626Z",
+     "ended_at": "2026-11-25T11:23:41.607220Z",
+     "episodes": {
+      "total": 40,
+      "done": 40,
+      "outstanding": 0
+     }
+    }
+   ]
+  }
+ ],
+ "resolved": null,
+ "id": "7bcacaef9ef0a41e",
+ "replay": {
+  "url": "https://app.positronic.ro/v/7d/YMIx4wXC_sNqkqE5_a4MLg/",
+  "expires_at": "2026-12-02T10:24:37.356047Z"
+ },
+ "report": null,
+ "outcome": null
+}

@@ -1,0 +1,165 @@
+{
+  "artifact_location": "s3://pp-artifacts/users/39a56be9e0ffe77e/submissions/51a61976574060b2/",
+  "attempt_location": null,
+  "episode_locations": [
+    "s3://pp-artifacts/users/39a56be9e0ffe77e/submissions/51a61976574060b2/attempts/1/episodes/000000000000/000000000007/",
+    "s3://pp-artifacts/users/39a56be9e0ffe77e/submissions/51a61976574060b2/attempts/2/episodes/000000000000/000000000003/",
+    "s3://pp-artifacts/users/39a56be9e0ffe77e/submissions/51a61976574060b2/attempts/3/episodes/000000000000/000000000004/",
+    "s3://pp-artifacts/users/39a56be9e0ffe77e/submissions/51a61976574060b2/attempts/4/episodes/000000000000/000000000046/",
+    "s3://pp-artifacts/users/39a56be9e0ffe77e/submissions/51a61976574060b2/attempts/5/episodes/000000000000/000000000047/",
+    "s3://pp-artifacts/users/39a56be9e0ffe77e/submissions/51a61976574060b2/attempts/6/episodes/000000000000/000000000001/",
+    "s3://pp-artifacts/users/39a56be9e0ffe77e/submissions/51a61976574060b2/attempts/7/episodes/000000000000/000000000000/",
+    "s3://pp-artifacts/users/39a56be9e0ffe77e/submissions/51a61976574060b2/attempts/8/episodes/000000000000/000000000000/",
+    "s3://pp-artifacts/users/39a56be9e0ffe77e/submissions/51a61976574060b2/attempts/9/episodes/000000000000/000000000000/",
+    "s3://pp-artifacts/users/39a56be9e0ffe77e/submissions/51a61976574060b2/attempts/10/episodes/000000000000/000000000000/",
+    "s3://pp-artifacts/users/39a56be9e0ffe77e/submissions/51a61976574060b2/attempts/11/episodes/000000000000/000000000000/",
+    "s3://pp-artifacts/users/39a56be9e0ffe77e/submissions/51a61976574060b2/attempts/12/episodes/000000000000/000000000000/"
+  ],
+  "error": null,
+  "reason_code": null,
+  "run_id": "1ca0f32a9631ae6e",
+  "scores": {
+    "episodes": 12,
+    "per_task": {
+      "BananaInBowlTask": {
+        "mean_subtask_score": 1.0,
+        "success_rate": 1.0,
+        "successes": 1,
+        "trials": 1
+      },
+      "BananasInCrateTask": {
+        "mean_subtask_score": 1.0,
+        "success_rate": 1.0,
+        "successes": 1,
+        "trials": 1
+      },
+      "BowlStackingLeftOnRightTask": {
+        "mean_subtask_score": 0.0,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "GrabABagelTask": {
+        "mean_subtask_score": 0.0,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "MarkerInMugTask": {
+        "mean_subtask_score": 0.0,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "PickUpGreenObjectTask": {
+        "mean_subtask_score": 0.5,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "PutBowlOnShelfTopTask": {
+        "mean_subtask_score": 0.0,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "ReorientAllMugsTask": {
+        "mean_subtask_score": 0.0,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "RubiksCubeAndBananaTask": {
+        "mean_subtask_score": 0.5,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "RubiksCubesInBinTask": {
+        "mean_subtask_score": 1.0,
+        "success_rate": 1.0,
+        "successes": 1,
+        "trials": 1
+      },
+      "SmallerObjectButterInBinTask": {
+        "mean_subtask_score": 1.0,
+        "success_rate": 1.0,
+        "successes": 1,
+        "trials": 1
+      },
+      "StackYellowOnRedTask": {
+        "mean_subtask_score": 0.5,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      }
+    },
+    "primary": 0.4583333333333333,
+    "sim_time": [
+      {
+        "limit_s": 130.0,
+        "sim_s": 83.600000418,
+        "task": "RubiksCubesInBinTask"
+      },
+      {
+        "limit_s": 60.0,
+        "sim_s": 11.400000057,
+        "task": "BananaInBowlTask"
+      },
+      {
+        "limit_s": 40.0,
+        "sim_s": 30.00000015,
+        "task": "GrabABagelTask"
+      },
+      {
+        "limit_s": 30.0,
+        "sim_s": 20.0000001,
+        "task": "BowlStackingLeftOnRightTask"
+      },
+      {
+        "limit_s": 100.0,
+        "sim_s": 90.00000045,
+        "task": "ReorientAllMugsTask"
+      },
+      {
+        "limit_s": 70.0,
+        "sim_s": 60.0000003,
+        "task": "RubiksCubeAndBananaTask"
+      },
+      {
+        "limit_s": 50.0,
+        "sim_s": 40.0000002,
+        "task": "MarkerInMugTask"
+      },
+      {
+        "limit_s": 40.0,
+        "sim_s": 30.00000015,
+        "task": "PickUpGreenObjectTask"
+      },
+      {
+        "limit_s": 70.0,
+        "sim_s": 60.0000003,
+        "task": "StackYellowOnRedTask"
+      },
+      {
+        "limit_s": 70.0,
+        "sim_s": 17.000000085,
+        "task": "BananasInCrateTask"
+      },
+      {
+        "limit_s": 70.0,
+        "sim_s": 60.0000003,
+        "task": "PutBowlOnShelfTopTask"
+      },
+      {
+        "limit_s": 40.0,
+        "sim_s": 18.600000093,
+        "task": "SmallerObjectButterInBinTask"
+      }
+    ],
+    "success_rate": 0.3333333333333333,
+    "unscored": 0
+  },
+  "started_at": "2026-11-25T09:00:43.689187Z",
+  "state": "succeeded"
+}

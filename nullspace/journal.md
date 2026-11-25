@@ -820,3 +820,18 @@ server in `/.venv` and the olmo packages and the router in `/positronic/.venv`, 
 - Image `router-v2-molmobot-pi05` = `sha256:ad6866b4f8adfec72a7d312a0a4594d376c820999a065f387d34f9d4dfff6f90`. Offline
   on CPU, the pi0.5 half starts, loads the checkpoint and answers its warm-up; the build imports MolmoBot's olmo code
   in the server venv. Not yet run on a GPU: both models together need a private run (about 3 credits).
+
+### 25 Nov: router-v2 runs on the platform
+
+Private `robolab.subset_12` on router-v2 (`51a61976574060b2`): queued 08:44 UTC, ran 09:00 to 09:24, **0.458**
+(4 of 12 successes, subtask mean 0.458). pi0.5 alone is 0.477 on the board's competition_40, so the pi0.5 route
+scores like pi0.5 within the noise of 12 episodes (one episode moves the score 0.083). All 12 sessions logged
+`descriptor 'remote.robolab.droid', route pi05`. No episode hit an error or the 15 s call limit, and the container
+started with both models loaded and warmed up, so both fit on the 24 GB slice. The keepalive `401 Unauthorized`
+lines are the platform's probe: our scored 24 Nov run has 44 of them.
+
+Wins: BananaInBowl, BananasInCrate, RubiksCubesInBin, SmallerObjectButterInBin. Half credit: PickUpGreenObject,
+RubiksCubeAndBanana, StackYellowOnRed.
+
+Not yet seen on the platform: the MolmoBot route under the router (15 Hz instead of fps17.5), and both models
+answering at once. `molmo.franka_pick_mini` (at most 0.3 credits, about 20 min) checks the first.

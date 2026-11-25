@@ -904,3 +904,6 @@ The next candidate: MolmoBot for MolmoSpaces, FLUX 3 Action (gd-fp8r) for everyt
   loss from sharing. Larger on the real robot and on the coming lab-copy sim tasks, where FLUX is the best public model.
 - Licence: FLUX Kommunity License (non-commercial). The organizers allow it unless BFL objects; BFL has not answered
   (asked 10 Nov). The image must stay private, since it carries the FLUX weights.
+
+Licence: on 25 Nov the user confirmed that Black Forest Labs is OK with our FLUX 3 Action entry. Build of the FLUX
+router started (MolmoBot for MolmoSpaces, FLUX gd-fp8r for everything else, text encoder on the CPU).

@@ -1,10 +1,12 @@
-"""MolmoBot for MolmoSpaces sessions, pi0.5 DROID for every other session, in one server.
+"""MolmoBot for MolmoSpaces sessions, and a general DROID model (pi0.5 or FLUX 3 Action) for every other session.
 
 MolmoBot was trained on MolmoSpaces and leads there; on RoboLab and the real robot it scores far below pi0.5. Both
 models run on one GPU: MolmoBot in this process (torch), pi0.5 in openpi's ``serve_policy.py`` subprocess (JAX, which
 does not preallocate). The client stack is the same for every session, because the server sends it before the first
 observation: both models speak joint positions at 15 Hz, and the client requests each chunk ``LEAD_STEPS`` early.
 """
+
+import sys
 
 import configuronic as cfn
 import pos3
@@ -15,6 +17,8 @@ from positronic.offboard.spec import PolicyDeployment
 from positronic.policy import Sequential
 from positronic.policy.codecs import ResizeMode, TransformImages
 from positronic.policy.processors import ChunkedSchedule, ConstantDuration
+from positronic.vendors.flux3_action import codecs as flux_codecs
+from positronic.vendors.flux3_action.server import flux3_action_model
 from positronic.vendors.molmobot import codecs as molmobot_codecs
 from positronic.vendors.molmobot.server import molmobot_model
 from positronic.vendors.openpi import codecs as openpi_codecs
@@ -28,6 +32,11 @@ FPS = 15.0
 # in play ends keeps the arm moving while the model infers; each model drops the 4 steps that the old chunk covers.
 LEAD_STEPS = 4
 PI05_CHECKPOINTS_DIR = '/opt/positronic/checkpoints/pi05_droid_jointpos'
+# FLUX 3 Action DROID, gd-fp8r, as the Hugging Face cache of `docker/Dockerfile.serve-flux3-action` holds it.
+FLUX_PYTHON = '/opt/flux-action/.venv/bin/python'
+FLUX_CHECKPOINT = 'black-forest-labs/flux-3-action-droid'
+FLUX_REVISION = '3d0887bdc7acee1686b19afac267125d519ff4f1'
+FLUX_SUBFOLDER = 'variants/gd-fp8r'
 
 
 @cfn.config(
@@ -41,17 +50,53 @@ PI05_CHECKPOINTS_DIR = '/opt/positronic/checkpoints/pi05_droid_jointpos'
 def routed_model(molmobot, pi05, molmobot_codec, pi05_codec, pi05_skip_steps: int, molmobot_prefix: str):
     """MolmoBot for sessions whose descriptor starts with ``molmobot_prefix``; pi0.5 for all others."""
     return RoutedModel(
-        [
-            Route('molmobot', molmobot, molmobot_codec),
-            Route('pi05', pi05, pi05_codec, skip_steps=pi05_skip_steps),
-        ],
+        [Route('molmobot', molmobot, molmobot_codec), Route('pi05', pi05, pi05_codec, skip_steps=pi05_skip_steps)],
         prefixes={molmobot_prefix: 'molmobot'},
         default='pi05',
     )
 
 
+@cfn.config(
+    flux=flux3_action_model.override(
+        checkpoint=FLUX_CHECKPOINT,
+        revision=FLUX_REVISION,
+        subfolder=FLUX_SUBFOLDER,
+        flux_python=FLUX_PYTHON,
+        cpu_text_encoder=True,
+    ),
+    molmobot=molmobot_model.override(num_flow_steps=5, frame_lag=0, skip_steps=LEAD_STEPS),
+    flux_codec=flux_codecs.droid_3cam,
+    molmobot_codec=molmobot_codecs.droid,
+    flux_skip_steps=LEAD_STEPS,
+    molmobot_prefix=MOLMO_SPACES,
+)
+def routed_flux_model(
+    flux: cfn.Config, molmobot: cfn.Config, flux_codec, molmobot_codec, flux_skip_steps: int, molmobot_prefix: str
+):
+    """MolmoBot for sessions whose descriptor starts with ``molmobot_prefix``; FLUX 3 Action for all others.
+
+    FLUX loads first: its load and warm-up peak above what it holds once serving, and its backend frees the rest
+    before MolmoBot takes its share of the GPU. Each FLUX answer drops the ``flux_skip_steps`` that the client
+    plays the old chunk over; the arm holds still for the rest of a call, so the chunk starts where the arm is.
+    """
+    flux_model = flux.instantiate()
+    try:
+        molmobot_model_ = molmobot.instantiate()
+    except Exception:
+        flux_model.close()
+        raise
+    return RoutedModel(
+        [
+            Route('molmobot', molmobot_model_, molmobot_codec),
+            Route('flux', flux_model, flux_codec, skip_steps=flux_skip_steps),
+        ],
+        prefixes={molmobot_prefix: 'molmobot'},
+        default='flux',
+    )
+
+
 @cfn.config(fps=FPS, horizon_sec=16 / FPS, inference_lead_sec=LEAD_STEPS / FPS, compress_images=True)
-def pipeline(fps: float, horizon_sec: float, inference_lead_sec: float, compress_images: bool):
+def pipeline(fps: float, horizon_sec: float | None, inference_lead_sec: float, compress_images: bool):
     """The client stack every session gets. No server codec: each route encodes with its own.
 
     Frames go as JPEG (quality 90), which the real robot needs: raw frames make each call there 1.2 to 4.6 s slower.
@@ -63,15 +108,26 @@ def pipeline(fps: float, horizon_sec: float, inference_lead_sec: float, compress
     )
 
 
+# FLUX answers 32 steps a call, and a call takes 1.1 to 1.6 s on a competition slice: no horizon cap, so the client
+# plays the whole chunk. MolmoBot's chunk (12 steps after its skip) is shorter than any cap.
+flux_pipeline = pipeline.override(horizon_sec=None)
+
 COMMANDS = {
     **{k: serve.override(model=routed_model, pipeline=pipeline) for k in ('', 'serve', 'molmobot_pi05')},
+    'molmobot_flux': serve.override(model=routed_flux_model, pipeline=flux_pipeline),
     # Every session to one route: checks that the router changes nothing for that model.
     'pi05_only': serve.override(model=routed_model.override(molmobot_prefix='\0never'), pipeline=pipeline),
+    'flux_only': serve.override(model=routed_flux_model.override(molmobot_prefix='\0never'), pipeline=flux_pipeline),
 }
+
+
+# These commands run no pi0.5, and their image carries no openpi data to fetch the tokenizer into.
+FLUX_COMMANDS = ('molmobot_flux', 'flux_only')
 
 
 if __name__ == '__main__':
     init_logging()
-    ensure_paligemma_tokenizer()
+    if len(sys.argv) < 2 or sys.argv[1] not in FLUX_COMMANDS:
+        ensure_paligemma_tokenizer()
     with pos3.mirror():
         cfn.cli(COMMANDS)

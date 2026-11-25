@@ -20,6 +20,11 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument('--subfolder', help='the policy package in the repository, e.g. variants/gd')
     parser.add_argument('--host', default='127.0.0.1')
     parser.add_argument('--port', type=int, default=9000)
+    parser.add_argument(
+        '--cpu-text-encoder',
+        action='store_true',
+        help='keep the 8.9 GB text encoder on the CPU and encode each new caption there, to share the GPU',
+    )
     args = parser.parse_args(argv)
 
     # FOOTGUN: without this capture the warm-up dies on "Inplace update to inference tensor outside
@@ -38,7 +43,15 @@ def main(argv: list[str] | None = None) -> None:
         dtype='bfloat16',
         offload_text_encoder=True,
     )
-    policy.set_text_encoder_offload(False)
+    if args.cpu_text_encoder:
+        # BFL's offload keeps the encoder on the CPU but moves it to the GPU for each new caption, which needs
+        # 8.9 GB free at that moment. Clearing the flag leaves the encoder where it is: it runs on the CPU (its
+        # inputs follow its weights), and the policy moves the context to the GPU and caches it per caption.
+        policy._offload_text_encoder = False
+        # The load and the warm-up leave cached blocks that another process on this GPU could use.
+        torch.cuda.empty_cache()
+    else:
+        policy.set_text_encoder_offload(False)
     metadata = {
         'checkpoint': args.checkpoint,
         'revision': args.revision,

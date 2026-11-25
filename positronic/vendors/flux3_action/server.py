@@ -77,14 +77,19 @@ def _warm_observation() -> dict[str, Any]:
     })
 
 
-@cfn.config(revision=None, subfolder=None, backend_port=9000)
+@cfn.config(revision=None, subfolder=None, backend_port=9000, cpu_text_encoder=False)
 def flux3_action_model(
-    checkpoint: str, revision: str | None, subfolder: str | None, flux_python: str, backend_port: int
+    checkpoint: str,
+    revision: str | None,
+    subfolder: str | None,
+    flux_python: str,
+    backend_port: int,
+    cpu_text_encoder: bool,
 ) -> Model:
     """The policy package at `checkpoint`, served by `backend.py` in BFL's interpreter `flux_python`.
 
     `checkpoint` is a Hugging Face repository id, with a `revision` and a `subfolder`, or a local directory with
-    neither.
+    neither. `cpu_text_encoder` keeps the text encoder (8.9 GB) off the GPU, for a GPU that serves another model too.
     """
     # `-P` keeps this directory off the module path, so a positronic module here cannot shadow one of BFL's.
     command: list[str | Path] = [
@@ -99,12 +104,15 @@ def flux3_action_model(
     for flag, value in (('--revision', revision), ('--subfolder', subfolder)):
         if value is not None:
             command += [flag, value]
+    if cpu_text_encoder:
+        command.append('--cpu-text-encoder')
     backend = subprocess.Popen(command)
     meta = {
         policy_keys.CHECKPOINT_ID: checkpoint,
         policy_keys.TYPE: 'flux3_action',
         'revision': revision,
         'subfolder': subfolder,
+        'cpu_text_encoder': cpu_text_encoder,
     }
     model = Flux3ActionModel(backend, backend_port, meta)
     try:

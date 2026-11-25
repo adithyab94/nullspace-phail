@@ -871,3 +871,36 @@ WoodSpatulaToBowl.
    BiMind v0.1 33.3% (14 GiB). No public weights found for HiDream or BiMind. Cosmic and Phoenix need depth.
    FLUX FP8r peaks at 19.5 GB, too much beside MolmoBot's 9.4 GB. Our FLUX stage-2 RoboLab was 0.486 against pi0.5's
    0.437, and it took 8.6 h for 40 episodes. No drop-in replacement for pi0.5.
+
+### 25 Nov: is router-v3 (MolmoBot at 17.5 Hz, 6-step lead) worth building? No.
+
+Stage-1 runs of the same MolmoBot DROID checkpoint (h16, flow5, nohist):
+
+| Setting | Runs | Scores | Mean |
+|---|---|---|---|
+| 15 Hz, lead 6 | 4 | 0.619, 0.603, 0.591, 0.625 | 0.610 |
+| 15 Hz, lead 4 | 2 | 0.597, 0.613 | 0.605 |
+| 17.5 Hz, lead 6 (v8) | 13 | 0.575 to 0.650 | 0.613 |
+| 17.5 Hz, lead 4 (v9) | 1 | 0.628 | |
+
+17.5 Hz gave 0.003 over 15 Hz, far inside the noise; lead 4 and lead 6 do not differ either. The router's MolmoSpaces
+0.588 is a low draw of the same policy (24 Nov standalone: 0.603). v3 would cost a build, a test and a slot for no
+expected gain, so it is not built. router-v2 stays the entry.
+
+What the robot check (`competition.phail.ai/robot-check.json`, 10 to 13 Nov) says for the finale: the 10 top teams
+finished 0 to 3 of 30 each on the real Franka, with up to 11 safety stops. The public models: FLUX 3 Action 6 of 10
+(RoboLab 0.755 on the 12 check tasks), Cosmos 3 Nano 5 of 10, MolmoAct2 4 of 10, GR00T N1.7 3 of 10; pi0.5 was not
+on the robot (13 of 30 in BFL's table). router-v2 already sends the real robot to pi0.5, a real-data model, so if
+we qualify we start the finale well placed against MolmoBot-based entries. Qualifying is the binding constraint.
+
+The next candidate: MolmoBot for MolmoSpaces, FLUX 3 Action (gd-fp8r) for everything else.
+- Memory: FLUX peaked at 19,538 MiB with its Qwen3-VL-4B text encoder on the GPU. The encoder is 8.9 GB
+  (`set_text_encoder_offload` docstring, flux-action `e2dd1d8d`). BFL's offload moves it to the GPU for each new
+  caption, which would collide with MolmoBot; encoding on the CPU instead (once per instruction, cached) leaves
+  about 10.6 GB for FLUX if the peak was at steady state, not at load. Unmeasured.
+- Speed: a FLUX call on the slice takes 1.1 to 1.6 s (11 Nov), MolmoBot about 0.25 s. When the two simulators
+  overlap, FLUX slows MolmoBot.
+- Gain in the sim: RoboLab FP8r 0.486 against pi0.5 0.437 on the same day, about +0.025 Total, less any MolmoSpaces
+  loss from sharing. Larger on the real robot and on the coming lab-copy sim tasks, where FLUX is the best public model.
+- Licence: FLUX Kommunity License (non-commercial). The organizers allow it unless BFL objects; BFL has not answered
+  (asked 10 Nov). The image must stay private, since it carries the FLUX weights.

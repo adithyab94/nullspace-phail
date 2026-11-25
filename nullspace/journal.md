@@ -915,3 +915,8 @@ The backend casts the encoder to float32 (about 18 GB of host memory; the contai
 encoded once and cached, so each new task instruction costs about 2 s of sim time on its first call.
 `docker/Dockerfile.serve-molmobot-flux` builds on the FLUX v1 image (`sha256:d0f73914…`) and goes to the private
 repository `adibrao/nullspace-flux`.
+
+Image `nullspace-flux:molmobot-flux-v1` = `sha256:f856765492361b88512e911ef86e15053c2ebf3ed4033ec6dd064196f2d4ee03`
+(47.7 GB on disk, private repository). Offline pre-flight: the router starts the FLUX backend first, which stops at
+CUDA as expected on a machine without a GPU in Docker. Next: private `robolab.subset_12` to see whether FLUX and
+MolmoBot fit together on the slice.

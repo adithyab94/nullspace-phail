@@ -851,3 +851,23 @@ successes, subtask score 0.415, against pi0.5's 0.477 on the board: 0.06 lower, 
 Zero errors in either log. Wins: BananasInBinOneMore, BananasOutOfBin, BowlStackingRightOnLeft, CannedFoodInBin,
 RedDishesInBin, ReorientRedMug, RubiksCubeBehindBowl, RubiksCubesInBin, SmallerObjectButterInBin, Stack3RubiksCube,
 WoodSpatulaToBowl.
+
+### 25 Nov: three checks without credits
+
+1. MolmoBot's speed per simulator. The client stack is fixed when a session opens, before any observation: the server
+   sends `pipeline.local.to_spec()` with the meta, and the platform's sim clients open sessions with no query params
+   (so `_session_pipeline` cannot vary it). A descriptor-branching processor would need a wire name the platform's
+   client already knows. What the server can do: resample MolmoBot's chunk in time, playing its 15 Hz actions 17.5/15
+   times faster, which is what fps17.5 did. MolmoSpaces telemetry (`static.json` of the 320 episodes): the arm holds
+   waiting for an answer for a median 3.1 s per episode (10% of the timeout), longest hold median 520 ms, so a 4-step
+   lead (267 ms) is short for 12 sessions on one GPU. v8 used a 6-step lead at 17.5 Hz (343 ms).
+2. pi0.5 against the baseline. The baseline (`droid_jointpos` command) plays the whole 15-step chunk and requests at
+   its end (no lead), resizing to 224 on the client. Ours plays 11 steps with a 4-step lead. RoboLab telemetry from
+   the private subset_12 run: the arm holds a median 1.4% of the timeout, so pi0.5 answers on time. pi0.5 has two
+   board scores on these 40 tasks, 0.437 (16 Nov) and 0.477; our 0.415 is inside that spread. Matching the baseline
+   is not expected to gain.
+3. A stronger RoboLab model that fits beside MolmoBot (about 13 GB free). NVIDIA's RoboLab-120 board: pi0.5 28.0%,
+   FLUX 3 Action 42.9%, Cosmos3-Nano 36.8% (40 GB), Praxis-1 46.2% (~70 GB), HiDream-O1-Embodied 39.9% (16 GB) and
+   BiMind v0.1 33.3% (14 GiB). No public weights found for HiDream or BiMind. Cosmic and Phoenix need depth.
+   FLUX FP8r peaks at 19.5 GB, too much beside MolmoBot's 9.4 GB. Our FLUX stage-2 RoboLab was 0.486 against pi0.5's
+   0.437, and it took 8.6 h for 40 episodes. No drop-in replacement for pi0.5.

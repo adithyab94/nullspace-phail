@@ -1,0 +1,123 @@
+# syntax=docker/dockerfile:1.7
+# A policy image the platform can run: MolmoBot-DROID for MolmoSpaces sessions, FLUX 3 Action DROID (gd-fp8r, three
+# cameras) for every other session (RoboLab, the real robot), in one server. `positronic/vendors/router` says how a
+# session is routed.
+#
+# Usage (from the repository root)
+#   docker buildx build --platform linux/amd64 --provenance=false --sbom=false \
+#       -f docker/Dockerfile.serve-molmobot-flux -t docker.io/<you>/<private repo>:molmobot-flux-v1 --push .
+#   docker run --rm --network none docker.io/<you>/<private repo>:molmobot-flux-v1     # the offline pre-flight
+#
+# The base is a built FLUX 3 Action image (`docker/Dockerfile.serve-flux3-action`, `variants/gd-fp8r`): BFL's code and
+# venv in /opt/flux-action, the FLUX weights in /opt/hf-home, the licence and notice in /opt/flux3_action. That image
+# carries the FLUX weights, which the FLUX Kommunity License v1.0 allows for non-commercial use only, so this image
+# goes to a private repository. The server's own venv is rebuilt here for MolmoBot (Python 3.11, the `molmoact2`
+# extra); FLUX runs in BFL's interpreter as before. FLUX keeps its 8.9 GB text encoder on the CPU, so MolmoBot fits
+# beside it on one 24 GB slice.
+
+ARG FLUX_IMAGE=docker.io/adibrao/nullspace-flux@sha256:d0f73914669971b28b5d1b339ab8e9d11bd7be460baf11b05628771c27e13689
+ARG MODEL=allenai/MolmoBot-DROID
+ARG MODEL_REVISION=cbe6ec358958d07ddfb20d3aa54e560e9e1b18c9
+ARG TOKENIZER=Qwen/Qwen3-4B-Instruct-2507
+ARG TOKENIZER_REVISION=cdbee75f17c01a7cc42f958dc650907174af0554
+ARG MOLMOBOT_COMMIT=33c0ca77bf6062a23d60ffd4a6859334c4a46d30
+ARG COMMAND=molmobot_flux
+
+# MolmoBot-DROID, as in Dockerfile.serve-molmobot-pi05. Its Qwen tokenizer goes to a cache of its own: the base's
+# HF_HOME holds FLUX's.
+FROM python:3.12-slim@sha256:05cda9777409a9c3ffddd94a4c476b79f0769a0b4857f0c7ed9226b6800b0d6f AS molmobot
+ARG MODEL MODEL_REVISION TOKENIZER TOKENIZER_REVISION
+ENV HF_HOME=/opt/hf
+RUN pip install --no-cache-dir huggingface_hub==0.35.3 \
+ && pip install --no-cache-dir --index-url https://download.pytorch.org/whl/cpu torch==2.7.1
+RUN hf download "$MODEL" config.yaml model.pt --revision "$MODEL_REVISION" --local-dir /opt/molmobot-droid > /dev/null \
+ && rm -rf /opt/molmobot-droid/.cache
+RUN python -c "import torch; \
+p = '/opt/molmobot-droid/model.pt'; \
+sd = torch.load(p, map_location='cpu', weights_only=True, mmap=True); \
+torch.save({k: v.to(torch.bfloat16) if v.is_floating_point() else v for k, v in sd.items()}, p + '.bf16')" \
+ && mv /opt/molmobot-droid/model.pt.bf16 /opt/molmobot-droid/model.pt
+RUN hf download "$TOKENIZER" tokenizer.json tokenizer_config.json vocab.json merges.txt config.json \
+      --revision "$TOKENIZER_REVISION" > /dev/null \
+ && refs="$HF_HOME/hub/models--$(echo "$TOKENIZER" | sed 's|/|--|g')/refs" \
+ && mkdir -p "$refs" && printf %s "$TOKENIZER_REVISION" > "$refs/main"
+ADD --checksum=sha256:f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec \
+    https://download.pytorch.org/models/resnet18-f37072fd.pth /opt/resnet18/resnet18-f37072fd.pth
+
+FROM ${FLUX_IMAGE}
+
+# The base set these for its offline run; the build below fetches packages.
+ENV UV_OFFLINE=0 \
+    UV_NO_SYNC=0 \
+    UV_PYTHON_INSTALL_DIR=/opt/uv-python \
+    PYTHONPATH=/positronic:/positronic/client:/positronic/wire:/positronic/model_server:/positronic/vocabulary:/positronic/evals:/opt/molmobot
+
+# The server's environment, rebuilt for MolmoBot: Python 3.11, its torch, and the openpi client the router imports.
+# `uv pip` names its python: no VIRTUAL_ENV may pick another environment.
+WORKDIR /positronic
+RUN rm -rf /positronic/.venv
+COPY pyproject.toml uv.lock ./
+COPY client/pyproject.toml client/
+COPY wire/pyproject.toml wire/
+COPY model_server/pyproject.toml model_server/
+COPY vocabulary/pyproject.toml vocabulary/
+COPY evals/pyproject.toml evals/
+RUN uv-positronic sync --locked --python 3.11 --managed-python --extra molmoact2 --extra openpi --no-dev \
+      --no-install-workspace && uv-positronic cache clean
+RUN uv-positronic export --frozen --extra molmoact2 --extra openpi --no-dev --no-hashes --no-emit-workspace \
+  | grep -v '^rich==' > /tmp/constraints.txt \
+ && uv-positronic pip install --python /positronic/.venv/bin/python --constraint /tmp/constraints.txt \
+      --extra-index-url https://download.pytorch.org/whl/cu128 --index-strategy unsafe-best-match \
+      fiddle==0.3.0 omegaconf==2.3.0 cached-path==1.8.10 einops-exts==0.0.4 torchmetrics==1.9.0 \
+      datasets==4.1.1 decord==0.6.0 av rich absl-py cached_property imageio \
+ && rm /tmp/constraints.txt && uv-positronic cache clean
+
+COPY README.md LICENSE ./
+COPY client/README.md client/
+COPY wire/README.md wire/
+COPY model_server/README.md model_server/
+COPY vocabulary/README.md vocabulary/
+COPY evals/README.md evals/
+COPY positronic/__init__.py positronic/
+COPY pimm/__init__.py pimm/
+COPY client/platform_client/py.typed client/platform_client/
+COPY wire/positronic_wire/py.typed wire/positronic_wire/
+COPY model_server/positronic_model_server/py.typed model_server/positronic_model_server/
+COPY vocabulary/eval_vocabulary/py.typed vocabulary/eval_vocabulary/
+COPY evals/positronic_evals/py.typed evals/positronic_evals/
+RUN uv-positronic sync --locked --python 3.11 --managed-python --extra molmoact2 --extra openpi --no-dev --inexact \
+ && uv-positronic cache clean
+
+ARG MOLMOBOT_COMMIT
+ADD --keep-git-dir=false https://github.com/allenai/MolmoBot.git#${MOLMOBOT_COMMIT} /tmp/molmobot
+RUN mkdir -p /opt/molmobot && mv /tmp/molmobot/MolmoBot/olmo /tmp/molmobot/MolmoBot/LICENSE /opt/molmobot/ \
+ && rm -rf /tmp/molmobot
+
+COPY --link . /positronic
+
+# Each environment imports what it serves with: BFL's the FLUX policy, the server's MolmoBot's olmo code and the
+# router. A venv that took another's packages (as router-v1's did) fails the build here.
+RUN /opt/flux-action/.venv/bin/python -P -c "import flux_action.serving.robolab, flux_action.policy" \
+ && /positronic/.venv/bin/python -c "import fiddle, omegaconf, datasets, olmo, positronic.vendors.router.server"
+
+COPY --link --from=molmobot /opt/molmobot-droid /opt/molmobot-droid
+COPY --link --from=molmobot /opt/hf/hub /opt/hf-home/hub
+COPY --link --from=molmobot /opt/resnet18 /opt/resnet18
+
+# A fetch the build did not make fails at once on the denied network.
+ENV HF_HUB_OFFLINE=1 \
+    TRANSFORMERS_OFFLINE=1 \
+    UV_OFFLINE=1 \
+    UV_NO_SYNC=1
+
+ARG COMMAND
+ENV ROUTER_COMMAND=${COMMAND}
+
+EXPOSE 8000
+
+ENTRYPOINT ["/bin/sh", "-c", \
+  "exec /positronic/.venv/bin/python -m positronic.vendors.router.server \"$ROUTER_COMMAND\" \"$@\"", "--"]
+
+LABEL org.opencontainers.image.title="molmobot-flux" \
+    org.opencontainers.image.description="MolmoBot-DROID for MolmoSpaces, FLUX 3 Action DROID (gd-fp8r) elsewhere. The FLUX weights are under the FLUX Kommunity License v1.0, non-commercial use only: see /opt/flux3_action/NOTICE." \
+    org.opencontainers.image.licenses="LicenseRef-FLUX-Kommunity-1.0 AND Apache-2.0"

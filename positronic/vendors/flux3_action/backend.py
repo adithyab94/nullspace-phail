@@ -48,6 +48,9 @@ def main(argv: list[str] | None = None) -> None:
         # 8.9 GB free at that moment. Clearing the flag leaves the encoder where it is: it runs on the CPU (its
         # inputs follow its weights), and the policy moves the context to the GPU and caches it per caption.
         policy._offload_text_encoder = False
+        # A CPU without bfloat16 units runs float32 3.5x faster: a new caption takes about 2 s, not 6 s, on 14
+        # cores. The encoder still returns its context in bfloat16, and it differs from the bfloat16 one by <1%.
+        policy.text_encoder.model.float()
         # The load and the warm-up leave cached blocks that another process on this GPU could use.
         torch.cuda.empty_cache()
     else:

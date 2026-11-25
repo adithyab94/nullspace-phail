@@ -907,3 +907,11 @@ The next candidate: MolmoBot for MolmoSpaces, FLUX 3 Action (gd-fp8r) for everyt
 
 Licence: on 25 Nov the user confirmed that Black Forest Labs is OK with our FLUX 3 Action entry. Build of the FLUX
 router started (MolmoBot for MolmoSpaces, FLUX gd-fp8r for everything else, text encoder on the CPU).
+
+FLUX text encoder on the CPU, measured in the FLUX image with 14 cores of this laptop (i7-12800HX, no bf16 units):
+load 7.6 s; a new caption takes 5.3 to 7.4 s in bfloat16 and 1.8 to 2.1 s in float32. The float32 context differs
+from the bfloat16 one by 0.9% (relative norm). `compile_model` is false in the gd-fp8r config, so no CPU compile.
+The backend casts the encoder to float32 (about 18 GB of host memory; the container has 150 GiB). A caption is
+encoded once and cached, so each new task instruction costs about 2 s of sim time on its first call.
+`docker/Dockerfile.serve-molmobot-flux` builds on the FLUX v1 image (`sha256:d0f73914…`) and goes to the private
+repository `adibrao/nullspace-flux`.

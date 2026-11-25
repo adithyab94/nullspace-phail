@@ -1,0 +1,261 @@
+{
+  "artifact_location": "s3://pp-artifacts/users/39a56be9e0ffe77e/submissions/2b582ff4ac3db8e/",
+  "attempt_location": null,
+  "episode_locations": [
+    "s3://pp-artifacts/users/39a56be9e0ffe77e/submissions/2b582ff4ac3db8e/attempts/1/episodes/000000000000/000000000000/",
+    "s3://pp-artifacts/users/39a56be9e0ffe77e/submissions/2b582ff4ac3db8e/attempts/2/episodes/000000000000/000000000000/",
+    "s3://pp-artifacts/users/39a56be9e0ffe77e/submissions/2b582ff4ac3db8e/attempts/3/episodes/000000000000/000000000000/",
+    "s3://pp-artifacts/users/39a56be9e0ffe77e/submissions/2b582ff4ac3db8e/attempts/4/episodes/000000000000/000000000000/",
+    "s3://pp-artifacts/users/39a56be9e0ffe77e/submissions/2b582ff4ac3db8e/attempts/5/episodes/000000000000/000000000000/",
+    "s3://pp-artifacts/users/39a56be9e0ffe77e/submissions/2b582ff4ac3db8e/attempts/6/episodes/000000000000/000000000000/",
+    "s3://pp-artifacts/users/39a56be9e0ffe77e/submissions/2b582ff4ac3db8e/attempts/7/episodes/000000000000/000000000000/",
+    "s3://pp-artifacts/users/39a56be9e0ffe77e/submissions/2b582ff4ac3db8e/attempts/8/episodes/000000000000/000000000000/",
+    "s3://pp-artifacts/users/39a56be9e0ffe77e/submissions/2b582ff4ac3db8e/attempts/9/episodes/000000000000/000000000000/",
+    "s3://pp-artifacts/users/39a56be9e0ffe77e/submissions/2b582ff4ac3db8e/attempts/10/episodes/000000000000/000000000000/",
+    "s3://pp-artifacts/users/39a56be9e0ffe77e/submissions/2b582ff4ac3db8e/attempts/11/episodes/000000000000/000000000000/",
+    "s3://pp-artifacts/users/39a56be9e0ffe77e/submissions/2b582ff4ac3db8e/attempts/12/episodes/000000000000/000000000000/",
+    "s3://pp-artifacts/users/39a56be9e0ffe77e/submissions/2b582ff4ac3db8e/attempts/13/episodes/000000000000/000000000000/",
+    "s3://pp-artifacts/users/39a56be9e0ffe77e/submissions/2b582ff4ac3db8e/attempts/14/episodes/000000000000/000000000000/",
+    "s3://pp-artifacts/users/39a56be9e0ffe77e/submissions/2b582ff4ac3db8e/attempts/15/episodes/000000000000/000000000001/",
+    "s3://pp-artifacts/users/39a56be9e0ffe77e/submissions/2b582ff4ac3db8e/attempts/16/episodes/000000000000/000000000001/",
+    "s3://pp-artifacts/users/39a56be9e0ffe77e/submissions/2b582ff4ac3db8e/attempts/17/episodes/000000000000/000000000001/",
+    "s3://pp-artifacts/users/39a56be9e0ffe77e/submissions/2b582ff4ac3db8e/attempts/18/episodes/000000000000/000000000001/",
+    "s3://pp-artifacts/users/39a56be9e0ffe77e/submissions/2b582ff4ac3db8e/attempts/19/episodes/000000000000/000000000001/",
+    "s3://pp-artifacts/users/39a56be9e0ffe77e/submissions/2b582ff4ac3db8e/attempts/20/episodes/000000000000/000000000001/"
+  ],
+  "error": null,
+  "reason_code": null,
+  "run_id": "6632183b2b4e98f8",
+  "scores": {
+    "episodes": 20,
+    "per_task": {
+      "molmospaces-bench-v2/procthor-10k/FrankaPickDroidMiniBench/FrankaPickDroidMiniBench_json_benchmark_20251231/0": {
+        "mean_subtask_score": null,
+        "success_rate": 1.0,
+        "successes": 1,
+        "trials": 1
+      },
+      "molmospaces-bench-v2/procthor-10k/FrankaPickDroidMiniBench/FrankaPickDroidMiniBench_json_benchmark_20251231/1": {
+        "mean_subtask_score": null,
+        "success_rate": 1.0,
+        "successes": 1,
+        "trials": 1
+      },
+      "molmospaces-bench-v2/procthor-10k/FrankaPickDroidMiniBench/FrankaPickDroidMiniBench_json_benchmark_20251231/10": {
+        "mean_subtask_score": null,
+        "success_rate": 1.0,
+        "successes": 1,
+        "trials": 1
+      },
+      "molmospaces-bench-v2/procthor-10k/FrankaPickDroidMiniBench/FrankaPickDroidMiniBench_json_benchmark_20251231/11": {
+        "mean_subtask_score": null,
+        "success_rate": 1.0,
+        "successes": 1,
+        "trials": 1
+      },
+      "molmospaces-bench-v2/procthor-10k/FrankaPickDroidMiniBench/FrankaPickDroidMiniBench_json_benchmark_20251231/12": {
+        "mean_subtask_score": null,
+        "success_rate": 1.0,
+        "successes": 1,
+        "trials": 1
+      },
+      "molmospaces-bench-v2/procthor-10k/FrankaPickDroidMiniBench/FrankaPickDroidMiniBench_json_benchmark_20251231/13": {
+        "mean_subtask_score": null,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "molmospaces-bench-v2/procthor-10k/FrankaPickDroidMiniBench/FrankaPickDroidMiniBench_json_benchmark_20251231/14": {
+        "mean_subtask_score": null,
+        "success_rate": 1.0,
+        "successes": 1,
+        "trials": 1
+      },
+      "molmospaces-bench-v2/procthor-10k/FrankaPickDroidMiniBench/FrankaPickDroidMiniBench_json_benchmark_20251231/15": {
+        "mean_subtask_score": null,
+        "success_rate": 1.0,
+        "successes": 1,
+        "trials": 1
+      },
+      "molmospaces-bench-v2/procthor-10k/FrankaPickDroidMiniBench/FrankaPickDroidMiniBench_json_benchmark_20251231/16": {
+        "mean_subtask_score": null,
+        "success_rate": 1.0,
+        "successes": 1,
+        "trials": 1
+      },
+      "molmospaces-bench-v2/procthor-10k/FrankaPickDroidMiniBench/FrankaPickDroidMiniBench_json_benchmark_20251231/17": {
+        "mean_subtask_score": null,
+        "success_rate": 1.0,
+        "successes": 1,
+        "trials": 1
+      },
+      "molmospaces-bench-v2/procthor-10k/FrankaPickDroidMiniBench/FrankaPickDroidMiniBench_json_benchmark_20251231/18": {
+        "mean_subtask_score": null,
+        "success_rate": 1.0,
+        "successes": 1,
+        "trials": 1
+      },
+      "molmospaces-bench-v2/procthor-10k/FrankaPickDroidMiniBench/FrankaPickDroidMiniBench_json_benchmark_20251231/19": {
+        "mean_subtask_score": null,
+        "success_rate": 1.0,
+        "successes": 1,
+        "trials": 1
+      },
+      "molmospaces-bench-v2/procthor-10k/FrankaPickDroidMiniBench/FrankaPickDroidMiniBench_json_benchmark_20251231/2": {
+        "mean_subtask_score": null,
+        "success_rate": 1.0,
+        "successes": 1,
+        "trials": 1
+      },
+      "molmospaces-bench-v2/procthor-10k/FrankaPickDroidMiniBench/FrankaPickDroidMiniBench_json_benchmark_20251231/20": {
+        "mean_subtask_score": null,
+        "success_rate": 1.0,
+        "successes": 1,
+        "trials": 1
+      },
+      "molmospaces-bench-v2/procthor-10k/FrankaPickDroidMiniBench/FrankaPickDroidMiniBench_json_benchmark_20251231/3": {
+        "mean_subtask_score": null,
+        "success_rate": 1.0,
+        "successes": 1,
+        "trials": 1
+      },
+      "molmospaces-bench-v2/procthor-10k/FrankaPickDroidMiniBench/FrankaPickDroidMiniBench_json_benchmark_20251231/4": {
+        "mean_subtask_score": null,
+        "success_rate": 1.0,
+        "successes": 1,
+        "trials": 1
+      },
+      "molmospaces-bench-v2/procthor-10k/FrankaPickDroidMiniBench/FrankaPickDroidMiniBench_json_benchmark_20251231/5": {
+        "mean_subtask_score": null,
+        "success_rate": 1.0,
+        "successes": 1,
+        "trials": 1
+      },
+      "molmospaces-bench-v2/procthor-10k/FrankaPickDroidMiniBench/FrankaPickDroidMiniBench_json_benchmark_20251231/7": {
+        "mean_subtask_score": null,
+        "success_rate": 1.0,
+        "successes": 1,
+        "trials": 1
+      },
+      "molmospaces-bench-v2/procthor-10k/FrankaPickDroidMiniBench/FrankaPickDroidMiniBench_json_benchmark_20251231/8": {
+        "mean_subtask_score": null,
+        "success_rate": 1.0,
+        "successes": 1,
+        "trials": 1
+      },
+      "molmospaces-bench-v2/procthor-10k/FrankaPickDroidMiniBench/FrankaPickDroidMiniBench_json_benchmark_20251231/9": {
+        "mean_subtask_score": null,
+        "success_rate": 1.0,
+        "successes": 1,
+        "trials": 1
+      }
+    },
+    "primary": 0.95,
+    "sim_time": [
+      {
+        "limit_s": 21.0,
+        "sim_s": 5.214,
+        "task": "molmospaces-bench-v2/procthor-10k/FrankaPickDroidMiniBench/FrankaPickDroidMiniBench_json_benchmark_20251231/0"
+      },
+      {
+        "limit_s": 21.0,
+        "sim_s": 8.448,
+        "task": "molmospaces-bench-v2/procthor-10k/FrankaPickDroidMiniBench/FrankaPickDroidMiniBench_json_benchmark_20251231/1"
+      },
+      {
+        "limit_s": 21.0,
+        "sim_s": 8.118,
+        "task": "molmospaces-bench-v2/procthor-10k/FrankaPickDroidMiniBench/FrankaPickDroidMiniBench_json_benchmark_20251231/2"
+      },
+      {
+        "limit_s": 21.0,
+        "sim_s": 5.874,
+        "task": "molmospaces-bench-v2/procthor-10k/FrankaPickDroidMiniBench/FrankaPickDroidMiniBench_json_benchmark_20251231/3"
+      },
+      {
+        "limit_s": 21.0,
+        "sim_s": 10.164,
+        "task": "molmospaces-bench-v2/procthor-10k/FrankaPickDroidMiniBench/FrankaPickDroidMiniBench_json_benchmark_20251231/4"
+      },
+      {
+        "limit_s": 21.0,
+        "sim_s": 5.478,
+        "task": "molmospaces-bench-v2/procthor-10k/FrankaPickDroidMiniBench/FrankaPickDroidMiniBench_json_benchmark_20251231/5"
+      },
+      {
+        "limit_s": 21.0,
+        "sim_s": 7.854,
+        "task": "molmospaces-bench-v2/procthor-10k/FrankaPickDroidMiniBench/FrankaPickDroidMiniBench_json_benchmark_20251231/7"
+      },
+      {
+        "limit_s": 21.0,
+        "sim_s": 3.168,
+        "task": "molmospaces-bench-v2/procthor-10k/FrankaPickDroidMiniBench/FrankaPickDroidMiniBench_json_benchmark_20251231/8"
+      },
+      {
+        "limit_s": 21.0,
+        "sim_s": 4.752,
+        "task": "molmospaces-bench-v2/procthor-10k/FrankaPickDroidMiniBench/FrankaPickDroidMiniBench_json_benchmark_20251231/9"
+      },
+      {
+        "limit_s": 21.0,
+        "sim_s": 6.666,
+        "task": "molmospaces-bench-v2/procthor-10k/FrankaPickDroidMiniBench/FrankaPickDroidMiniBench_json_benchmark_20251231/10"
+      },
+      {
+        "limit_s": 21.0,
+        "sim_s": 3.894,
+        "task": "molmospaces-bench-v2/procthor-10k/FrankaPickDroidMiniBench/FrankaPickDroidMiniBench_json_benchmark_20251231/11"
+      },
+      {
+        "limit_s": 21.0,
+        "sim_s": 2.64,
+        "task": "molmospaces-bench-v2/procthor-10k/FrankaPickDroidMiniBench/FrankaPickDroidMiniBench_json_benchmark_20251231/12"
+      },
+      {
+        "limit_s": 21.0,
+        "sim_s": 19.998,
+        "task": "molmospaces-bench-v2/procthor-10k/FrankaPickDroidMiniBench/FrankaPickDroidMiniBench_json_benchmark_20251231/13"
+      },
+      {
+        "limit_s": 21.0,
+        "sim_s": 4.554,
+        "task": "molmospaces-bench-v2/procthor-10k/FrankaPickDroidMiniBench/FrankaPickDroidMiniBench_json_benchmark_20251231/14"
+      },
+      {
+        "limit_s": 21.0,
+        "sim_s": 4.092,
+        "task": "molmospaces-bench-v2/procthor-10k/FrankaPickDroidMiniBench/FrankaPickDroidMiniBench_json_benchmark_20251231/15"
+      },
+      {
+        "limit_s": 21.0,
+        "sim_s": 5.94,
+        "task": "molmospaces-bench-v2/procthor-10k/FrankaPickDroidMiniBench/FrankaPickDroidMiniBench_json_benchmark_20251231/16"
+      },
+      {
+        "limit_s": 21.0,
+        "sim_s": 4.686,
+        "task": "molmospaces-bench-v2/procthor-10k/FrankaPickDroidMiniBench/FrankaPickDroidMiniBench_json_benchmark_20251231/17"
+      },
+      {
+        "limit_s": 21.0,
+        "sim_s": 3.432,
+        "task": "molmospaces-bench-v2/procthor-10k/FrankaPickDroidMiniBench/FrankaPickDroidMiniBench_json_benchmark_20251231/18"
+      },
+      {
+        "limit_s": 21.0,
+        "sim_s": 3.498,
+        "task": "molmospaces-bench-v2/procthor-10k/FrankaPickDroidMiniBench/FrankaPickDroidMiniBench_json_benchmark_20251231/19"
+      },
+      {
+        "limit_s": 21.0,
+        "sim_s": 7.986,
+        "task": "molmospaces-bench-v2/procthor-10k/FrankaPickDroidMiniBench/FrankaPickDroidMiniBench_json_benchmark_20251231/20"
+      }
+    ],
+    "success_rate": 0.95,
+    "unscored": 0
+  },
+  "started_at": "2026-11-25T09:39:28.534519Z",
+  "state": "succeeded"
+}

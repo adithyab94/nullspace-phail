@@ -835,3 +835,11 @@ RubiksCubeAndBanana, StackYellowOnRed.
 
 Not yet seen on the platform: the MolmoBot route under the router (15 Hz instead of fps17.5), and both models
 answering at once. `molmo.franka_pick_mini` (at most 0.3 credits, about 20 min) checks the first.
+
+Private `molmo.franka_pick_mini` on router-v2 (`2b582ff4ac3db8e`), 09:39 to 09:42 UTC: **0.95** (19 of 20). All 20
+sessions logged `descriptor 'remote.molmo_spaces.droid', route molmobot`, no errors. The bar was 0.45: MolmoBot
+alone picked 77 of 116 (0.66) in the 24 Nov stage-2 run, less two standard deviations of 20 episodes.
+
+The user approved: pick-mini first, then the daily slot if it looked normal. Stage-2 submission
+`7bcacaef9ef0a41e` (router-v2, `sha256:ad6866b4...6f90`), 25 Nov about 09:45 UTC. It is now the final entry unless a
+later one replaces it. Expected Total about (0.60 + 0.46) / 2 = 0.53, against 0.443 for `285c75f553ec3110`.

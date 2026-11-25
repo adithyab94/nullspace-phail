@@ -1,0 +1,9 @@
+submission 2b582ff4ac3db8e finished
+  resolved: None
+  replay: None
+  report: None
+  outcome: None
+  scores: {'primary': 0.95}
+  artifacts: {'result': 'https://storage.eu-north1.nebius.cloud/pp-artifacts/users/39a56be9e0ffe77e/submissions/2b582ff4ac3db8e/result.json?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=NAKIA0EOFA3GTCD453SX%2F20261125%2Feu-north1%2Fs3%2Faws4_request&X-Amz-Date=20261125T094207Z&X-Amz-Expires=900&X-Amz-SignedHeaders=host&X-Amz-Signature=4d285bddbddf619d81a8f7373edb902d08c2e778f85662d84df4b663e56cdb9e', 'diagnostics': None, 'policy_log': 'https://storage.eu-north1.nebius.cloud/pp-artifacts/users/39a56be9e0ffe77e/submissions/2b582ff4ac3db8e/policy.log?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=NAKIA0EOFA3GTCD453SX%2F20261125%2Feu-north1%2Fs3%2Faws4_request&X-Amz-Date=20261125T094207Z&X-Amz-Expires=900&X-Amz-SignedHeaders=host&X-Amz-Signature=a742cea7debb6b408ee6d31cd9eccff4614eb623d2d48691e44904dcdf66dc3d'}
+  episodes: {'total': 20, 'done': 20, 'outstanding': 0}
+  runs: [{'run_tag': '6632183b2b4e98f8', 'started_at': '2026-11-25T09:39:28.534519Z', 'ended_at': '2026-11-25T09:42:06.610086Z', 'episodes': {'total': 20, 'done': 20, 'outstanding': 0}}]

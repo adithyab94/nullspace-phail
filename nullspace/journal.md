@@ -1014,3 +1014,18 @@ Findings:
   unseen tasks of the final re-run, so it is not done.
 - The lab parts' artifacts sit in child submissions (`7a4d25049aca31c4`, `237d62a98b67f5aa`), which the API
   answers with not_found, so their per-episode files could not be fetched. The replay URL is in `status.json`.
+
+### 26 Nov: repository private; FLUX v1 submitted to the v5 set (`67833e2395912056`)
+
+Docker Hub repository `adibrao/nullspace-flux` set to Private by the user; read-only token in
+`~/.config/positronic/registry-password` (600). Checked: anonymous manifest pull 401, with the token 200.
+
+Submission: FLUX on every task, to measure FLUX on the MolmoSpaces lab tasks (MolmoBot 0.145). Rebuilding the
+router image with `ROUTER_COMMAND=flux_only` was rejected: BFL's server answers one call at a time on its event loop,
+and with the text encoder on the CPU each new instruction (most MolmoSpaces episodes) blocks every session for about
+2 s, so holds grow and a 15 s call becomes possible. FLUX v1 (`sha256:d0f73914…`) keeps the encoder on the GPU and ran
+the whole old stage-2 set on 16 Nov with no failure, so it went instead:
+`--policy-image=docker.io/adibrao/nullspace-flux@sha256:d0f73914... --eval=competition.sim_stage_2_v5
+--registry-username=adibrao --registry-password-file=...`. MolmoBot's v5 numbers come from `1b2438081ce2c3a8`, so the
+router's score can be computed from both runs. Note for the router: the same encoder stall applies to its RoboLab
+sessions; fine on subset_12 (hold_max 2.1 s) but worth watching on full runs.

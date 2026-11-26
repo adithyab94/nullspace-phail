@@ -8,9 +8,81 @@ Usage
 """
 
 import argparse
+import asyncio
+import time
+import traceback
+from concurrent.futures import ThreadPoolExecutor
+from typing import Any
 
 import torch
-from flux_action.serving import robolab
+import websockets
+import websockets.asyncio.server
+from flux_action.serving import protocol, robolab
+
+
+async def _handle(websocket, adapter: robolab.RoboLabPolicy, metadata: dict[str, Any], prepare) -> None:
+    """BFL's `robolab._handle`, with each new caption encoded off the event loop.
+
+    BFL's handler runs each call on the event loop, so a session's call holds up every other session's. With the text
+    encoder on the CPU, a new caption takes about 2 s. Here a new caption is encoded on its own thread first, while the
+    event loop keeps serving the other sessions; the call then finds its context in the policy's cache.
+    """
+    packer = protocol.Packer()
+    await websocket.send(packer.pack(metadata))
+    prev_total = None
+    while True:
+        try:
+            started = time.monotonic()
+            obs = protocol.unpackb(await websocket.recv())
+            infer_started = time.monotonic()
+            await prepare(str(obs.get('prompt', '') or ''))
+            response = adapter.infer(obs)
+            response['server_timing'] = {'infer_ms': (time.monotonic() - infer_started) * 1000}
+            if prev_total is not None:
+                response['server_timing']['prev_total_ms'] = prev_total * 1000
+            await websocket.send(packer.pack(response))
+            prev_total = time.monotonic() - started
+        except websockets.ConnectionClosed:
+            break
+        except Exception:
+            await websocket.send(traceback.format_exc())
+            await websocket.close(
+                code=robolab.INTERNAL_ERROR, reason='Internal server error. Traceback included in previous frame.'
+            )
+            raise
+
+
+def serve_concurrent(adapter: robolab.RoboLabPolicy, *, host: str, port: int, metadata: dict[str, Any]) -> None:
+    """`robolab.serve`, with new captions encoded on a thread of their own.
+
+    The policy calls stay on the event loop's thread, the one that warmed the policy up, as in BFL's server: the
+    compiled DiT's CUDA graphs belong to the thread that captured them, and the calls never overlap.
+    """
+    policy = adapter.policy
+    encoder_pool = ThreadPoolExecutor(1, thread_name_prefix='flux-caption')
+
+    def encode(caption: str) -> None:
+        # Grad mode is per thread: the policy's own calls run under no_grad, and so must this one.
+        with torch.no_grad():
+            policy._context(caption, policy.device)
+
+    # Captions this server has encoded. A call with one of them skips the encoder's queue, so it never waits behind
+    # another session's new caption. Should the policy's bounded cache drop one, the call encodes it again itself.
+    encoded: set[str] = set()
+
+    async def prepare(caption: str) -> None:
+        if caption not in encoded:
+            await asyncio.get_running_loop().run_in_executor(encoder_pool, encode, caption)
+            encoded.add(caption)
+
+    async def main() -> None:
+        async def handler(websocket):
+            await _handle(websocket, adapter, metadata, prepare)
+
+        async with websockets.asyncio.server.serve(handler, host, port, compression=None, max_size=None) as server:
+            await server.serve_forever()
+
+    asyncio.run(main())
 
 
 def main(argv: list[str] | None = None) -> None:
@@ -62,7 +134,11 @@ def main(argv: list[str] | None = None) -> None:
         'serving_setup': policy.serving_setup,
     }
     # The bind comes after the warm-up, because an open port tells `server.py` that the model can serve.
-    robolab.serve(robolab.RoboLabPolicy(policy), host=args.host, port=args.port, metadata=metadata)
+    adapter = robolab.RoboLabPolicy(policy)
+    if args.cpu_text_encoder:
+        serve_concurrent(adapter, host=args.host, port=args.port, metadata=metadata)
+    else:
+        robolab.serve(adapter, host=args.host, port=args.port, metadata=metadata)
 
 
 if __name__ == '__main__':

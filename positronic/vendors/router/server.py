@@ -24,6 +24,7 @@ from positronic.vendors.molmobot.server import molmobot_model
 from positronic.vendors.openpi import codecs as openpi_codecs
 from positronic.vendors.openpi import ensure_paligemma_tokenizer
 from positronic.vendors.openpi.server import openpi_model
+from positronic.vendors.router.instructions import GENERATED_INSTRUCTION
 from positronic.vendors.router.model import Route, RoutedModel
 
 MOLMO_SPACES = 'remote.molmo_spaces.'
@@ -69,11 +70,20 @@ def routed_model(molmobot, pi05, molmobot_codec, pi05_codec, pi05_skip_steps: in
     molmobot_codec=molmobot_codecs.droid,
     flux_skip_steps=LEAD_STEPS,
     molmobot_prefix=MOLMO_SPACES,
+    molmobot_instruction=None,
 )
 def routed_flux_model(
-    flux: cfn.Config, molmobot: cfn.Config, flux_codec, molmobot_codec, flux_skip_steps: int, molmobot_prefix: str
+    flux: cfn.Config,
+    molmobot: cfn.Config,
+    flux_codec,
+    molmobot_codec,
+    flux_skip_steps: int,
+    molmobot_prefix: str,
+    molmobot_instruction: str | None,
 ):
     """MolmoBot for sessions whose descriptor starts with ``molmobot_prefix``; FLUX 3 Action for all others.
+
+    With ``molmobot_instruction``, MolmoBot takes only those of its sessions whose instruction matches it in full.
 
     FLUX loads first: its load and warm-up peak above what it holds once serving, and its backend frees the rest
     before MolmoBot takes its share of the GPU. Each FLUX answer drops the ``flux_skip_steps`` that the client
@@ -92,6 +102,7 @@ def routed_flux_model(
         ],
         prefixes={molmobot_prefix: 'molmobot'},
         default='flux',
+        instructions=None if molmobot_instruction is None else {molmobot_prefix: molmobot_instruction},
     )
 
 
@@ -115,6 +126,10 @@ flux_pipeline = pipeline.override(horizon_sec=None)
 COMMANDS = {
     **{k: serve.override(model=routed_model, pipeline=pipeline) for k in ('', 'serve', 'molmobot_pi05')},
     'molmobot_flux': serve.override(model=routed_flux_model, pipeline=flux_pipeline),
+    # MolmoBot for MolmoSpaces' generated tasks only; its lab tasks go to FLUX with RoboLab and the real robot.
+    'molmobot_flux_lab': serve.override(
+        model=routed_flux_model.override(molmobot_instruction=GENERATED_INSTRUCTION), pipeline=flux_pipeline
+    ),
     # Every session to one route: checks that the router changes nothing for that model.
     'pi05_only': serve.override(model=routed_model.override(molmobot_prefix='\0never'), pipeline=pipeline),
     'flux_only': serve.override(model=routed_flux_model.override(molmobot_prefix='\0never'), pipeline=flux_pipeline),
@@ -122,7 +137,7 @@ COMMANDS = {
 
 
 # These commands run no pi0.5, and their image carries no openpi data to fetch the tokenizer into.
-FLUX_COMMANDS = ('molmobot_flux', 'flux_only')
+FLUX_COMMANDS = ('molmobot_flux', 'molmobot_flux_lab', 'flux_only')
 
 
 if __name__ == '__main__':

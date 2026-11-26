@@ -2,6 +2,7 @@ import pytest
 
 from positronic import keys
 from positronic.offboard.spec import Model
+from positronic.vendors.router.instructions import GENERATED_INSTRUCTION
 from positronic.vendors.router.model import Route, RoutedModel
 
 
@@ -109,3 +110,56 @@ def test_unknown_route_is_refused(models):
     molmo, _ = models
     with pytest.raises(ValueError, match='Unknown route'):
         RoutedModel([Route('molmobot', molmo, _FakeCodec('m'))], prefixes={}, default='pi05')
+
+
+@pytest.fixture
+def lab_router(models):
+    molmo, pi = models
+    return RoutedModel(
+        [Route('molmobot', molmo, _FakeCodec('molmobot')), Route('pi05', pi, _FakeCodec('pi05'), skip_steps=4)],
+        prefixes={'remote.molmo_spaces.': 'molmobot'},
+        default='pi05',
+        instructions={'remote.molmo_spaces.': GENERATED_INSTRUCTION},
+    )
+
+
+@pytest.mark.parametrize(
+    'task',
+    [
+        'pick up the shaker.',
+        'close the brown wooden desk.',
+        'open the drawer.',
+        'pick up the fork and place it on the bowl.',
+        'Pick up the blue patterned cat and place it next to the gold pump bottle',
+        'Pick up the polished metal shuriken with four blades and place it in or on the blue bowl',
+    ],
+)
+def test_generated_molmospaces_instructions_go_to_molmobot(lab_router, models, task):
+    molmo, pi = models
+    lab_router({keys.DESCRIPTOR: 'remote.molmo_spaces.droid', keys.TASK: task}, session_id='a')
+    assert len(molmo.calls) == 1 and not pi.calls
+
+
+@pytest.mark.parametrize(
+    'task', ['Put the cube in the bowl', 'Close the top drawer', 'flip the cup over', 'pick up the shaker', '', None]
+)
+def test_other_molmospaces_instructions_go_to_the_default(lab_router, models, task):
+    molmo, pi = models
+    obs = {keys.DESCRIPTOR: 'remote.molmo_spaces.droid'} | ({} if task is None else {keys.TASK: task})
+    lab_router(obs, session_id='a')
+    assert len(pi.calls) == 1 and not molmo.calls
+
+
+def test_instruction_patterns_leave_other_descriptors_alone(lab_router, models):
+    molmo, pi = models
+    lab_router({keys.DESCRIPTOR: 'remote.robolab.droid', keys.TASK: 'pick up the shaker.'}, session_id='a')
+    assert len(pi.calls) == 1 and not molmo.calls
+    assert lab_router.meta()['router.instructions'] == {'remote.molmo_spaces.': GENERATED_INSTRUCTION}
+
+
+def test_instruction_pattern_for_an_unrouted_prefix_is_refused(models):
+    molmo, _ = models
+    with pytest.raises(ValueError, match='route nowhere'):
+        RoutedModel(
+            [Route('molmobot', molmo, _FakeCodec('m'))], prefixes={}, default='molmobot', instructions={'x.': '.*'}
+        )

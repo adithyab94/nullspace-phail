@@ -1,4 +1,5 @@
 import logging
+import re
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass
 from functools import partial
@@ -29,13 +30,21 @@ class Route:
 class RoutedModel(Model):
     """Serves each session with one of several models, chosen by the descriptor of its first observation.
 
-    ``prefixes`` maps a descriptor prefix to the route it selects; the first match wins. A session whose descriptor
-    matches none, or that carries none, goes to ``default``. The choice holds for the whole session.
+    ``prefixes`` maps a descriptor prefix to the route it selects; the first match wins. ``instructions`` can narrow a
+    prefix: it maps the prefix to a regular expression that the session's instruction must match in full, or the
+    prefix selects nothing. A session that no prefix selects, or that carries no descriptor, goes to ``default``. The
+    choice holds for the whole session.
 
     The server must have no codec of its own: each route encodes the raw observation with its own codec.
     """
 
-    def __init__(self, routes: Sequence[Route], prefixes: dict[str, str], default: str):
+    def __init__(
+        self,
+        routes: Sequence[Route],
+        prefixes: dict[str, str],
+        default: str,
+        instructions: dict[str, str] | None = None,
+    ):
         self._routes = {r.name: r for r in routes}
         if len(self._routes) != len(routes):
             raise ValueError(f'Route names must be unique: {[r.name for r in routes]}')
@@ -43,22 +52,31 @@ class RoutedModel(Model):
             if name not in self._routes:
                 raise ValueError(f'Unknown route {name!r}; routes are {sorted(self._routes)}')
         self._prefixes = dict(prefixes)
+        unknown = set(instructions or {}) - set(self._prefixes)
+        if unknown:
+            raise ValueError(f'Instruction patterns for prefixes that route nowhere: {sorted(unknown)}')
+        self._instructions = {prefix: re.compile(pattern) for prefix, pattern in (instructions or {}).items()}
         self._default = default
         self._sessions: dict[str, tuple[Route, Callable[[Obs], Any]]] = {}
 
-    def route_for(self, descriptor: str) -> str:
+    def route_for(self, descriptor: str, instruction: str = '') -> str:
         for prefix, name in self._prefixes.items():
-            if descriptor.startswith(prefix):
+            if not descriptor.startswith(prefix):
+                continue
+            pattern = self._instructions.get(prefix)
+            if pattern is None or pattern.fullmatch(instruction):
                 return name
         return self._default
 
     def _session(self, obs: Obs, session_id: str) -> tuple[Route, Callable[[Obs], Any]]:
         if session_id not in self._sessions:
-            descriptor = str(dict(obs).get(keys.DESCRIPTOR) or '')
-            route = self._routes[self.route_for(descriptor)]
+            first = dict(obs)
+            descriptor = str(first.get(keys.DESCRIPTOR) or '')
+            instruction = str(first.get(keys.TASK) or '')
+            route = self._routes[self.route_for(descriptor, instruction)]
             call = partial(self._call_route, route, session_id)
             self._sessions[session_id] = (route, route.codec.wrap(call))
-            logger.info(f'Session {session_id}: descriptor {descriptor!r}, route {route.name}')
+            logger.info(f'Session {session_id}: descriptor {descriptor!r}, route {route.name}, task {instruction!r}')
         return self._sessions[session_id]
 
     @staticmethod
@@ -85,6 +103,7 @@ class RoutedModel(Model):
             **default.codec.meta,
             'router.routes': {name: r.model.meta() for name, r in self._routes.items()},
             'router.prefixes': dict(self._prefixes),
+            'router.instructions': {prefix: p.pattern for prefix, p in self._instructions.items()},
             'router.default': self._default,
         }
 

@@ -1,12 +1,13 @@
 # syntax=docker/dockerfile:1.7
-# A policy image the platform can run: MolmoBot-DROID for MolmoSpaces sessions, FLUX 3 Action DROID (gd-fp8r, three
-# cameras) for every other session (RoboLab, the real robot), in one server. `positronic/vendors/router` says how a
+# A policy image the platform can run: MolmoBot-DROID for MolmoSpaces sessions with a generated instruction, FLUX 3
+# Action DROID (gd-fp8r, three cameras) for every other session (MolmoSpaces lab tasks, RoboLab, the real robot), in
+# one server. `positronic/vendors/router` says how a
 # session is routed.
 #
 # Usage (from the repository root)
 #   docker buildx build --platform linux/amd64 --provenance=false --sbom=false \
-#       -f docker/Dockerfile.serve-molmobot-flux -t docker.io/<you>/<private repo>:molmobot-flux-v1 --push .
-#   docker run --rm --network none docker.io/<you>/<private repo>:molmobot-flux-v1     # the offline pre-flight
+#       -f docker/Dockerfile.serve-molmobot-flux -t docker.io/<you>/<private repo>:molmobot-flux-v2 --push .
+#   docker run --rm --network none docker.io/<you>/<private repo>:molmobot-flux-v2     # the offline pre-flight
 #
 # The base is a built FLUX 3 Action image (`docker/Dockerfile.serve-flux3-action`, `variants/gd-fp8r`): BFL's code and
 # venv in /opt/flux-action, the FLUX weights in /opt/hf-home, the licence and notice in /opt/flux3_action. That image
@@ -21,7 +22,7 @@ ARG MODEL_REVISION=cbe6ec358958d07ddfb20d3aa54e560e9e1b18c9
 ARG TOKENIZER=Qwen/Qwen3-4B-Instruct-2507
 ARG TOKENIZER_REVISION=cdbee75f17c01a7cc42f958dc650907174af0554
 ARG MOLMOBOT_COMMIT=33c0ca77bf6062a23d60ffd4a6859334c4a46d30
-ARG COMMAND=molmobot_flux
+ARG COMMAND=molmobot_flux_lab
 
 # MolmoBot-DROID, as in Dockerfile.serve-molmobot-pi05. Its Qwen tokenizer goes to a cache of its own: the base's
 # HF_HOME holds FLUX's.

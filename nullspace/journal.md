@@ -1029,3 +1029,34 @@ the whole old stage-2 set on 16 Nov with no failure, so it went instead:
 --registry-username=adibrao --registry-password-file=...`. MolmoBot's v5 numbers come from `1b2438081ce2c3a8`, so the
 router's score can be computed from both runs. Note for the router: the same encoder stall applies to its RoboLab
 sessions; fine on subset_12 (hold_max 2.1 s) but worth watching on full runs.
+
+### 26 Nov: FLUX on the v5 set (partial) and router-v3 (`molmobot-flux-v2`)
+
+FLUX v1 on the v5 set (`67833e2395912056`, RoboLab standard still running): molmo.stage_2 **0.140**, molmo.lab_v5
+**0.455**, robolab.lab_v5 **0.473**. Against router-v2 (MolmoBot 0.600 / 0.145, pi0.5 0.400 on RoboLab lab): each
+model wins where its training data comes from. MolmoBot was trained on MolmoSpaces' generated scenes; FLUX on real
+DROID, which the lab copies resemble. On the 319 old-set standard episodes both models ran (loose check), FLUX
+0.33 vs MolmoBot 0.59: FLUX loses on picking sim objects, ties on open/close. Strict check: MolmoBot 0.59 -> 0.60,
+FLUX 0.33 -> 0.14. Holds are not the cause (both emit ~93% of scheduled actions). Note: an all-digit submission id
+must be quoted for the CLI (`--id='"67833e2395912056"'`), or it reads as a number.
+
+No lab-episode data is public: the board's part replays (`rankings.get` -> `part_replays`) and our own replays hold
+only the 50 standard episodes per simulator; the lab parts sit in child submissions the API answers with not_found;
+upstream positronic (e1757067) has no lab task definitions.
+
+Detector: MolmoSpaces' standard instructions come from its benchmark generator's templates
+(`positronic/vendors/router/instructions.py`, `GENERATED_INSTRUCTION`). All 194 distinct standard instructions we
+have match it; none of 61 hand-written RoboLab instructions does. Router command `molmobot_flux_lab`: a MolmoSpaces
+session goes to MolmoBot only when its instruction matches; everything else goes to FLUX. The session log line now
+names the instruction, so the next run shows the lab instructions. Risk: a lab instruction written like a template
+(e.g. "close the top drawer.") stays with MolmoBot, which is no worse than router-v2.
+
+Encoder stall: BFL's server runs each call on its event loop, so a new caption (~2 s on the CPU) held up every
+session. `backend.py` now encodes a new caption on its own thread first under `--cpu-text-encoder`; policy calls stay
+on the loop's thread, which captured the DiT's CUDA graphs. `tests/test_backend.py` (stand-ins for BFL and torch)
+checks that another session's calls stay at the call time during a new caption's encoding.
+
+Image `nullspace-flux:molmobot-flux-v2` = `sha256:431076dff4bffc9575d6a22146e1c13cdb860abc5a02970cf4213474a486584c`.
+Offline pre-flight: `ROUTER_COMMAND=molmobot_flux_lab`, both venvs import, the backend stops at CUDA as expected.
+Projected Total with FLUX's RoboLab standard at ~0.52: MolmoSpaces (0.600*50 + 0.455*55)/105 = 0.524, RoboLab
+(0.52*50 + 0.473*55)/105 = 0.495, Total ~0.51.

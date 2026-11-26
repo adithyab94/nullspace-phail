@@ -53,6 +53,7 @@ nebius profile create           # name phai, federation, tenant-<id>, project-<i
 | `router-v1-molmobot-pi05` | `sha256:752fd9f5a4a1b48ec93a7bb186651c6f1a3525b0bb4d457d75117ccb565d9782` | Broken: crashed at setup (olmo deps in openpi venv). Use router-v2 |
 | `router-v2-molmobot-pi05` | `sha256:ad6866b4f8adfec72a7d312a0a4594d376c820999a065f387d34f9d4dfff6f90` | MolmoBot for MolmoSpaces sessions, pi0.5 DROID jointpos for all others (`positronic/vendors/router`); venv fix |
 | `nullspace-flux:molmobot-flux-v1` | `sha256:f856765492361b88512e911ef86e15053c2ebf3ed4033ec6dd064196f2d4ee03` | MolmoBot for MolmoSpaces, FLUX 3 Action gd-fp8r (CPU float32 text encoder) elsewhere; private repository `docker.io/adibrao/nullspace-flux` |
+| `nullspace-flux:molmobot-flux-v2` | `sha256:431076dff4bffc9575d6a22146e1c13cdb860abc5a02970cf4213474a486584c` | router-v3: MolmoBot for MolmoSpaces sessions with a generated instruction, FLUX gd-fp8r for the rest (MolmoSpaces lab tasks, RoboLab, real robot); new captions encoded off the event loop; private repository |
 | `v8-h16-flow5-nohist-lead6-fps22.5` | `sha256:fce195f3487ba0667953fa075ad7f0b2fac38edf3c3eea44931b321bfcb9dc88` | lead6 at 22.5 commands a second |
 | `v8-h16-flow5-nohist-lead6-fps30` | `sha256:b819d8782bca2d2a6a536770594709dbcb777c2ec14b875dc45d3cc1e219147e` | lead6 at 30 commands a second: twice as fast |
 | `v9-h16-flow5-nohist-lead6-fps16-25` | `sha256:3c8f073b9e551d02df6cb6ca60826e83ea46e2bb72e5d4ce1672a0ddd1d7001b` | lead6 at 16.25 commands a second |

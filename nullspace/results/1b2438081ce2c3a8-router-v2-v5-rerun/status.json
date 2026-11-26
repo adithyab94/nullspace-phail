@@ -1,0 +1,130 @@
+{
+ "status": "finished",
+ "evals": [
+  {
+   "eval": "molmo.stage_2",
+   "status": "finished",
+   "scores": {
+    "primary": 0.6
+   },
+   "artifacts": {
+    "result": "<url>",
+    "diagnostics": null,
+    "policy_log": "<url>"
+   },
+   "episodes": {
+    "total": 50,
+    "done": 50,
+    "outstanding": 0
+   },
+   "runs": [
+    {
+     "run_tag": "2e68955e427b4e8a",
+     "started_at": "2026-11-25T14:42:17.339628Z",
+     "ended_at": "2026-11-25T15:39:50.563632Z",
+     "episodes": {
+      "total": 50,
+      "done": 50,
+      "outstanding": 0
+     }
+    }
+   ]
+  },
+  {
+   "eval": "molmo.lab_v5",
+   "status": "finished",
+   "scores": {
+    "primary": 0.14545454545454545
+   },
+   "artifacts": {
+    "result": "<url>",
+    "diagnostics": null,
+    "policy_log": "<url>"
+   },
+   "episodes": {
+    "total": 55,
+    "done": 55,
+    "outstanding": 0
+   },
+   "runs": [
+    {
+     "run_tag": "1556d722e975576",
+     "started_at": "2026-11-25T14:44:11.182543Z",
+     "ended_at": "2026-11-25T16:43:43.106737Z",
+     "episodes": {
+      "total": 55,
+      "done": 55,
+      "outstanding": 0
+     }
+    }
+   ]
+  },
+  {
+   "eval": "robolab.stage_2",
+   "status": "finished",
+   "scores": {
+    "primary": 0.514866669178009
+   },
+   "artifacts": {
+    "result": "<url>",
+    "diagnostics": null,
+    "policy_log": "<url>"
+   },
+   "episodes": {
+    "total": 50,
+    "done": 50,
+    "outstanding": 0
+   },
+   "runs": [
+    {
+     "run_tag": "6209365182a3e80",
+     "started_at": "2026-11-25T14:21:35.165187Z",
+     "ended_at": "2026-11-25T23:09:33.128824Z",
+     "episodes": {
+      "total": 50,
+      "done": 50,
+      "outstanding": 0
+     }
+    }
+   ]
+  },
+  {
+   "eval": "robolab.lab_v5",
+   "status": "finished",
+   "scores": {
+    "primary": 0.4
+   },
+   "artifacts": {
+    "result": "<url>",
+    "diagnostics": null,
+    "policy_log": "<url>"
+   },
+   "episodes": {
+    "total": 55,
+    "done": 55,
+    "outstanding": 0
+   },
+   "runs": [
+    {
+     "run_tag": "550035a8e4e2d88",
+     "started_at": "2026-11-25T14:14:57.916462Z",
+     "ended_at": "2026-11-26T02:12:31.647637Z",
+     "episodes": {
+      "total": 55,
+      "done": 55,
+      "outstanding": 0
+     }
+    }
+   ]
+  }
+ ],
+ "resolved": null,
+ "id": "1b2438081ce2c3a8",
+ "replay": {
+  "url": "https://app.positronic.ro/v/7d/rRsmoY0KklOUELgb8hdlmQ/",
+  "expires_at": "2026-12-02T15:40:38.480874Z"
+ },
+ "report": null,
+ "outcome": null,
+ "started_at": "2026-11-25T14:14:57.916462Z"
+}

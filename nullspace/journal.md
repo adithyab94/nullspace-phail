@@ -985,3 +985,32 @@ submission: set the repository to Private on Docker Hub, make a read-only person
 `~/.config/positronic/registry-password` (mode 600, never in chat), check that an anonymous pull fails and one with the
 token works, then submit with `--eval=competition.sim_stage_2_v5 --registry-username=adibrao
 --registry-password-file=~/.config/positronic/registry-password`. The user agreed to the submission.
+
+### 26 Nov: router-v2's free re-run on competition.sim_stage_2_v5 (`1b2438081ce2c3a8`)
+
+| Part | Episodes | Model | Score |
+|---|---|---|---|
+| molmo.stage_2 (strict_v1) | 50 | MolmoBot | 0.600 |
+| molmo.lab_v5 | 55 | MolmoBot | **0.145** (8/55) |
+| robolab.stage_2 | 50 | pi0.5 | 0.515 (success 0.28) |
+| robolab.lab_v5 (0/1) | 55 | pi0.5 | 0.400 |
+| **Total** | | | **0.408**, 3rd |
+
+Board `competition.sim_stage_2_v5` on 26 Nov, 02:30 UTC: Chans 0.504, Joki 0.433, Null Space 0.408; baselines pi0.5
+0.392, MolmoAct2 0.341, GR00T 0.297, Galaxea G0.5 0.188. Few teams on it yet.
+
+The board pools the episodes per simulator: MolmoSpaces = (0.600*50 + 0.145*55)/105 = 0.362, RoboLab =
+(0.515*50 + 0.400*55)/105 = 0.455, Total = 0.408, as shown.
+
+Findings:
+- The strict check barely hurts MolmoBot on the standard tasks: 0.600 (old set 0.5875). PickDroidMini 10/10,
+  PickHard 4/10, PickandPlace 12/18, ColorHard 1/4, NextTo 1/3, Open 1/4, Close 3/4.
+- MolmoBot fails the MolmoSpaces lab tasks (copies of the real lab: banana in the basket, flip the cup, drawers).
+  These are 55 of 105 MolmoSpaces episodes, the biggest lever left. Each point there is worth 0.26 on Total.
+  pi0.5 scores 0.40 on the RoboLab copies of the same tasks.
+- The lab tasks keep descriptor `remote.molmo_spaces.droid`. `static.json` marks them with
+  `molmo.suite = droid-sim-v0`, but the policy does not see that. Only the images and the instruction tell them
+  apart. Routing by the instruction text would key on the task set rather than on the robot, and could miss the
+  unseen tasks of the final re-run, so it is not done.
+- The lab parts' artifacts sit in child submissions (`7a4d25049aca31c4`, `237d62a98b67f5aa`), which the API
+  answers with not_found, so their per-episode files could not be fetched. The replay URL is in `status.json`.

@@ -164,3 +164,14 @@ def test_instruction_pattern_for_an_unrouted_prefix_is_refused(models):
         RoutedModel(
             [Route('molmobot', molmo, _FakeCodec('m'))], prefixes={}, default='molmobot', instructions={'x.': '.*'}
         )
+
+
+def test_each_route_is_its_own_inference_lane(router, models):
+    molmo, pi = models
+    assert router.inference_lane({keys.DESCRIPTOR: 'remote.molmo_spaces.droid'}, session_id='a') == 'molmobot'
+    assert router.inference_lane({keys.DESCRIPTOR: 'remote.robolab.droid'}, session_id='b') == 'pi05'
+    # The first observation fixed the route: a later one with another descriptor keeps it, and no model ran.
+    assert router.inference_lane({keys.DESCRIPTOR: 'remote.robolab.droid'}, session_id='a') == 'molmobot'
+    assert molmo.calls == [] and pi.calls == []
+    router({keys.DESCRIPTOR: 'remote.robolab.droid'}, session_id='a')
+    assert len(molmo.calls) == 1 and pi.calls == []

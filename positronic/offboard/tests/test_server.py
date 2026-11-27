@@ -1131,3 +1131,71 @@ class TestKeepalive:
         with pytest.raises(wire.ConnectRefused) as refused:
             _ws_client(host, port).keepalive()
         assert refused.value.refusal is refusal
+
+
+class _LanedModel(Model):
+    """Sleeps ``obs['sleep']`` seconds per call, in the lane ``obs['lane']`` names, and counts calls in flight."""
+
+    def __init__(self):
+        self._guard = threading.Lock()
+        self.running: dict[str, int] = {}
+        self.peak: dict[str, int] = {}
+        self.ended: list[str] = []
+
+    def inference_lane(self, obs, *, session_id: str) -> str:
+        return obs['lane']
+
+    def __call__(self, obs, *, session_id: str):
+        lane = obs['lane']
+        with self._guard:
+            self.running[lane] = self.running.get(lane, 0) + 1
+            self.peak[lane] = max(self.peak.get(lane, 0), self.running[lane])
+        time.sleep(obs['sleep'])
+        with self._guard:
+            self.running[lane] -= 1
+        return [{'a': 1.0}]
+
+    def end_session(self, session_id: str) -> None:
+        self.ended.append(session_id)
+
+
+def _timed_infers(served: Served, calls: list[dict]) -> list[float]:
+    """Run one session per call at once; the seconds each call took, in order."""
+    sessions = [InferenceClient(*served.ws()).new_session() for _ in calls]
+    took = [0.0] * len(calls)
+    start = threading.Barrier(len(calls))
+
+    def run(i: int) -> None:
+        start.wait()
+        began = time.monotonic()
+        sessions[i].infer(calls[i])
+        took[i] = time.monotonic() - began
+
+    threads = [threading.Thread(target=run, args=(i,)) for i in range(len(calls))]
+    for t in threads:
+        t.start()
+    for t in threads:
+        t.join(timeout=10)
+    for s in sessions:
+        s.close()
+    return took
+
+
+def test_a_call_in_one_lane_does_not_wait_for_a_slow_call_in_another(start_server):
+    model = _LanedModel()
+    served = start_server(model, PolicyDeployment(ChunkedSchedule(fps=10)))
+    slow, fast = _timed_infers(served, [{'lane': 'flux', 'sleep': 1.5}, {'lane': 'molmobot', 'sleep': 0.0}])
+    assert slow >= 1.5
+    assert fast < 0.75
+
+
+def test_calls_in_one_lane_run_one_at_a_time(start_server):
+    model = _LanedModel()
+    served = start_server(model, PolicyDeployment(ChunkedSchedule(fps=10)))
+    took = _timed_infers(served, [{'lane': 'flux', 'sleep': 0.4}] * 3)
+    assert model.peak == {'flux': 1}
+    assert max(took) >= 1.2
+    deadline = time.monotonic() + 5
+    while len(model.ended) < 3 and time.monotonic() < deadline:
+        time.sleep(0.01)
+    assert len(model.ended) == 3

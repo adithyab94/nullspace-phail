@@ -36,6 +36,9 @@ class RoutedModel(Model):
     choice holds for the whole session.
 
     The server must have no codec of its own: each route encodes the raw observation with its own codec.
+
+    Each route is its own inference lane: a call to one route never waits for a call to another, while calls to one
+    route still run one at a time. On one container, a long FLUX call no longer holds up MolmoBot's sessions.
     """
 
     def __init__(
@@ -78,6 +81,10 @@ class RoutedModel(Model):
             self._sessions[session_id] = (route, route.codec.wrap(call))
             logger.info(f'Session {session_id}: descriptor {descriptor!r}, route {route.name}, task {instruction!r}')
         return self._sessions[session_id]
+
+    def inference_lane(self, obs: Obs, *, session_id: str) -> str:
+        """The name of the session's route; the first observation chooses it, as ``__call__`` would."""
+        return self._session(obs, session_id)[0].name
 
     @staticmethod
     def _call_route(route: Route, session_id: str, encoded: dict) -> Any:

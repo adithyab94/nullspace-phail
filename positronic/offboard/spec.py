@@ -19,6 +19,15 @@ class Model(ABC):
         """Release one session's state after its calls finish; keep the loaded model available."""
         return None
 
+    def inference_lane(self, obs: Obs, *, session_id: str) -> str:
+        """The lane of the call that ``obs`` starts: the server runs one call per lane at a time.
+
+        Calls in different lanes run at once, so a model that serves sessions from independent backends can name a
+        lane per backend. The server asks on its event loop, before the call, so the answer must be quick. One lane
+        for every call, the default, serves one call at a time.
+        """
+        return ''
+
     def meta(self) -> dict[str, Any]:
         return {}
 

@@ -130,6 +130,11 @@ COMMANDS = {
     'molmobot_flux_lab': serve.override(
         model=routed_flux_model.override(molmobot_instruction=GENERATED_INSTRUCTION), pipeline=flux_pipeline
     ),
+    # A test on MolmoSpaces' pick tasks: objects whose name starts with "s" to MolmoBot, the rest to FLUX, so one run
+    # serves both routes at once, as the v5 set's MolmoSpaces part does.
+    'molmobot_flux_split_test': serve.override(
+        model=routed_flux_model.override(molmobot_instruction=r'(?i:pick up) the s.*'), pipeline=flux_pipeline
+    ),
     # Every session to one route: checks that the router changes nothing for that model.
     'pi05_only': serve.override(model=routed_model.override(molmobot_prefix='\0never'), pipeline=pipeline),
     'flux_only': serve.override(model=routed_flux_model.override(molmobot_prefix='\0never'), pipeline=flux_pipeline),
@@ -137,7 +142,7 @@ COMMANDS = {
 
 
 # These commands run no pi0.5, and their image carries no openpi data to fetch the tokenizer into.
-FLUX_COMMANDS = ('molmobot_flux', 'molmobot_flux_lab', 'flux_only')
+FLUX_COMMANDS = ('molmobot_flux', 'molmobot_flux_lab', 'molmobot_flux_split_test', 'flux_only')
 
 
 if __name__ == '__main__':

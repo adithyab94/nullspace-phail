@@ -104,8 +104,10 @@ class PolicyServer:
         self._active_sessions = 0
         self._last_activity = time.monotonic()
         # Backend calls run in a worker thread, so the event loop keeps servicing other connections, but are
-        # serialized here: sessions may share one backend client, which concurrent calls would corrupt.
-        self._infer_lock = asyncio.Lock()
+        # serialized per lane (``Model.inference_lane``): sessions may share one backend client, which concurrent
+        # calls would corrupt. A model names one lane per independent backend; most have one lane.
+        self._infer_locks: dict[str, asyncio.Lock] = {}
+        self._session_lanes: dict[str, str] = {}
 
         # Set while ``serve`` runs; ``shutdown`` reaches the loop from another thread.
         self._loop: asyncio.AbstractEventLoop | None = None
@@ -157,8 +159,17 @@ class PolicyServer:
         # Python object to import.
         return self._pipeline_cfg.override_data(**params).instantiate()
 
+    def _lane_lock(self, lane: str, session_id: str) -> asyncio.Lock:
+        """The lock of ``lane``, which the session's ``end_session`` takes too."""
+        self._session_lanes[session_id] = lane
+        return self._infer_locks.setdefault(lane, asyncio.Lock())
+
     async def _answer_observations(
-        self, conn: server_wire.ServerConnection, infer: Callable[[Obs], Any], session_id: str
+        self,
+        conn: server_wire.ServerConnection,
+        infer: Callable[[Obs], Any],
+        session_id: str,
+        infer_lane: Callable[[Obs], str],
     ) -> None:
         """Answer observations until the client ends this session or disconnects."""
         while True:
@@ -175,8 +186,9 @@ class PolicyServer:
             try:
                 # Plain acquire, not the keepalive helper: the client is awaiting a ``result`` and would
                 # mis-parse a ``waiting`` message. Its ``infer_timeout`` bounds the wait.
+                lock = self._lane_lock(infer_lane(raw_obs), session_id)
                 with timing.phase(protocol.TIMING_QUEUED):
-                    await self._infer_lock.acquire()
+                    await lock.acquire()
                 try:
                     with timing.phase(protocol.TIMING_INFER):
                         work = asyncio.create_task(asyncio.to_thread(timing.infer, infer, raw_obs))
@@ -187,7 +199,7 @@ class PolicyServer:
                             await work
                             raise
                 finally:
-                    self._infer_lock.release()
+                    lock.release()
                 answer = serialise({protocol.RESULT: actions, protocol.TIMING: timing.report()})
                 await conn.send(answer)
             except wire.PeerDisconnected:
@@ -227,9 +239,13 @@ class PolicyServer:
                         protocol.SESSION_ID: session_id,
                     })
                 )
-                await self._answer_observations(conn, infer, session_id)
+                # A model that does not derive from ``Model`` has one lane.
+                lane_of = getattr(model, 'inference_lane', None)
+                infer_lane = partial(lane_of, session_id=session_id) if lane_of else (lambda obs: '')
+                await self._answer_observations(conn, infer, session_id, infer_lane)
             finally:
-                async with self._infer_lock:
+                lane = self._session_lanes.pop(session_id, '')
+                async with self._infer_locks.setdefault(lane, asyncio.Lock()):
                     await asyncio.to_thread(model.end_session, session_id)
             await conn.send(serialise({protocol.SESSION_ID: session_id, protocol.END_SESSION: True}))
 

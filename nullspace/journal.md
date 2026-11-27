@@ -1129,3 +1129,14 @@ Images built from `5915fe81`: `molmobot-flux-v4` = `sha256:487ff02a97c342417b30f
 `sha256:f195774a9c094fb2e38af656e95c3d3b50fbd2054d76f4911b0ae6b8bc643a06` (`molmobot_flux_split_test`). Private
 pick-mini on the split image: `52dbbe263a4b064a`. Pass: MolmoBot's sessions hold about 0.3 s at most, as with
 MolmoBot alone, against 2.9 s on router-v3's shared lock.
+
+Split test `52dbbe263a4b064a` (v4-split), finished 13:51 UTC: **0.75** (20 episodes). The policy log routes 9 sessions
+to MolmoBot and 11 to FLUX, as the pattern says; no errors.
+
+| Route | Successes | hold_max per episode | Chunks |
+|---|---|---|---|
+| MolmoBot | 9 / 9 | 124-256 ms (alone: 58-322 ms; v3 shared lock on v5: median 2.9 s) | multiples of 12 |
+| FLUX | 6 / 11 | 1.04-1.24 s (one FLUX call, as when FLUX runs alone) | multiples of 28 |
+
+The lanes work: MolmoBot no longer waits for FLUX while both serve one container. FLUX's 6/11 on pick-mini fits its
+weak standard-MolmoSpaces score; this run sends it no lab tasks. `molmobot-flux-v4` is the candidate for 28 Nov.

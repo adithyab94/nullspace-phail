@@ -1,0 +1,43 @@
+{
+  "status": "finished",
+  "evals": [
+    {
+      "eval": "molmo.franka_pick_mini",
+      "status": "finished",
+      "scores": {
+        "primary": 0.6
+      },
+      "artifacts": {
+        "result": "https://storage.eu-north1.nebius.cloud/pp-artifacts/users/39a56be9e0ffe77e/submissions/2d12c9761f1981f1/result.json?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=NAKIA0EOFA3GTCD453SX%2F20261127%2Feu-north1%2Fs3%2Faws4_request&X-Amz-Date=20261127T093148Z&X-Amz-Expires=900&X-Amz-SignedHeaders=host&X-Amz-Signature=95236bdc945bd6fa903241cf267beda5bb5cc895b57b4036a28045a30cbd5cdc",
+        "diagnostics": null,
+        "policy_log": null
+      },
+      "episodes": {
+        "total": 20,
+        "done": 20,
+        "outstanding": 0
+      },
+      "runs": [
+        {
+          "run_tag": "600dd1517b1ae02a",
+          "started_at": "2026-11-27T09:23:00.882051Z",
+          "ended_at": "2026-11-27T09:30:29.563312Z",
+          "episodes": {
+            "total": 20,
+            "done": 20,
+            "outstanding": 0
+          }
+        }
+      ]
+    }
+  ],
+  "resolved": null,
+  "id": "2d12c9761f1981f1",
+  "replay": {
+    "url": "https://app.positronic.ro/v/7d/RgSGek43NardF1ff6bu44w/",
+    "expires_at": "2026-12-04T09:30:39.953068Z"
+  },
+  "report": null,
+  "outcome": null,
+  "started_at": "2026-11-27T09:23:00.882051Z"
+}

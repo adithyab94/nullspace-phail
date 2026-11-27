@@ -1,0 +1,10 @@
+submission 2d12c9761f1981f1 finished
+  resolved: None
+  replay: {'url': 'https://app.positronic.ro/v/7d/RgSGek43NardF1ff6bu44w/', 'expires_at': '2026-12-04T09:30:39.953068Z'}
+  report: None
+  outcome: None
+  started_at: 2026-11-27T09:23:00.882051Z
+  scores: {'primary': 0.6}
+  artifacts: {'result': 'https://storage.eu-north1.nebius.cloud/pp-artifacts/users/39a56be9e0ffe77e/submissions/2d12c9761f1981f1/result.json?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=NAKIA0EOFA3GTCD453SX%2F20261127%2Feu-north1%2Fs3%2Faws4_request&X-Amz-Date=20261127T093344Z&X-Amz-Expires=900&X-Amz-SignedHeaders=host&X-Amz-Signature=bb85dc12abe9d17527d10d710a91ee0816627a32997a56923546080236a11d38', 'diagnostics': None, 'policy_log': None}
+  episodes: {'total': 20, 'done': 20, 'outstanding': 0}
+  runs: [{'run_tag': '600dd1517b1ae02a', 'started_at': '2026-11-27T09:23:00.882051Z', 'ended_at': '2026-11-27T09:30:29.563312Z', 'episodes': {'total': 20, 'done': 20, 'outstanding': 0}}]

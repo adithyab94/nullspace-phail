@@ -1072,3 +1072,16 @@ Private tests of `molmobot-flux-v2` (`sha256:431076df…`), started 08:15 UTC: r
 molmo.franka_pick_mini `2d12c9761f1981f1`. The user agreed: submit router-v3 to the v5 set today if both pass.
 The machine rebooted overnight and cleared the scratchpad; the branch was pushed, so it was cloned again
 (`adithyab94/positronic-nullspace`, branch `molmobot-droid`). Nothing unpushed was lost.
+
+Results of the router-v3 (`molmobot-flux-v2`) private tests:
+- robolab.subset_12 `5c126807e906afd6`: **0.639** (success 0.42), against 0.667 for `molmobot-flux-v1`; one task
+  differs (RubiksCubeAndBanana 0.5 vs 1.0, ReorientAllMugs 0.17 vs 0). No crash: both models fit with the encoder
+  thread. Worst hold per episode 3.5-4.5 s (v1: 2.1 s), well under the 15 s limit. The policy log came back with
+  only 3 keepalive lines, so its routing lines are missing.
+- molmo.franka_pick_mini `2d12c9761f1981f1`: **0.60**, against **0.95** for router-v2 on the same 20 episodes. Cause:
+  pick-mini writes "Pick up the shiny silver kettle" (capital, no full stop), which the strict pattern missed, so all
+  20 went to FLUX. The detector was too narrow, as feared for unseen tasks.
+
+Fix: `GENERATED_INSTRUCTION = r'(?i:pick up|open|close) the .+'`, keyed on the task verb. It matches all 194 standard
+and all pick-mini instructions; of the 55 lab task names only `close-the-top-drawer` starts with such a verb (it
+stays with MolmoBot). Image `nullspace-flux:molmobot-flux-v3` built; pick-mini to be re-run before the submission.

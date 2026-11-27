@@ -1123,3 +1123,9 @@ calls in one lane never overlap.
 No private eval has lab tasks, so the test is `molmobot_flux_split_test`: pick-mini objects starting with "s" (9 of
 20) go to MolmoBot, the rest to FLUX, both in one container. Images `molmobot-flux-v4` (submission) and
 `molmobot-flux-v4-split` (test) differ only in `COMMAND`.
+
+Images built from `5915fe81`: `molmobot-flux-v4` = `sha256:487ff02a97c342417b30fde94933db07c74b166159c5392d80601d052bd0ac81`
+(`ROUTER_COMMAND=molmobot_flux_lab`), `molmobot-flux-v4-split` =
+`sha256:f195774a9c094fb2e38af656e95c3d3b50fbd2054d76f4911b0ae6b8bc643a06` (`molmobot_flux_split_test`). Private
+pick-mini on the split image: `52dbbe263a4b064a`. Pass: MolmoBot's sessions hold about 0.3 s at most, as with
+MolmoBot alone, against 2.9 s on router-v3's shared lock.

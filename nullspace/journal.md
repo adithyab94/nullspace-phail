@@ -1060,3 +1060,15 @@ Image `nullspace-flux:molmobot-flux-v2` = `sha256:431076dff4bffc9575d6a22146e1c1
 Offline pre-flight: `ROUTER_COMMAND=molmobot_flux_lab`, both venvs import, the backend stops at CUDA as expected.
 Projected Total with FLUX's RoboLab standard at ~0.52: MolmoSpaces (0.600*50 + 0.455*55)/105 = 0.524, RoboLab
 (0.52*50 + 0.473*55)/105 = 0.495, Total ~0.51.
+
+### 27 Nov: FLUX v1 on the v5 set, final; router-v3 private tests
+
+FLUX v1 (`67833e2395912056`): molmo.stage_2 0.140, molmo.lab_v5 0.455, robolab.stage_2 **0.581** (pi0.5 0.515),
+robolab.lab_v5 0.473. Total 0.414, our best so far; 14th on 27 Nov 08:00 UTC (10th Natural Intelligence 0.487).
+Best model per part: MolmoSpaces (0.600*50 + 0.455*55)/105 = 0.524, RoboLab (0.581*50 + 0.473*55)/105 = 0.524,
+Total **0.524** for router-v3 if the detector works, 4th on today's board. Credits: ~10.95 (6e10 units = 1 credit).
+
+Private tests of `molmobot-flux-v2` (`sha256:431076df…`), started 08:15 UTC: robolab.subset_12 `5c126807e906afd6`,
+molmo.franka_pick_mini `2d12c9761f1981f1`. The user agreed: submit router-v3 to the v5 set today if both pass.
+The machine rebooted overnight and cleared the scratchpad; the branch was pushed, so it was cloned again
+(`adithyab94/positronic-nullspace`, branch `molmobot-droid`). Nothing unpushed was lost.

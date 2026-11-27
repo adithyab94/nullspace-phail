@@ -1091,3 +1091,35 @@ pick-mini re-run `51a5f2bd0a6f2d5e`: **0.90** (18/20; router-v2 0.95), chunks in
 so the sessions went to MolmoBot. Submitted to `competition.sim_stage_2_v5` as `1abfb6b100072f1` (27 Nov, user's go
 from the morning). Projection 0.52 if the lab tasks reach FLUX; the policy log will name each session's route and
 instruction.
+
+### 27 Nov: router-v3 on the v5 set, and why MolmoBot fell
+
+`1abfb6b100072f1` (image v3), 10:42 to 12:17 UTC: molmo.stage_2 **0.320**, molmo.lab_v5 0.364, robolab.stage_2
+**0.607**, robolab.lab_v5 **0.491**. Total 0.445 (MolmoSpaces (16+20)/105 = 0.343, RoboLab 0.546); 14th, 10th is
+Natural Intelligence 0.487. RoboLab is FLUX alone and rose a little on both parts. MolmoSpaces fell short of the 0.524
+projection on both parts.
+
+Routing was right. All 50 standard instructions in the replays (`static.json` -> `eval.task`) match
+`GENERATED_INSTRUCTION`, and `result.json` names the 55 lab tasks (`droid-sim-v0/droid-<name>`): FLUX gained 12 lab
+tasks over router-v2, all "move X left/right" and "X out of Y" kinds.
+
+The cause is waiting. The two MolmoSpaces parts share one container, and the server held **one lock for every call**
+(`PolicyServer._infer_lock`), so each MolmoBot call queued behind FLUX calls (1.1-1.6 s each, up to 12 sessions at
+once). Telemetry of the 50 standard episodes:
+
+| Run | hold_max per episode, median / max | share of the horizon with commands | standard successes |
+|---|---|---|---|
+| router-v2 (MolmoBot + pi0.5; lab went to MolmoBot too) | 0.32 s / 0.78 s | 49% | 31 |
+| router-v3 (lab to FLUX) | 2.90 s / 5.73 s | 33% | 16 |
+
+The hard benchmarks lost most (FrankaPickHardBench 3 -> 0 of 9, pick-and-place HardBench 6 -> 3); FLUX's lab score
+also fell (25 -> 20 of 55 against FLUX alone), since FLUX calls waited behind MolmoBot ones.
+
+Fix (`5915fe81`): one inference lane per route. `Model.inference_lane(obs, session_id)` names a call's lane (default:
+one lane), the server runs one call per lane at a time, and `RoutedModel` names the session's route. MolmoBot still
+shares the GPU with FLUX, so some slowdown remains. Tests: a 1.5 s call in one lane leaves the other under 0.75 s;
+calls in one lane never overlap.
+
+No private eval has lab tasks, so the test is `molmobot_flux_split_test`: pick-mini objects starting with "s" (9 of
+20) go to MolmoBot, the rest to FLUX, both in one container. Images `molmobot-flux-v4` (submission) and
+`molmobot-flux-v4-split` (test) differ only in `COMMAND`.

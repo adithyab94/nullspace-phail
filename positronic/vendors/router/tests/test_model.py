@@ -127,6 +127,7 @@ def lab_router(models):
     'task',
     [
         'pick up the shaker.',
+        'Pick up the shiny silver kettle',
         'close the brown wooden desk.',
         'open the drawer.',
         'pick up the fork and place it on the bowl.',
@@ -141,7 +142,7 @@ def test_generated_molmospaces_instructions_go_to_molmobot(lab_router, models, t
 
 
 @pytest.mark.parametrize(
-    'task', ['Put the cube in the bowl', 'Close the top drawer', 'flip the cup over', 'pick up the shaker', '', None]
+    'task', ['Put the cube in the bowl', 'Move the mug left', 'flip the cup over', 'Pick up a fruit', '', None]
 )
 def test_other_molmospaces_instructions_go_to_the_default(lab_router, models, task):
     molmo, pi = models

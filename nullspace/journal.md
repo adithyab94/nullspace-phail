@@ -1140,3 +1140,8 @@ to MolmoBot and 11 to FLUX, as the pattern says; no errors.
 
 The lanes work: MolmoBot no longer waits for FLUX while both serve one container. FLUX's 6/11 on pick-mini fits its
 weak standard-MolmoSpaces score; this run sends it no lab tasks. `molmobot-flux-v4` is the candidate for 28 Nov.
+
+Estimate for v4 on the v5 set: MolmoSpaces 28/50 + 24/55 = 0.495, RoboLab 0.535, **Total 0.515** (about 7th on 27 Nov;
+one-sigma noise about 0.035, so top 10 about 80% likely). The user agreed on 27 Nov 15:10 UTC to submit
+`molmobot-flux-v4` (`sha256:487ff02a…`) with the 28 Nov slot; `tools/submit_v4_20261128.sh` submits it after
+00:10 UTC and watches it.

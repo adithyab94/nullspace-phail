@@ -1085,3 +1085,9 @@ Results of the router-v3 (`molmobot-flux-v2`) private tests:
 Fix: `GENERATED_INSTRUCTION = r'(?i:pick up|open|close) the .+'`, keyed on the task verb. It matches all 194 standard
 and all pick-mini instructions; of the 55 lab task names only `close-the-top-drawer` starts with such a verb (it
 stays with MolmoBot). Image `nullspace-flux:molmobot-flux-v3` built; pick-mini to be re-run before the submission.
+
+Image `nullspace-flux:molmobot-flux-v3` = `sha256:7e9232c1a2e5a1d98032c2498a8a1a23a33fd651058c6a4bc7be3148bc2f7b13`.
+pick-mini re-run `51a5f2bd0a6f2d5e`: **0.90** (18/20; router-v2 0.95), chunks in multiples of 12 and hold_max 0.3 s,
+so the sessions went to MolmoBot. Submitted to `competition.sim_stage_2_v5` as `1abfb6b100072f1` (27 Nov, user's go
+from the morning). Projection 0.52 if the lab tasks reach FLUX; the policy log will name each session's route and
+instruction.

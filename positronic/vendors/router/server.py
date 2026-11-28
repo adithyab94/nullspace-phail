@@ -130,6 +130,16 @@ COMMANDS = {
     'molmobot_flux_lab': serve.override(
         model=routed_flux_model.override(molmobot_instruction=GENERATED_INSTRUCTION), pipeline=flux_pipeline
     ),
+    # The same, with MolmoBot at 3 flow steps: a call computes 55 ms less (180 ms, not 235, measured alone), which
+    # outweighs what sharing the GPU with FLUX adds to it (238 to 285 ms), and it leaves FLUX more of the GPU.
+    # Alone on molmo.competition_v2 the two scored alike (0.594 at 3 steps, 0.597 at 5; both nohist, lead 4).
+    'molmobot_flux_lab_flow3': serve.override(
+        model=routed_flux_model.override(
+            molmobot_instruction=GENERATED_INSTRUCTION,
+            molmobot=molmobot_model.override(num_flow_steps=3, frame_lag=0, skip_steps=LEAD_STEPS),
+        ),
+        pipeline=flux_pipeline,
+    ),
     # A test on MolmoSpaces' pick tasks: objects whose name starts with "s" to MolmoBot, the rest to FLUX, so one run
     # serves both routes at once, as the v5 set's MolmoSpaces part does.
     'molmobot_flux_split_test': serve.override(
@@ -142,7 +152,7 @@ COMMANDS = {
 
 
 # These commands run no pi0.5, and their image carries no openpi data to fetch the tokenizer into.
-FLUX_COMMANDS = ('molmobot_flux', 'molmobot_flux_lab', 'molmobot_flux_split_test', 'flux_only')
+FLUX_COMMANDS = ('molmobot_flux', 'molmobot_flux_lab', 'molmobot_flux_lab_flow3', 'molmobot_flux_split_test', 'flux_only')
 
 
 if __name__ == '__main__':

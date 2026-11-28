@@ -1,0 +1,40 @@
+{
+  "status": "finished",
+  "evals": [
+    {
+      "eval": "molmo.competition_v2",
+      "status": "finished",
+      "scores": {
+        "primary": 0.571875
+      },
+      "artifacts": {
+        "result": "https://storage.eu-north1.nebius.cloud/pp-artifacts/users/39a56be9e0ffe77e/submissions/4e8e8bf6b31fc627/result.json?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=NAKIA0EOFA3GTCD453SX%2F20261128%2Feu-north1%2Fs3%2Faws4_request&X-Amz-Date=20261128T213310Z&X-Amz-Expires=900&X-Amz-SignedHeaders=host&X-Amz-Signature=79b7c13012c862375baecff22514fa51be6423650963df4153c478f73d823baf",
+        "diagnostics": null,
+        "policy_log": "https://storage.eu-north1.nebius.cloud/pp-artifacts/users/39a56be9e0ffe77e/submissions/4e8e8bf6b31fc627/policy.log?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=NAKIA0EOFA3GTCD453SX%2F20261128%2Feu-north1%2Fs3%2Faws4_request&X-Amz-Date=20261128T213310Z&X-Amz-Expires=900&X-Amz-SignedHeaders=host&X-Amz-Signature=0edce07bafc6f4f0d9d5f23023a08065abc0125d83020bb929ba307af1b58653"
+      },
+      "episodes": {
+        "total": 320,
+        "done": 320,
+        "outstanding": 0
+      },
+      "runs": [
+        {
+          "run_tag": "559fc506b1383278",
+          "started_at": "2026-11-28T20:17:57.688464Z",
+          "ended_at": "2026-11-28T21:28:09.256693Z",
+          "episodes": {
+            "total": 320,
+            "done": 320,
+            "outstanding": 0
+          }
+        }
+      ]
+    }
+  ],
+  "resolved": null,
+  "id": "4e8e8bf6b31fc627",
+  "replay": null,
+  "report": null,
+  "outcome": null,
+  "started_at": "2026-11-28T20:17:57.688464Z"
+}

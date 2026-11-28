@@ -1180,3 +1180,10 @@ MolmoBot's running call to end. Images: `molmobot-flux-v5` = `sha256:697c10416f0
 `molmobot-flux-v5-split` = `sha256:3c992f99bb46746259f2200d3dee6acc22e88d27be95ebfe6cf24d7a4788b9ab`. A/B on
 `molmo.franka_pick_mini_large` (272 episodes, a load like the v5 set's), started together: v4-split
 `2c820144c9352c87`, v5-split `6a41ef8fb063505e` (user's go, about 8 credits).
+
+v4 re-run `6de91f2733840fef`: molmo.stage_2 0.480, molmo.lab_v5 0.400, robolab.stage_2 0.524, robolab.lab_v5 0.491;
+Total **0.472** (first run 0.475). v4's true score is about 0.47, not the 0.515 estimated: the estimate took each model's
+score alone and missed both the GPU sharing (MolmoBot standard 23-24 of 50, not 28) and RoboLab standard's spread
+(0.607, 0.553, 0.524 over three runs of the same FLUX). Re-run telemetry: MolmoBot hold per call 0.21 s (first run
+0.33 s), hold_max median 0.52 s. Outcomes per episode differ between the two runs on 12 of 55 lab episodes, so the
+equal lab totals (22, 27) are chance, not a fixed seed. Board 28 Nov afternoon: 12th; 10th is 0.487 (+3 episodes).

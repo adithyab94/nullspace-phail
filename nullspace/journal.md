@@ -1224,3 +1224,48 @@ and `PolicyServer._session_pipeline` applies them as overrides of the pipeline c
 `inference_lead_sec`, `compress_images`). So the client-stack settings can be tried on private runs with no rebuild.
 Also: `--sample-count/--sample-percent/--sample-seed` run a fixed random subset of an eval's trials; a local run
 (`--eval=<public name> --policy=...`) runs the platform's eval config on the installed positronic.
+
+### 28 Nov night: the diagnostic's answer, and v6
+
+Diagnostic `4e8e8bf6b31fc627` (v4 on `molmo.competition_v2`, FLUX idle): **0.572** (183/320). Prediction 0.55-0.60:
+**hit**. router-v2 on the same 320 (`7bcacaef9ef0a41e`) 0.5875 (188): paired, 34 episodes only v4 won and 40 only
+router-v2 won, so the two images are equal within noise. MolmoBot is fine in the FLUX image. By benchmark (v4 vs
+router-v2): PickMini 53/51, PickHard 22/23, PnPMini 42/47, PnPHard 28/33, ColorHard 13/8, NextTo 3/4, Open 5/4,
+Close 17/18. MolmoBot alone in this run: 238 ms a call (6802 calls), GPU busy 39% of the time, hold per call
+median 141 ms (router-v2 alone 176 ms).
+
+The 50 standard episodes of the v5 set are a subset of these 320 (all 50 match on config and episode index).
+Paired on those 50, against router-v2 (MolmoBot alone in its container):
+
+| Run | Successes | Only router-v2 won / only this run won | Hold per call (median) | Hold per episode (median) |
+|---|---|---|---|---|
+| router-v2 | 31 | | 130 ms | 2.6 s |
+| v4 | 23 | 9 / 1 | 329 ms | 7.4 s |
+| v4 re-run | 24 | 10 / 3 | 208 ms | 4.5 s |
+| v3 (one lock) | 16 | 15 / 0 | 915 ms | 13.2 s |
+
+The loss is real (9-10 against 1-3), and it follows the holds. The cause is FLUX running beside MolmoBot in the
+MolmoSpaces container, not the image.
+
+Why the holds grow: the client asks for the next chunk 4 steps (267 ms) early; a MolmoBot call alone computes
+238 ms plus about 90 ms of transfer and codec, so the latency already sits at the lead. Beside FLUX a call
+computes 285 ms (v4-split log, 484 calls; v5-split 345 ms). Each extra ms past the lead is a hold.
+A gate that pauses FLUX for MolmoBot (between DiT passes) was considered and dropped: a FLUX call is 8 compiled
+passes of about 150 ms, so MolmoBot would wait about 75 ms for the running pass, more than the 47 ms that
+time-slicing costs now. A longer lead (6 steps) was dropped too: it changes FLUX on RoboLab and the robot, unmeasured.
+
+**v6** (`molmobot_flux_lab_flow3`, built from `d580ebed`): v4 with MolmoBot at 3 flow steps, nothing else. The
+yield of v5 is reverted (`3b0f5432`), so the code is v4's but for this one setting. Measured alone on
+`competition_v2` (1 Nov): flow3 0.594 at 180 ms a call, flow5 0.597 at 233 ms (both nohist, lead4); on 31 Oct flow3
+and flow5 also scored alike (0.531, 0.531). So 3 steps cost no skill and save 55 ms a call, more than sharing adds;
+MolmoBot also takes about 23% less of the GPU, which FLUX's lab sessions get back. RoboLab and the real robot never
+reach MolmoBot, so they run exactly as in v4.
+
+**Prediction for v6 on the v5 set** (written before any run): MolmoBot standard 26-29 of 50 (v4: 23, 24), MolmoBot
+hold per call median 150-220 ms, MolmoSpaces lab 21-26 of 55 (v4: 22, 22), RoboLab as v4 within noise (0.50-0.53).
+Total **0.48-0.50**, central 0.49, about 60% confident that standard reaches 26 or more. This is +0.015 over v4's
+0.474 mean, and it does not reach 10th (0.507) on the mean: a run needs a draw about 0.8 sigma (sigma about 0.022
+per run) above v6's mean. The forecast record says my numbers run high, so 0.49 already includes a cut.
+
+`--policy-query` is passed by the CLI for competition runs too (`submit(..., query=policy_query)`); whether the
+platform accepts it there is untested.

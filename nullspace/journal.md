@@ -1174,3 +1174,9 @@ against about 0.4 s alone. An earlier request (larger `LEAD_STEPS`) was set asid
 so it would change FLUX on RoboLab and the real robot too, and MolmoBot would call 1.7 times as often. The user chose
 to spend the second slot on a re-run of v4 unchanged, a second measurement: `6de91f2733840fef`. A next fix should
 touch the MolmoSpaces container only (lanes or FLUX settings for MolmoSpaces descriptors), never the robot's path.
+
+v5 (`09e800f1`): `Model.inference_yield`; a FLUX call, once it holds its lane, waits up to `FLUX_YIELD_SEC = 0.3` s for
+MolmoBot's running call to end. Images: `molmobot-flux-v5` = `sha256:697c10416f0686f747280d49425428e2a77430a84240dcf24b341cbf0238f800`,
+`molmobot-flux-v5-split` = `sha256:3c992f99bb46746259f2200d3dee6acc22e88d27be95ebfe6cf24d7a4788b9ab`. A/B on
+`molmo.franka_pick_mini_large` (272 episodes, a load like the v5 set's), started together: v4-split
+`2c820144c9352c87`, v5-split `6a41ef8fb063505e` (user's go, about 8 credits).

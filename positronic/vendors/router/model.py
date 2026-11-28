@@ -39,8 +39,6 @@ class RoutedModel(Model):
 
     Each route is its own inference lane: a call to one route never waits for a call to another, while calls to one
     route still run one at a time. On one container, a long FLUX call no longer holds up MolmoBot's sessions.
-    ``yields`` maps a route to another route and a time: its calls wait that long at most for the other's running
-    call to end, so the two share the GPU less. A container that serves one route never waits.
     """
 
     def __init__(
@@ -49,7 +47,6 @@ class RoutedModel(Model):
         prefixes: dict[str, str],
         default: str,
         instructions: dict[str, str] | None = None,
-        yields: dict[str, tuple[str, float]] | None = None,
     ):
         self._routes = {r.name: r for r in routes}
         if len(self._routes) != len(routes):
@@ -62,10 +59,6 @@ class RoutedModel(Model):
         if unknown:
             raise ValueError(f'Instruction patterns for prefixes that route nowhere: {sorted(unknown)}')
         self._instructions = {prefix: re.compile(pattern) for prefix, pattern in (instructions or {}).items()}
-        self._yields = {lane: (other, float(wait)) for lane, (other, wait) in (yields or {}).items()}
-        for lane, (other, _) in self._yields.items():
-            if lane not in self._routes or other not in self._routes or lane == other:
-                raise ValueError(f'A yield names routes {lane!r} -> {other!r}; routes are {sorted(self._routes)}')
         self._default = default
         self._sessions: dict[str, tuple[Route, Callable[[Obs], Any]]] = {}
 
@@ -93,10 +86,6 @@ class RoutedModel(Model):
         """The name of the session's route; the first observation chooses it, as ``__call__`` would."""
         return self._session(obs, session_id)[0].name
 
-    def inference_yield(self, lane: str) -> tuple[str, float] | None:
-        """The route that a call to route ``lane`` gives way to, and for how long, as ``yields`` says."""
-        return self._yields.get(lane)
-
     @staticmethod
     def _call_route(route: Route, session_id: str, encoded: dict) -> Any:
         result = route.model(encoded, session_id=session_id)
@@ -123,7 +112,6 @@ class RoutedModel(Model):
             'router.prefixes': dict(self._prefixes),
             'router.instructions': {prefix: p.pattern for prefix, p in self._instructions.items()},
             'router.default': self._default,
-            'router.yields': {lane: list(rule) for lane, rule in self._yields.items()},
         }
 
     def close(self) -> None:

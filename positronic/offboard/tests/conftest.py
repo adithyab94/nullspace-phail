@@ -100,9 +100,6 @@ def make_mock_model():
         model = MagicMock(spec=Model)
         model.return_value = action
         model.meta.return_value = meta
-        # One lane, which waits for no other: the defaults of ``Model``.
-        model.inference_lane.return_value = ''
-        model.inference_yield.return_value = None
         return model
 
     return make

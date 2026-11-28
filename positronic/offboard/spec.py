@@ -28,14 +28,6 @@ class Model(ABC):
         """
         return ''
 
-    def inference_yield(self, lane: str) -> tuple[str, float] | None:
-        """The lane that a call in ``lane`` gives way to, and the most seconds it waits; ``None`` waits for none.
-
-        Once it holds its own lane, such a call waits until the other lane has no call running, or until the time
-        runs out, and then runs. Lanes that share one GPU can so keep a quick model's calls off a slow model's.
-        """
-        return None
-
     def meta(self) -> dict[str, Any]:
         return {}
 

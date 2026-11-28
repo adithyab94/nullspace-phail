@@ -164,18 +164,6 @@ class PolicyServer:
         self._session_lanes[session_id] = lane
         return self._infer_locks.setdefault(lane, asyncio.Lock())
 
-    async def _give_way(self, lane: str) -> None:
-        """Wait, for at most the model's limit, until the lane that ``lane`` yields to has no call running."""
-        give_way = getattr(self._model, 'inference_yield', None)
-        rule = give_way(lane) if give_way else None
-        if rule is None:
-            return
-        other, max_wait_s = rule
-        loop = asyncio.get_running_loop()
-        deadline = loop.time() + max_wait_s
-        while (lock := self._infer_locks.get(other)) is not None and lock.locked() and loop.time() < deadline:
-            await asyncio.sleep(0.005)
-
     async def _answer_observations(
         self,
         conn: server_wire.ServerConnection,
@@ -198,15 +186,9 @@ class PolicyServer:
             try:
                 # Plain acquire, not the keepalive helper: the client is awaiting a ``result`` and would
                 # mis-parse a ``waiting`` message. Its ``infer_timeout`` bounds the wait.
-                lane = infer_lane(raw_obs)
-                lock = self._lane_lock(lane, session_id)
+                lock = self._lane_lock(infer_lane(raw_obs), session_id)
                 with timing.phase(protocol.TIMING_QUEUED):
                     await lock.acquire()
-                    try:
-                        await self._give_way(lane)
-                    except BaseException:
-                        lock.release()
-                        raise
                 try:
                     with timing.phase(protocol.TIMING_INFER):
                         work = asyncio.create_task(asyncio.to_thread(timing.infer, infer, raw_obs))

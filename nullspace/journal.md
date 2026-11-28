@@ -1218,3 +1218,9 @@ session goes to MolmoBot and FLUX sits idle). router-v2 scored 0.588 and 0.603 t
 60% confident. Below 0.53 would mean the image itself weakens MolmoBot.
 Reference, exactly: router-v2's MolmoSpaces part on the old stage-2 set (`7bcacaef9ef0a41e`) 0.5875; MolmoBot alone
 (lead6) on `competition_v2` 0.619, 0.603, 0.625, 0.591 (mean 0.610). Diagnostic run: `4e8e8bf6b31fc627`.
+
+Track 2 lever found: `positronic eval run --policy-query` puts params on each session URL (e.g. `horizon_sec=0.5`),
+and `PolicyServer._session_pipeline` applies them as overrides of the pipeline config (`fps`, `horizon_sec`,
+`inference_lead_sec`, `compress_images`). So the client-stack settings can be tried on private runs with no rebuild.
+Also: `--sample-count/--sample-percent/--sample-seed` run a fixed random subset of an eval's trials; a local run
+(`--eval=<public name> --policy=...`) runs the platform's eval config on the installed positronic.

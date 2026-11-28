@@ -1200,3 +1200,19 @@ MolmoBot's; MolmoBot's 67 vs 65 is noise. v4 stays the last submission. Also: be
 holds only 0.11 s per call here, far less than on the v5 set (0.21-0.33 s), so GPU sharing may not be the whole
 reason MolmoBot scores 23-24 of 50 on v5's standard tasks against 30-31 for router-v2. Open question: is MolmoBot in
 the FLUX image (own venv, Python 3.11) weaker on the hard benchmarks than in the router-v2 image?
+
+### 28 Nov: the plan, and a diagnostic with its prediction written first
+
+Board metrics (28 Nov): us MolmoSpaces 0.429, RoboLab 0.521; 10th (The Risers) 0.486 / 0.528; top-10 MolmoSpaces
+median about 0.54. MolmoSpaces is where we lose. Inside one container MolmoBot gets 23-24 of 50 standard (alone
+30-31) and FLUX 22 of 55 lab (alone 25): about 10 episodes, 0.05 of the Total. Track 1: find out why and win them
+back. Track 2 (from 1 Dec): tune FLUX's inference settings on a local RoboLab run (Nebius credit), for RoboLab, the
+lab tasks and the robot. Rules: predictions written before each test, hit or miss recorded after; submit only on a
+gain beyond noise; v4 stays the last submission until beaten.
+
+Forecast record so far: router-v3 said 0.524, got 0.445; v4 said 0.515, got 0.475 and 0.472. Both high.
+
+Diagnostic: v4 (`sha256:487ff02a…`) on `molmo.competition_v2` (320 episodes, every instruction generated, so every
+session goes to MolmoBot and FLUX sits idle). router-v2 scored 0.588 and 0.603 there.
+**Prediction:** 0.55-0.60 (MolmoBot is fine in this image; sharing the container with FLUX costs the episodes), about
+60% confident. Below 0.53 would mean the image itself weakens MolmoBot.

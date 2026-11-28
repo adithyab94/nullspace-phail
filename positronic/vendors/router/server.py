@@ -38,6 +38,9 @@ FLUX_PYTHON = '/opt/flux-action/.venv/bin/python'
 FLUX_CHECKPOINT = 'black-forest-labs/flux-3-action-droid'
 FLUX_REVISION = '3d0887bdc7acee1686b19afac267125d519ff4f1'
 FLUX_SUBFOLDER = 'variants/gd-fp8r'
+# A FLUX call waits this long at most for MolmoBot's running call (0.1-0.6 s) to end, so the two share the GPU less.
+# FLUX's own calls take 1.1-1.6 s, far from the 15 s limit.
+FLUX_YIELD_SEC = 0.3
 
 
 @cfn.config(
@@ -71,6 +74,7 @@ def routed_model(molmobot, pi05, molmobot_codec, pi05_codec, pi05_skip_steps: in
     flux_skip_steps=LEAD_STEPS,
     molmobot_prefix=MOLMO_SPACES,
     molmobot_instruction=None,
+    flux_yield_sec=0.0,
 )
 def routed_flux_model(
     flux: cfn.Config,
@@ -80,10 +84,12 @@ def routed_flux_model(
     flux_skip_steps: int,
     molmobot_prefix: str,
     molmobot_instruction: str | None,
+    flux_yield_sec: float,
 ):
     """MolmoBot for sessions whose descriptor starts with ``molmobot_prefix``; FLUX 3 Action for all others.
 
     With ``molmobot_instruction``, MolmoBot takes only those of its sessions whose instruction matches it in full.
+    With ``flux_yield_sec``, a FLUX call waits up to that long for MolmoBot's running call to end before it starts.
 
     FLUX loads first: its load and warm-up peak above what it holds once serving, and its backend frees the rest
     before MolmoBot takes its share of the GPU. Each FLUX answer drops the ``flux_skip_steps`` that the client
@@ -103,6 +109,7 @@ def routed_flux_model(
         prefixes={molmobot_prefix: 'molmobot'},
         default='flux',
         instructions=None if molmobot_instruction is None else {molmobot_prefix: molmobot_instruction},
+        yields={'flux': ('molmobot', flux_yield_sec)} if flux_yield_sec > 0 else None,
     )
 
 
@@ -128,12 +135,14 @@ COMMANDS = {
     'molmobot_flux': serve.override(model=routed_flux_model, pipeline=flux_pipeline),
     # MolmoBot for MolmoSpaces' generated tasks only; its lab tasks go to FLUX with RoboLab and the real robot.
     'molmobot_flux_lab': serve.override(
-        model=routed_flux_model.override(molmobot_instruction=GENERATED_INSTRUCTION), pipeline=flux_pipeline
+        model=routed_flux_model.override(molmobot_instruction=GENERATED_INSTRUCTION, flux_yield_sec=FLUX_YIELD_SEC),
+        pipeline=flux_pipeline,
     ),
     # A test on MolmoSpaces' pick tasks: objects whose name starts with "s" to MolmoBot, the rest to FLUX, so one run
     # serves both routes at once, as the v5 set's MolmoSpaces part does.
     'molmobot_flux_split_test': serve.override(
-        model=routed_flux_model.override(molmobot_instruction=r'(?i:pick up) the s.*'), pipeline=flux_pipeline
+        model=routed_flux_model.override(molmobot_instruction=r'(?i:pick up) the s.*', flux_yield_sec=FLUX_YIELD_SEC),
+        pipeline=flux_pipeline,
     ),
     # Every session to one route: checks that the router changes nothing for that model.
     'pi05_only': serve.override(model=routed_model.override(molmobot_prefix='\0never'), pipeline=pipeline),

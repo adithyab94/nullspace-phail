@@ -1199,3 +1199,51 @@ def test_calls_in_one_lane_run_one_at_a_time(start_server):
     while len(model.ended) < 3 and time.monotonic() < deadline:
         time.sleep(0.01)
     assert len(model.ended) == 3
+
+
+class _YieldingModel(_LanedModel):
+    """A ``_LanedModel`` whose 'flux' lane gives way to 'molmobot' for ``wait_s``; records when each call starts."""
+
+    def __init__(self, wait_s: float):
+        super().__init__()
+        self.wait_s = wait_s
+        self.started: dict[str, float] = {}
+
+    def inference_yield(self, lane: str):
+        return ('molmobot', self.wait_s) if lane == 'flux' else None
+
+    def __call__(self, obs, *, session_id: str):
+        self.started[obs['lane']] = time.monotonic()
+        return super().__call__(obs, session_id=session_id)
+
+
+def _molmobot_then_flux(served: Served, molmobot_s: float) -> None:
+    """A MolmoBot call of ``molmobot_s``, and a FLUX call that arrives while it runs."""
+    molmo = InferenceClient(*served.ws()).new_session()
+    flux = InferenceClient(*served.ws()).new_session()
+    worker = threading.Thread(target=molmo.infer, args=({'lane': 'molmobot', 'sleep': molmobot_s},))
+    worker.start()
+    time.sleep(0.1)
+    flux.infer({'lane': 'flux', 'sleep': 0.0})
+    worker.join(timeout=10)
+    molmo.close()
+    flux.close()
+
+
+def test_a_call_that_yields_starts_once_the_other_lane_is_idle(start_server):
+    model = _YieldingModel(wait_s=2.0)
+    _molmobot_then_flux(start_server(model, PolicyDeployment(ChunkedSchedule(fps=10))), molmobot_s=0.6)
+    assert model.started['flux'] - model.started['molmobot'] >= 0.6
+
+
+def test_a_call_yields_no_longer_than_its_limit(start_server):
+    model = _YieldingModel(wait_s=0.3)
+    _molmobot_then_flux(start_server(model, PolicyDeployment(ChunkedSchedule(fps=10))), molmobot_s=2.0)
+    assert model.started['flux'] - model.started['molmobot'] < 1.0
+
+
+def test_a_call_that_yields_to_an_idle_lane_does_not_wait(start_server):
+    model = _YieldingModel(wait_s=2.0)
+    served = start_server(model, PolicyDeployment(ChunkedSchedule(fps=10)))
+    [took] = _timed_infers(served, [{'lane': 'flux', 'sleep': 0.0}])
+    assert took < 0.5

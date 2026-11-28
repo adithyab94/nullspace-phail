@@ -175,3 +175,28 @@ def test_each_route_is_its_own_inference_lane(router, models):
     assert molmo.calls == [] and pi.calls == []
     router({keys.DESCRIPTOR: 'remote.robolab.droid'}, session_id='a')
     assert len(molmo.calls) == 1 and pi.calls == []
+
+
+def test_a_route_yields_as_configured(models):
+    molmo, pi = models
+    router = RoutedModel(
+        [Route('molmobot', molmo, _FakeCodec('molmobot')), Route('pi05', pi, _FakeCodec('pi05'))],
+        prefixes={'remote.molmo_spaces.': 'molmobot'},
+        default='pi05',
+        yields={'pi05': ('molmobot', 0.3)},
+    )
+    assert router.inference_yield('pi05') == ('molmobot', 0.3)
+    assert router.inference_yield('molmobot') is None
+    assert router.meta()['router.yields'] == {'pi05': ['molmobot', 0.3]}
+
+
+@pytest.mark.parametrize('yields', [{'pi05': ('nobody', 0.3)}, {'nobody': ('pi05', 0.3)}, {'pi05': ('pi05', 0.3)}])
+def test_a_yield_between_unknown_or_equal_routes_is_refused(models, yields):
+    molmo, pi = models
+    with pytest.raises(ValueError, match='yield'):
+        RoutedModel(
+            [Route('molmobot', molmo, _FakeCodec('molmobot')), Route('pi05', pi, _FakeCodec('pi05'))],
+            prefixes={'remote.molmo_spaces.': 'molmobot'},
+            default='pi05',
+            yields=yields,
+        )

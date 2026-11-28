@@ -6,8 +6,8 @@
 #
 # Usage (from the repository root)
 #   docker buildx build --platform linux/amd64 --provenance=false --sbom=false \
-#       -f docker/Dockerfile.serve-molmobot-flux -t docker.io/<you>/<private repo>:molmobot-flux-v4 --push .
-#   docker run --rm --network none docker.io/<you>/<private repo>:molmobot-flux-v4     # the offline pre-flight
+#       -f docker/Dockerfile.serve-molmobot-flux -t docker.io/<you>/<private repo>:molmobot-flux-v5 --push .
+#   docker run --rm --network none docker.io/<you>/<private repo>:molmobot-flux-v5     # the offline pre-flight
 #
 # The base is a built FLUX 3 Action image (`docker/Dockerfile.serve-flux3-action`, `variants/gd-fp8r`): BFL's code and
 # venv in /opt/flux-action, the FLUX weights in /opt/hf-home, the licence and notice in /opt/flux3_action. That image

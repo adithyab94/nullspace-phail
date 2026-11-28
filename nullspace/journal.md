@@ -1165,3 +1165,12 @@ The lanes removed most of the waiting, but MolmoBot calls still run on a GPU tha
 (the pick-mini split test, with fewer sessions, showed 0.12-0.26 s). The pauses of up to 2 s mid-motion likely cost
 the hard pick tasks (PickHard 2/9 against 4/9 on v2). Part of the 23 vs 31 gap is also noise (one sigma about 3.5
 episodes).
+
+28 Nov, organizer emails: daily limit now **2** submissions; a 20-credit voucher (redeemed, balance 28.5 credits);
+real-robot runs from `robot.yaml` (2 tasks x 2 episodes, at most 14 credits).
+
+Per call, v4's MolmoBot holds 0.33 s on average (v2: 0.13 s), so a MolmoBot call takes about 0.6 s beside FLUX
+against about 0.4 s alone. An earlier request (larger `LEAD_STEPS`) was set aside: the client stack is one per server,
+so it would change FLUX on RoboLab and the real robot too, and MolmoBot would call 1.7 times as often. The user chose
+to spend the second slot on a re-run of v4 unchanged, a second measurement: `6de91f2733840fef`. A next fix should
+touch the MolmoSpaces container only (lanes or FLUX settings for MolmoSpaces descriptors), never the robot's path.

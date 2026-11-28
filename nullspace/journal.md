@@ -1145,3 +1145,23 @@ Estimate for v4 on the v5 set: MolmoSpaces 28/50 + 24/55 = 0.495, RoboLab 0.535,
 one-sigma noise about 0.035, so top 10 about 80% likely). The user agreed on 27 Nov 15:10 UTC to submit
 `molmobot-flux-v4` (`sha256:487ff02a…`) with the 28 Nov slot; `tools/submit_v4_20261128.sh` submits it after
 00:10 UTC and watches it.
+
+### 28 Nov: router-v4 on the v5 set
+
+`24a6fd5732d5695` (image v4), submitted 00:10 UTC, finished 02:25: molmo.stage_2 **0.460**, molmo.lab_v5 0.400,
+robolab.stage_2 0.553, robolab.lab_v5 0.491. Total **0.475** (MolmoSpaces 45/105 = 0.429, RoboLab 0.521): **11th**,
+0.012 below 10th (Natural Intelligence 0.487). Estimate was 0.515; the miss is mostly standard MolmoSpaces (23 of 50
+against 28 expected) and RoboLab standard (0.553 against 0.607 on v3, same model: noise).
+
+Standard MolmoSpaces telemetry (50 episodes):
+
+| Run | hold_max median / p90 / max | share with commands | successes |
+|---|---|---|---|
+| v2 (MolmoBot, no FLUX in the container) | 0.32 / 0.65 / 0.78 s | 49% | 31 |
+| v3 (one lock) | 2.90 / 5.14 / 5.73 s | 33% | 16 |
+| v4 (lanes) | 0.78 / 1.51 / 1.97 s | 50% | 23 |
+
+The lanes removed most of the waiting, but MolmoBot calls still run on a GPU that FLUX is using, so each is slower
+(the pick-mini split test, with fewer sessions, showed 0.12-0.26 s). The pauses of up to 2 s mid-motion likely cost
+the hard pick tasks (PickHard 2/9 against 4/9 on v2). Part of the 23 vs 31 gap is also noise (one sigma about 3.5
+episodes).

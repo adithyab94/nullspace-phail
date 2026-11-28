@@ -1269,3 +1269,8 @@ per run) above v6's mean. The forecast record says my numbers run high, so 0.49 
 
 `--policy-query` is passed by the CLI for competition runs too (`submit(..., query=policy_query)`); whether the
 platform accepts it there is untested.
+
+v6 image: `docker.io/adibrao/nullspace-flux:molmobot-flux-v6-flow3` =
+`sha256:721a50e8fd6dd3d092bc52cd1cd65233cbe2d60270c0484c39e2f9b13fd62b3e`. Checked in the pushed image:
+`ROUTER_COMMAND=molmobot_flux_lab_flow3`, MolmoBot `num_flow_steps=3` (all else as `molmobot_flux_lab`), no yield
+code, anonymous pull refused. Submit with `nullspace/tools/submit_v6.sh <key>` after the user's go.

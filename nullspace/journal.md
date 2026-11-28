@@ -1187,3 +1187,16 @@ score alone and missed both the GPU sharing (MolmoBot standard 23-24 of 50, not 
 (0.607, 0.553, 0.524 over three runs of the same FLUX). Re-run telemetry: MolmoBot hold per call 0.21 s (first run
 0.33 s), hold_max median 0.52 s. Outcomes per episode differ between the two runs on 12 of 55 lab episodes, so the
 equal lab totals (22, 27) are chance, not a fixed seed. Board 28 Nov afternoon: 12th; 10th is 0.487 (+3 episodes).
+
+A/B on `molmo.franka_pick_mini_large` (272 episodes; 70 to MolmoBot, 202 to FLUX), 4.9 credits for both:
+
+| Image | MolmoBot ok | MolmoBot hold per call (median / p90) | FLUX ok | FLUX hold per call | FLUX hold_max (max) |
+|---|---|---|---|---|---|
+| v4-split `2c820144c9352c87` | 65/70 | 114 / 153 ms | 99/202 | 889 ms | 3.5 s |
+| v5-split `6a41ef8fb063505e` | 67/70 | 170 / 237 ms | 90/202 | 1470 ms | 7.3 s |
+
+**v5 rejected**: the yield made FLUX's holds 65% longer (worst 7.3 s, half way to the 15 s limit) and did not shorten
+MolmoBot's; MolmoBot's 67 vs 65 is noise. v4 stays the last submission. Also: beside 202 FLUX sessions MolmoBot
+holds only 0.11 s per call here, far less than on the v5 set (0.21-0.33 s), so GPU sharing may not be the whole
+reason MolmoBot scores 23-24 of 50 on v5's standard tasks against 30-31 for router-v2. Open question: is MolmoBot in
+the FLUX image (own venv, Python 3.11) weaker on the hard benchmarks than in the router-v2 image?

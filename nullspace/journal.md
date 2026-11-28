@@ -1216,3 +1216,5 @@ Diagnostic: v4 (`sha256:487ff02a…`) on `molmo.competition_v2` (320 episodes, e
 session goes to MolmoBot and FLUX sits idle). router-v2 scored 0.588 and 0.603 there.
 **Prediction:** 0.55-0.60 (MolmoBot is fine in this image; sharing the container with FLUX costs the episodes), about
 60% confident. Below 0.53 would mean the image itself weakens MolmoBot.
+Reference, exactly: router-v2's MolmoSpaces part on the old stage-2 set (`7bcacaef9ef0a41e`) 0.5875; MolmoBot alone
+(lead6) on `competition_v2` 0.619, 0.603, 0.625, 0.591 (mean 0.610). Diagnostic run: `4e8e8bf6b31fc627`.

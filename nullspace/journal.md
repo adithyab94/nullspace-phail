@@ -1298,3 +1298,24 @@ table", "Close the top drawer"; about 5 of 55). Same in v4. The standard set has
 them; lab instructions say "put", standard ones "place". Not changed.
 
 Slot 2 (user chose v6 again over the written rule): `7fd3fce74a1c132`, 29 Nov 12:07 UTC. v6 is now the last submission.
+
+v6 re-run `7fd3fce74a1c132`: molmo.stage_2 0.460 (23/50), molmo.lab_v5 0.364 (20/55), robolab.stage_2 0.502,
+robolab.lab_v5 0.400; MolmoSpaces 0.410, RoboLab 0.448, **Total 0.429**. Board unchanged (best 0.484, 12th).
+RoboLab never reaches MolmoBot and runs v4's code, yet its lab part went 0.491, 0.491, 0.473, 0.400 over four
+runs: the Total's run-to-run spread is wider than the 0.022 I used. Four runs of v4/v6: 0.475, 0.472, 0.484, 0.429
+(mean 0.465). v6 is not measurably better than v4.
+
+The hold hypothesis fails on this run. MolmoBot's hold per call was 128 ms (v2 alone 130), hold_max 0.39 s, the
+arm moved 84% of a failed episode (v2 84%, diagnostic 84%), lateness identical, shoulder side right in all 50; still
+23/50 standard. On the same 50 episodes MolmoBot alone scores 31 (v2, strict), 32 (diagnostic, native), 36
+(router-v2 old set, native); beside FLUX 23, 24, 25, 23. Timing explains v3's 16, not the steady 23-25.
+
+Checked and ruled out: the image environment. MolmoBot's venv (/positronic/.venv) is the same in router-v2's image and
+the FLUX image: transformers 5.11.0, torch 2.7.1+cu128, cuDNN 9.7, numpy 2.3.5, Pillow 12.1.1 (only Python 3.11.18
+vs 3.11.15). The tokenizer gives identical ids on six instructions and the special tokens, and `gelu_pytorch_tanh`
+the same output. (A first look compared router-v2's openpi venv, /.venv, by mistake: transformers 4.53.2 there is
+openpi's.)
+
+Open: either FLUX serving beside MolmoBot costs it episodes by some path other than timing, or v2's 31 was a high
+draw and MolmoBot's strict mean on these 50 is nearer 26-28. The clean test: the same image with every MolmoSpaces
+session on MolmoBot (`molmobot_flux`, FLUX idle there, FLUX still on RoboLab), on the v5 set.

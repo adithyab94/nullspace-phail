@@ -1274,3 +1274,5 @@ v6 image: `docker.io/adibrao/nullspace-flux:molmobot-flux-v6-flow3` =
 `sha256:721a50e8fd6dd3d092bc52cd1cd65233cbe2d60270c0484c39e2f9b13fd62b3e`. Checked in the pushed image:
 `ROUTER_COMMAND=molmobot_flux_lab_flow3`, MolmoBot `num_flow_steps=3` (all else as `molmobot_flux_lab`), no yield
 code, anonymous pull refused. Submit with `nullspace/tools/submit_v6.sh <key>` after the user's go.
+
+Submitted v6 on the user's go: `54b1d5bd09431785`, 29 Nov 08:16 UTC (slot 1 of 2). Slot 2 rule: v6 again if standard >= 26/50 and MolmoBot hold per call < ~220 ms; else v4 (`sha256:487ff02a...`).

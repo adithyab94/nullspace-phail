@@ -1,0 +1,130 @@
+{
+  "status": "finished",
+  "evals": [
+    {
+      "eval": "molmo.stage_2",
+      "status": "finished",
+      "scores": {
+        "primary": 0.5
+      },
+      "artifacts": {
+        "result": "https://storage.uk-south2.nebius.cloud/pp-artifacts-uk-south2/users/39a56be9e0ffe77e/submissions/514928d618fe8b7e/result.json?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=NAKIA0EOFA3GTCD453SX%2F20261129%2Fuk-south2%2Fs3%2Faws4_request&X-Amz-Date=20261129T103744Z&X-Amz-Expires=900&X-Amz-SignedHeaders=host&X-Amz-Signature=eb0161477ea374d1571732fa8a0fed214b8878b6f1e20d7a5738d8d54fefbcde",
+        "diagnostics": null,
+        "policy_log": "https://storage.uk-south2.nebius.cloud/pp-artifacts-uk-south2/users/39a56be9e0ffe77e/submissions/514928d618fe8b7e/policy.log?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=NAKIA0EOFA3GTCD453SX%2F20261129%2Fuk-south2%2Fs3%2Faws4_request&X-Amz-Date=20261129T103744Z&X-Amz-Expires=900&X-Amz-SignedHeaders=host&X-Amz-Signature=176a08777a1a7319bfbd1eabcd5b5b704bd130e1cd5f018d6b64c9a835bc838a"
+      },
+      "episodes": {
+        "total": 50,
+        "done": 50,
+        "outstanding": 0
+      },
+      "runs": [
+        {
+          "run_tag": "11715f94d17e5eee",
+          "started_at": "2026-11-29T08:37:12.877244Z",
+          "ended_at": "2026-11-29T09:48:27.824703Z",
+          "episodes": {
+            "total": 50,
+            "done": 50,
+            "outstanding": 0
+          }
+        }
+      ]
+    },
+    {
+      "eval": "molmo.lab_v5",
+      "status": "finished",
+      "scores": {
+        "primary": 0.43636363636363634
+      },
+      "artifacts": {
+        "result": "https://storage.uk-south2.nebius.cloud/pp-artifacts-uk-south2/users/39a56be9e0ffe77e/submissions/13f49877037d9f7f/result.json?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=NAKIA0EOFA3GTCD453SX%2F20261129%2Fuk-south2%2Fs3%2Faws4_request&X-Amz-Date=20261129T103744Z&X-Amz-Expires=900&X-Amz-SignedHeaders=host&X-Amz-Signature=6238ac0409b0a4c7e9aa9feea4c80dbfed849ff94847d0c153732c4964e47d2b",
+        "diagnostics": null,
+        "policy_log": "https://storage.uk-south2.nebius.cloud/pp-artifacts-uk-south2/users/39a56be9e0ffe77e/submissions/13f49877037d9f7f/policy.log?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=NAKIA0EOFA3GTCD453SX%2F20261129%2Fuk-south2%2Fs3%2Faws4_request&X-Amz-Date=20261129T103744Z&X-Amz-Expires=900&X-Amz-SignedHeaders=host&X-Amz-Signature=78be0e01dcbbc2a9ea4abfe37fa9414ec4ba712db86afcd36e892208aad2e3ff"
+      },
+      "episodes": {
+        "total": 55,
+        "done": 55,
+        "outstanding": 0
+      },
+      "runs": [
+        {
+          "run_tag": "793d810fce1bf9f6",
+          "started_at": "2026-11-29T08:37:11.320519Z",
+          "ended_at": "2026-11-29T09:51:52.604354Z",
+          "episodes": {
+            "total": 55,
+            "done": 55,
+            "outstanding": 0
+          }
+        }
+      ]
+    },
+    {
+      "eval": "robolab.stage_2",
+      "status": "finished",
+      "scores": {
+        "primary": 0.5348666685819626
+      },
+      "artifacts": {
+        "result": "https://storage.uk-south2.nebius.cloud/pp-artifacts-uk-south2/users/39a56be9e0ffe77e/submissions/213abbdabd0899a3/result.json?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=NAKIA0EOFA3GTCD453SX%2F20261129%2Fuk-south2%2Fs3%2Faws4_request&X-Amz-Date=20261129T103744Z&X-Amz-Expires=900&X-Amz-SignedHeaders=host&X-Amz-Signature=6dc497c85bb220e5de3d89e1914f5544bd6685aaf31a69af971f848fd438ec10",
+        "diagnostics": null,
+        "policy_log": "https://storage.uk-south2.nebius.cloud/pp-artifacts-uk-south2/users/39a56be9e0ffe77e/submissions/213abbdabd0899a3/policy.log?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=NAKIA0EOFA3GTCD453SX%2F20261129%2Fuk-south2%2Fs3%2Faws4_request&X-Amz-Date=20261129T103744Z&X-Amz-Expires=900&X-Amz-SignedHeaders=host&X-Amz-Signature=c0782a26674a8f1fe4221e955c0394f3aa55de32f02419bbe0383ef81a2c7118"
+      },
+      "episodes": {
+        "total": 50,
+        "done": 50,
+        "outstanding": 0
+      },
+      "runs": [
+        {
+          "run_tag": "43efe9a7a2c8679a",
+          "started_at": "2026-11-29T08:37:12.597400Z",
+          "ended_at": "2026-11-29T09:44:04.697012Z",
+          "episodes": {
+            "total": 50,
+            "done": 50,
+            "outstanding": 0
+          }
+        }
+      ]
+    },
+    {
+      "eval": "robolab.lab_v5",
+      "status": "finished",
+      "scores": {
+        "primary": 0.4727272727272727
+      },
+      "artifacts": {
+        "result": "https://storage.uk-south2.nebius.cloud/pp-artifacts-uk-south2/users/39a56be9e0ffe77e/submissions/661611f0727606f/result.json?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=NAKIA0EOFA3GTCD453SX%2F20261129%2Fuk-south2%2Fs3%2Faws4_request&X-Amz-Date=20261129T103744Z&X-Amz-Expires=900&X-Amz-SignedHeaders=host&X-Amz-Signature=da95c9d25f2c876fadf4972848730a348a893de0955dba65963b4e20c7f2fb2e",
+        "diagnostics": null,
+        "policy_log": "https://storage.uk-south2.nebius.cloud/pp-artifacts-uk-south2/users/39a56be9e0ffe77e/submissions/661611f0727606f/policy.log?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=NAKIA0EOFA3GTCD453SX%2F20261129%2Fuk-south2%2Fs3%2Faws4_request&X-Amz-Date=20261129T103744Z&X-Amz-Expires=900&X-Amz-SignedHeaders=host&X-Amz-Signature=b7e25d4c35f56a2330d87e4da8f2e72da5f4ff4663e0a547455baffc4b86f8e8"
+      },
+      "episodes": {
+        "total": 55,
+        "done": 55,
+        "outstanding": 0
+      },
+      "runs": [
+        {
+          "run_tag": "9207d641c171ed6",
+          "started_at": "2026-11-29T08:52:36.150674Z",
+          "ended_at": "2026-11-29T10:33:41.434154Z",
+          "episodes": {
+            "total": 55,
+            "done": 55,
+            "outstanding": 0
+          }
+        }
+      ]
+    }
+  ],
+  "resolved": null,
+  "id": "54b1d5bd09431785",
+  "replay": {
+    "url": "https://app.positronic.ro/v/7d/8gtQK_-K1rv2Xks4Co0fzw/",
+    "expires_at": "2026-12-06T09:48:32.311385Z"
+  },
+  "report": null,
+  "outcome": null,
+  "started_at": "2026-11-29T08:37:11.320519Z"
+}

@@ -1276,3 +1276,23 @@ v6 image: `docker.io/adibrao/nullspace-flux:molmobot-flux-v6-flow3` =
 code, anonymous pull refused. Submit with `nullspace/tools/submit_v6.sh <key>` after the user's go.
 
 Submitted v6 on the user's go: `54b1d5bd09431785`, 29 Nov 08:16 UTC (slot 1 of 2). Slot 2 rule: v6 again if standard >= 26/50 and MolmoBot hold per call < ~220 ms; else v4 (`sha256:487ff02a...`).
+
+v6 `54b1d5bd09431785` (08:16 to 10:37 UTC): molmo.stage_2 0.500 (25/50), molmo.lab_v5 0.436 (24/55),
+robolab.stage_2 0.535, robolab.lab_v5 0.473; MolmoSpaces 0.467, RoboLab 0.502, **Total 0.484** (v4: 0.475, 0.472).
+Board: 12th, 0.001 behind 11th (0.485); 10th still 0.507 (+0.023).
+
+Against the prediction: Total 0.484 in 0.48-0.50 (hit); standard 25 against 26-29 (**miss by 1**); MolmoBot hold
+per call median 168 ms in 150-220 (hit; v4 208, 329; v2 alone 130); hold_max median 0.35 s (v4 0.52, 0.78; v2
+0.32); lab 24 in 21-26 (hit); RoboLab 0.502 in 0.50-0.53 (hit, low edge). Paired on the 50 standard episodes against
+router-v2: 7 only router-v2 won, 1 only v6 won (v4: 9/1, 10/3). By benchmark the gain is PickHard 4/9 (v4 2, 3).
+MolmoBot's call beside FLUX still logs a median 302 ms at 3 flow steps (MolmoSpaces log, 54 sessions), so the
+v5 set's FLUX load is heavier than the split test's; the 3 steps bought slack, not solo speed.
+
+The slot-2 rule written before the run (standard >= 26 and hold < 220 ms) says v4; standard missed it by one
+episode, which is inside noise either way.
+
+Found in the log: the generated-instruction pattern `(?i:pick up|open|close) the .+` also sends some lab tasks to
+MolmoBot ("Pick up the toy and put it on the plate", "Pick up the marker and put it on the right side of the
+table", "Close the top drawer"; about 5 of 55). Same in v4. The standard set has capitalised instructions too
+("Pick up the red teardrop keychain holder ... and place it in or on the tan ceramic bowl"), so case cannot split
+them; lab instructions say "put", standard ones "place". Not changed.

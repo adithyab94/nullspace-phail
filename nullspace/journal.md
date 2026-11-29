@@ -1296,3 +1296,5 @@ MolmoBot ("Pick up the toy and put it on the plate", "Pick up the marker and put
 table", "Close the top drawer"; about 5 of 55). Same in v4. The standard set has capitalised instructions too
 ("Pick up the red teardrop keychain holder ... and place it in or on the tan ceramic bowl"), so case cannot split
 them; lab instructions say "put", standard ones "place". Not changed.
+
+Slot 2 (user chose v6 again over the written rule): `7fd3fce74a1c132`, 29 Nov 12:07 UTC. v6 is now the last submission.

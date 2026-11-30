@@ -1433,3 +1433,10 @@ policy", `policy_setup_crash`.) Image 38.9 GB compressed (v6-timing 33.1 GB), un
 failed submissions count, so both of today's slots are probably used.
 
 The organizers refunded the slot. `v7-sd` resubmitted (same digest): `53e9fd2f88b6ae6a`, 30 Nov. Prediction unchanged.
+
+Retry `53e9fd2f88b6ae6a` errored the same way at 13:51 (MolmoSpaces parts ended after 11-13 s, RoboLab cancelled;
+`pull: pending`, container never started). Likely cause, ours: `v7-sd` is **55.84 GB unpacked** (limit 55 GB), every
+image that ran is 47.7-48.7 GB. The extra 7.1 GB package was added on top of gd-fp8r instead of replacing it. The
+error text does not name the size, so this is the best explanation, not a confirmed one. Rebuild: a FLUX base with
+only `variants/sd-fp8r` (`flux3-sd-fp8r-base`), then `molmobot-flux-v7-sd-slim` on it. Check the unpacked size of
+every image against 55 GB before submitting.

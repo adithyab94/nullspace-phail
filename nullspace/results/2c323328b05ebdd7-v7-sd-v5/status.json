@@ -1,0 +1,91 @@
+{
+  "status": "errored",
+  "evals": [
+    {
+      "eval": "molmo.stage_2",
+      "status": "errored",
+      "scores": null,
+      "artifacts": {
+        "result": "https://storage.uk-south2.nebius.cloud/pp-artifacts-uk-south2/users/39a56be9e0ffe77e/submissions/83deec560d47244/result.json?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=NAKIA0EOFA3GTCD453SX%2F20261130%2Fuk-south2%2Fs3%2Faws4_request&X-Amz-Date=20261130T152925Z&X-Amz-Expires=900&X-Amz-SignedHeaders=host&X-Amz-Signature=548e74dad2281cbba46c681987530929a60143189692226daf5ea80af2d09a01",
+        "diagnostics": "https://storage.uk-south2.nebius.cloud/pp-artifacts-uk-south2/users/39a56be9e0ffe77e/submissions/83deec560d47244/diagnostics.json?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=NAKIA0EOFA3GTCD453SX%2F20261130%2Fuk-south2%2Fs3%2Faws4_request&X-Amz-Date=20261130T152925Z&X-Amz-Expires=900&X-Amz-SignedHeaders=host&X-Amz-Signature=7de753c6342e91435d8db8d26f09345b7e17fddaa09e2ce42f67eb9034037e2b",
+        "policy_log": null
+      },
+      "episodes": {
+        "total": 0,
+        "done": 0,
+        "outstanding": 0
+      },
+      "runs": [
+        {
+          "run_tag": "51e9940cfcf42fc1",
+          "started_at": "2026-11-30T15:24:40.654489Z",
+          "ended_at": "2026-11-30T15:24:56.323225Z",
+          "episodes": null
+        }
+      ]
+    },
+    {
+      "eval": "molmo.lab_v5",
+      "status": "errored",
+      "scores": null,
+      "artifacts": {
+        "result": "https://storage.uk-south2.nebius.cloud/pp-artifacts-uk-south2/users/39a56be9e0ffe77e/submissions/3945b65894b62a41/result.json?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=NAKIA0EOFA3GTCD453SX%2F20261130%2Fuk-south2%2Fs3%2Faws4_request&X-Amz-Date=20261130T152925Z&X-Amz-Expires=900&X-Amz-SignedHeaders=host&X-Amz-Signature=8c5c7b3a9a6b6bc01f98e100486368d7f6c277b491f6aaff644a900ecf51122a",
+        "diagnostics": "https://storage.uk-south2.nebius.cloud/pp-artifacts-uk-south2/users/39a56be9e0ffe77e/submissions/3945b65894b62a41/diagnostics.json?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=NAKIA0EOFA3GTCD453SX%2F20261130%2Fuk-south2%2Fs3%2Faws4_request&X-Amz-Date=20261130T152925Z&X-Amz-Expires=900&X-Amz-SignedHeaders=host&X-Amz-Signature=cfb4da2005d7663ff0fa77415ea33cae764199335f1cb1325a5e1571c0fb30e8",
+        "policy_log": null
+      },
+      "episodes": {
+        "total": 0,
+        "done": 0,
+        "outstanding": 0
+      },
+      "runs": [
+        {
+          "run_tag": "29534f2659371920",
+          "started_at": "2026-11-30T15:24:41.863895Z",
+          "ended_at": "2026-11-30T15:24:56.222649Z",
+          "episodes": null
+        }
+      ]
+    },
+    {
+      "eval": "robolab.stage_2",
+      "status": "errored",
+      "scores": null,
+      "artifacts": {
+        "result": "https://storage.uk-south2.nebius.cloud/pp-artifacts-uk-south2/users/39a56be9e0ffe77e/submissions/1e95a07ab66a984f/result.json?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=NAKIA0EOFA3GTCD453SX%2F20261130%2Fuk-south2%2Fs3%2Faws4_request&X-Amz-Date=20261130T152925Z&X-Amz-Expires=900&X-Amz-SignedHeaders=host&X-Amz-Signature=669d93760f101ad2f35ca4cc7dc9e38414f7de65a9f93d7fcf85ea1c981875fc",
+        "diagnostics": "https://storage.uk-south2.nebius.cloud/pp-artifacts-uk-south2/users/39a56be9e0ffe77e/submissions/1e95a07ab66a984f/diagnostics.json?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=NAKIA0EOFA3GTCD453SX%2F20261130%2Fuk-south2%2Fs3%2Faws4_request&X-Amz-Date=20261130T152925Z&X-Amz-Expires=900&X-Amz-SignedHeaders=host&X-Amz-Signature=bb9a8b81683eb66e85bdfc19e2027d2ae646048b099cb59db85ddefca73dc213",
+        "policy_log": null
+      },
+      "episodes": {
+        "total": 0,
+        "done": 0,
+        "outstanding": 0
+      },
+      "runs": [
+        {
+          "run_tag": "5e938b252fc5f413",
+          "started_at": "2026-11-30T15:24:41.440329Z",
+          "ended_at": "2026-11-30T15:24:56.424842Z",
+          "episodes": null
+        }
+      ]
+    },
+    {
+      "eval": "robolab.lab_v5",
+      "status": "cancelled",
+      "scores": null,
+      "artifacts": null,
+      "episodes": {
+        "total": 0,
+        "done": 0,
+        "outstanding": 0
+      },
+      "runs": []
+    }
+  ],
+  "resolved": null,
+  "id": "2c323328b05ebdd7",
+  "reason_code": "image_too_large",
+  "reason": "the molmo.stage_2 part failed: 2 of its episodes reached the delivery limit of the queue, each on a fault of the policy, the last where the policy failed on the VM that served it: the bring-up of cr.uk-south2.nebius.cloud/e05s4rnv1qnjn6qbng/sim-2c323328b05ebdd7@sha256:a7083f34f2a2e75ba759edd8ede9130881c4803afab2bd558e3388388c765dd0 failed: run-img-1130150617-1041 failed: a pull failed: over the published image budget: the image unpacks to 56264335360 bytes in 138849 files, against 55000000000 bytes and 3300000 files; the molmo.lab_v5 part failed: 4 of its episodes reached the delivery limit of the queue, each on a fault of the policy, the last where the policy failed on the VM that served it: the bring-up of cr.uk-south2.nebius.cloud/e05s4rnv1qnjn6qbng/sim-2c323328b05ebdd7@sha256:a7083f34f2a2e75ba759edd8ede9130881c4803afab2bd558e3388388c765dd0 failed: run-img-1130150617-1041 failed: a pull failed: over the published image budget: the image unpacks to 56264335360 bytes in 138849 files, against 55000000000 bytes and 3300000 files; the robolab.stage_2 part failed: 6 of its episodes reached the delivery limit of the queue, each on a fault of the policy, the last where the policy failed on the VM that served it: the bring-up of cr.uk-south2.nebius.cloud/e05s4rnv1qnjn6qbng/sim-2c323328b05ebdd7@sha256:a7083f34f2a2e75ba759edd8ede9130881c4803afab2bd558e3388388c765dd0 failed: run-img-1130150617-1041 failed: a pull failed: over the published image budget: the image unpacks to 56264335360 bytes in 138849 files, against 55000000000 bytes and 3300000 files",
+  "started_at": "2026-11-30T15:24:40.654489Z"
+}

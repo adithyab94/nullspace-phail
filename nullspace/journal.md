@@ -1445,3 +1445,10 @@ every image against 55 GB before submitting.
 outside our platform did not answer while we started your image", now fixed; neither run counts. The size explanation
 above was wrong. The slim rebuild filled the local disk and was abandoned; local images and build caches were pruned.
 `v7-sd` resubmitted, same digest: `2c323328b05ebdd7`. Prediction unchanged.
+
+`2c323328b05ebdd7` errored at 15:24, `image_too_large`, now with a clear message: "the image unpacks to 56264335360
+bytes in 138849 files, against 55000000000 bytes and 3300000 files". So the size explanation was right after all: the
+first two runs died earlier, at the package server, before the size check. Resubmitting after measuring 55.84 GB was
+our error; this run is the policy's fault and counts. The limit is 55,000,000,000 bytes (decimal), as the platform
+measures (56.26 GB here; `docker image inspect` said 55.84 GB). Slim rebuild started: base with only
+`variants/sd-fp8r`, then `molmobot-flux-v7-sd-slim`.

@@ -1,0 +1,11 @@
+{
+  "artifact_location": "s3://pp-artifacts-uk-south2/users/39a56be9e0ffe77e/submissions/83deec560d47244/",
+  "attempt_location": null,
+  "episode_locations": [],
+  "error": "2 of its episodes reached the delivery limit of the queue, each on a fault of the policy, the last where the policy failed on the VM that served it: the bring-up of cr.uk-south2.nebius.cloud/e05s4rnv1qnjn6qbng/sim-2c323328b05ebdd7@sha256:a7083f34f2a2e75ba759edd8ede9130881c4803afab2bd558e3388388c765dd0 failed: run-img-1130150617-1041 failed: a pull failed: over the published image budget: the image unpacks to 56264335360 bytes in 138849 files, against 55000000000 bytes and 3300000 files",
+  "reason_code": "image_too_large",
+  "run_id": "51e9940cfcf42fc1",
+  "scores": null,
+  "started_at": "2026-11-30T15:24:40.654489Z",
+  "state": "failed"
+}

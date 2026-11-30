@@ -1418,3 +1418,9 @@ Two images, both v6 with only FLUX changed:
 0.17 s); FLUX busy about 40% of the run, so the mean queue below 0.3 s; RoboLab finishes in about 60 min, not 94.
 Score: unknown, it depends on what 1-step distillation costs; Total 0.40-0.52. A RoboLab gain of more than 0.05 over
 v6's mean (0.47) says speed matters; a drop says the 1-step package loses skill.
+
+Images: `molmobot-flux-v7-flux3` = `sha256:afcdcdf062406c233fd34d1f9bee05b01ddf7a44365881890b5b5d9e1d34b3b0`,
+`molmobot-flux-v7-sd` = `sha256:a7083f34f2a2e75ba759edd8ede9130881c4803afab2bd558e3388388c765dd0` (carries
+`variants/sd-fp8r`, config 1 step; no token in the image). Both refuse an anonymous manifest fetch (HTTP 401).
+`v7-sd` submitted in slot 2 on the user's go ("submit fewer FLUX sampling steps and see today"): `494141b50882faf4`,
+30 Nov. Prediction as above.

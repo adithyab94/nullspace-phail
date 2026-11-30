@@ -1,0 +1,80 @@
+{
+  "status": "errored",
+  "evals": [
+    {
+      "eval": "molmo.stage_2",
+      "status": "errored",
+      "scores": null,
+      "artifacts": {
+        "result": "https://storage.uk-south2.nebius.cloud/pp-artifacts-uk-south2/users/39a56be9e0ffe77e/submissions/5c1bd1ea1527e8b7/result.json?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=NAKIA0EOFA3GTCD453SX%2F20261130%2Fuk-south2%2Fs3%2Faws4_request&X-Amz-Date=20261130T135630Z&X-Amz-Expires=900&X-Amz-SignedHeaders=host&X-Amz-Signature=07f3c813290f103b7d68d4281bc717f0a5a826e1f004ef0b10847c965ae78620",
+        "diagnostics": "https://storage.uk-south2.nebius.cloud/pp-artifacts-uk-south2/users/39a56be9e0ffe77e/submissions/5c1bd1ea1527e8b7/diagnostics.json?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=NAKIA0EOFA3GTCD453SX%2F20261130%2Fuk-south2%2Fs3%2Faws4_request&X-Amz-Date=20261130T135630Z&X-Amz-Expires=900&X-Amz-SignedHeaders=host&X-Amz-Signature=33f7c16bc26c9ff56a0be850c6dc5fb3b3ff2c13ce3e459a80a1e4bf7d520049",
+        "policy_log": null
+      },
+      "episodes": {
+        "total": 0,
+        "done": 0,
+        "outstanding": 0
+      },
+      "runs": [
+        {
+          "run_tag": "4a0f06b4a485598a",
+          "started_at": "2026-11-30T13:51:39.351644Z",
+          "ended_at": "2026-11-30T13:51:50.385553Z",
+          "episodes": null
+        }
+      ]
+    },
+    {
+      "eval": "molmo.lab_v5",
+      "status": "errored",
+      "scores": null,
+      "artifacts": {
+        "result": "https://storage.uk-south2.nebius.cloud/pp-artifacts-uk-south2/users/39a56be9e0ffe77e/submissions/1f2893a02bb3b3ce/result.json?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=NAKIA0EOFA3GTCD453SX%2F20261130%2Fuk-south2%2Fs3%2Faws4_request&X-Amz-Date=20261130T135630Z&X-Amz-Expires=900&X-Amz-SignedHeaders=host&X-Amz-Signature=169761fcf4dea1fa10732d8e8a4055adceb3a3caf6575b5e0e29d1231675debe",
+        "diagnostics": "https://storage.uk-south2.nebius.cloud/pp-artifacts-uk-south2/users/39a56be9e0ffe77e/submissions/1f2893a02bb3b3ce/diagnostics.json?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=NAKIA0EOFA3GTCD453SX%2F20261130%2Fuk-south2%2Fs3%2Faws4_request&X-Amz-Date=20261130T135630Z&X-Amz-Expires=900&X-Amz-SignedHeaders=host&X-Amz-Signature=97bb9978f064c41f9f3351db88b1561e207219e8e8d8a00cf7e62012fa3bd1c9",
+        "policy_log": null
+      },
+      "episodes": {
+        "total": 0,
+        "done": 0,
+        "outstanding": 0
+      },
+      "runs": [
+        {
+          "run_tag": "1323f77f7cc86871",
+          "started_at": "2026-11-30T13:51:39.205532Z",
+          "ended_at": "2026-11-30T13:51:52.950304Z",
+          "episodes": null
+        }
+      ]
+    },
+    {
+      "eval": "robolab.stage_2",
+      "status": "cancelled",
+      "scores": null,
+      "artifacts": null,
+      "episodes": {
+        "total": 0,
+        "done": 0,
+        "outstanding": 0
+      },
+      "runs": []
+    },
+    {
+      "eval": "robolab.lab_v5",
+      "status": "cancelled",
+      "scores": null,
+      "artifacts": null,
+      "episodes": {
+        "total": 0,
+        "done": 0,
+        "outstanding": 0
+      },
+      "runs": []
+    }
+  ],
+  "resolved": null,
+  "id": "53e9fd2f88b6ae6a",
+  "reason_code": "internal_error",
+  "reason": "the molmo.stage_2 part failed: 1 of its episodes reached a limit of the queue, not each on a fault of the policy; the molmo.lab_v5 part failed: 1 of its episodes reached a limit of the queue, not each on a fault of the policy",
+  "started_at": "2026-11-30T13:51:39.205532Z"
+}

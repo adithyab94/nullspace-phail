@@ -1387,3 +1387,34 @@ episodes cannot be joined to their queue: the episode data covers molmo.stage_2 
 Reading: removing the queue would roughly halve FLUX's time per call during the overlap; whether that moves RoboLab
 is not measured. The gap to 10th place is RoboLab (ours 0.47, top-10 median about 0.58), and RoboLab is all FLUX.
 Script: `nullspace/tools/timing_from_log.py <results dir>`.
+
+### 30 Nov: fine-tune check (rules, RoboLab) and two FLUX speed candidates
+
+Rules (competition.phail.ai/rules and terms, read 30 Nov): training is allowed on "anything that you have the rights
+to use", including "data that you collect in the public simulators"; a scripted policy is allowed. Forbidden: data
+from evaluation runs other than our own results. The finale re-runs the final entry "on a set of tasks like the board
+tasks ... We do not publish these tasks", and "the robot's start pose, the scenes and the camera images ... may differ
+from the board tasks". So a fine-tune must generalise; fitting the board tasks buys little at the finale.
+
+RoboLab (github.com/NVlabs/RoboLab): an evaluation benchmark on Isaac Lab, "NVIDIA RTX GPU required. Recommend 48GB+
+VRAM", 120 tasks, Franka + Robotiq 2F-85. Its docs name no teleop, scripted experts, MimicGen or demo datasets. A
+RoboLab fine-tune would need per-task scripted demos written by us, an RTX GPU to render them, and a FLUX DiT
+fine-tune, inside 13 days and $65 of credit. Our one MolmoBot fine-tune (8 Nov) lost pick skill (0.614 to 0.50).
+**Verdict: no fine-tune.**
+
+Where RoboLab loses (3 v6 runs, one episode per task each): robolab.stage_2 has 26 of 50 tasks at 0/3, mostly
+multi-object bin and packing tasks; robolab.lab_v5 has 19 of 55 at 0/3, including every drawer-closing task, the
+three "move X forward" tasks, unstacking, flipping a plate and opening a book.
+
+FLUX packages in `black-forest-labs/flux-3-action-droid` (model card): base 4 steps with guidance 4 (`fp8r`),
+guidance-distilled 4 steps (`gd-fp8r`, ours), step-distilled **1 step** (`sd-fp8r`); all FP8r are 7.11 GB. BFL
+publishes no quality numbers per package.
+
+Two images, both v6 with only FLUX changed:
+- `molmobot-flux-v7-flux3` (`498f7556`): gd-fp8r at 3 sampling steps instead of 4 (off BFL's recipe).
+- `molmobot-flux-v7-sd` (`fd357002`): sd-fp8r, BFL's 1-step package, fetched into the image at build time.
+
+**Prediction for v7-sd:** FLUX backend 0.35-0.55 s per call (a DiT pass is about 0.24 s; the rest of the call about
+0.17 s); FLUX busy about 40% of the run, so the mean queue below 0.3 s; RoboLab finishes in about 60 min, not 94.
+Score: unknown, it depends on what 1-step distillation costs; Total 0.40-0.52. A RoboLab gain of more than 0.05 over
+v6's mean (0.47) says speed matters; a drop says the 1-step package loses skill.

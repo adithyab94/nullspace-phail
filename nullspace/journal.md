@@ -1452,3 +1452,9 @@ first two runs died earlier, at the package server, before the size check. Resub
 our error; this run is the policy's fault and counts. The limit is 55,000,000,000 bytes (decimal), as the platform
 measures (56.26 GB here; `docker image inspect` said 55.84 GB). Slim rebuild started: base with only
 `variants/sd-fp8r`, then `molmobot-flux-v7-sd-slim`.
+
+Slim images: `flux3-sd-fp8r-base` = `sha256:77b433c09ea16bac008553cc7c5b35d48bce47adf6afbf527fcb3d6d0eeb94aa` (only
+`variants/sd-fp8r`); `molmobot-flux-v7-sd-slim` = `sha256:37269b64fbe80f38fee3c89f3f5adbb38ae2e9ba493cc8ca3b511bc1766ab88a`,
+50.34 GB unpacked by docker (limit 55.00 GB as the platform counts, which reads about 0.4 GB more), 79k files,
+`ROUTER_COMMAND=molmobot_flux_lab_flow3_sd`, sd-fp8r config 1 step, no token, anonymous manifest fetch 401.
+On the user's go, a timed job submits it at 00:00:30 UTC on 1 Dec. Prediction as for v7-sd.

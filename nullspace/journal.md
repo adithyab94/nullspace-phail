@@ -1424,3 +1424,10 @@ Images: `molmobot-flux-v7-flux3` = `sha256:afcdcdf062406c233fd34d1f9bee05b01ddf7
 `variants/sd-fp8r`, config 1 step; no token in the image). Both refuse an anonymous manifest fetch (HTTP 401).
 `v7-sd` submitted in slot 2 on the user's go ("submit fewer FLUX sampling steps and see today"): `494141b50882faf4`,
 30 Nov. Prediction as above.
+
+`v7-sd` (`494141b50882faf4`) **errored**, `internal_error`, 0 episodes: pending 12:26 to 13:30 UTC, then each part
+ended within a minute: "N of its episodes reached a limit of the queue, **not** each on a fault of the policy". The
+diagnostics: `pull: pending`, `container_started: false`, no startup log, no policy log, VRAM 0. The container
+never started, so nothing about the image was tested. (The 24 Nov router-v1 crash said "each on a fault of the
+policy", `policy_setup_crash`.) Image 38.9 GB compressed (v6-timing 33.1 GB), under the 50 GB limit. The rules say
+failed submissions count, so both of today's slots are probably used.

@@ -1319,3 +1319,34 @@ openpi's.)
 Open: either FLUX serving beside MolmoBot costs it episodes by some path other than timing, or v2's 31 was a high
 draw and MolmoBot's strict mean on these 50 is nearer 26-28. The clean test: the same image with every MolmoSpaces
 session on MolmoBot (`molmobot_flux`, FLUX idle there, FLUX still on RoboLab), on the v5 set.
+
+### 30 Nov: one GPU for the whole submission, and FLUX's idle arm
+
+Board 30 Nov: 10th is 0.524 (Sim XR), we are 13th at 0.484. Top-10 medians per simulator: MolmoSpaces about 0.54,
+RoboLab about 0.58; ours (mean of four runs) 0.44 and 0.49. Replays (`data_url`) answer 403 to an anonymous fetch.
+
+**The platform ran each v6 submission in one container.** The four part logs of each v6 run are windows of one
+container's log: 210 distinct sessions in each run, MolmoBot standard, FLUX lab and FLUX RoboLab mixed in every
+window. On 26 Nov (router-v2) and 28 Nov (v4) the RoboLab logs held RoboLab sessions only. So since 29 Nov one
+quarter-GPU slice serves MolmoBot's 50 episodes and FLUX's 160.
+
+**FLUX's arm idles most of a RoboLab episode.** Private `robolab.subset_12` runs (12 episodes, light load): FLUX
+hold per call 0.84 and 1.41 s, the arm commanded for 37-38% of the 65 s timeout; pi0.5 0.04 s and 72%. MolmoBot's
+October gain (moving share 34% to 74%, score 0.43 to 0.60) is the size this lever had once.
+
+MolmoBot standard success against FLUX load (v6 runs pooled, 100 episodes; FLUX sessions started in the 60 s before
+to 10 s after the MolmoBot episode's start, an outcome-free window): low tercile 20/33, mid 15/33, high 13/34. About
+1.7 sigma; consistent with load mattering, not proof. (A window to each episode's end gave 25/16/7, but failed episodes
+run longer, so that one is confounded.)
+
+The planned test (MolmoBot for every MolmoSpaces session, FLUX idle there) cannot isolate anything when one container
+serves RoboLab too, so it is not built.
+
+Office hours 19 Nov (data.json changelog), what the top teams said: noisy scores, run a change twice; fine-tuning gave
+small gains, mostly on task types the base model saw less ("open"); choose the model per task type; speed matters,
+make the server answer fast; a local test setup saves submissions. This lowers the fine-tune lever and raises speed.
+
+Instrumentation (`a22de98e`, logging only): each session's end logs its lane, calls, queue time and model time; FLUX
+sessions also log the round trip to BFL's backend and the backend's own `infer_ms`. Built as
+`molmobot-flux-v6-timing` (same command as v6). One run of it tells where FLUX's time goes in the packed container:
+queue (too many sessions per lane), backend compute (the DiT), or the transfer around it.

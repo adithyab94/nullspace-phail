@@ -102,7 +102,7 @@ def _warm_observation() -> dict[str, Any]:
     })
 
 
-@cfn.config(revision=None, subfolder=None, backend_port=9000, cpu_text_encoder=False)
+@cfn.config(revision=None, subfolder=None, backend_port=9000, cpu_text_encoder=False, num_inference_steps=None)
 def flux3_action_model(
     checkpoint: str,
     revision: str | None,
@@ -110,11 +110,13 @@ def flux3_action_model(
     flux_python: str,
     backend_port: int,
     cpu_text_encoder: bool,
+    num_inference_steps: int | None,
 ) -> Model:
     """The policy package at `checkpoint`, served by `backend.py` in BFL's interpreter `flux_python`.
 
     `checkpoint` is a Hugging Face repository id, with a `revision` and a `subfolder`, or a local directory with
     neither. `cpu_text_encoder` keeps the text encoder (8.9 GB) off the GPU, for a GPU that serves another model too.
+    `num_inference_steps` replaces the package's sampling steps (4 for the DROID packages); each step is one DiT pass.
     """
     # `-P` keeps this directory off the module path, so a positronic module here cannot shadow one of BFL's.
     command: list[str | Path] = [
@@ -129,6 +131,8 @@ def flux3_action_model(
     for flag, value in (('--revision', revision), ('--subfolder', subfolder)):
         if value is not None:
             command += [flag, value]
+    if num_inference_steps is not None:
+        command += ['--num-inference-steps', str(num_inference_steps)]
     if cpu_text_encoder:
         command.append('--cpu-text-encoder')
     backend = subprocess.Popen(command)
@@ -138,6 +142,7 @@ def flux3_action_model(
         'revision': revision,
         'subfolder': subfolder,
         'cpu_text_encoder': cpu_text_encoder,
+        'num_inference_steps': num_inference_steps,
     }
     model = Flux3ActionModel(backend, backend_port, meta)
     try:

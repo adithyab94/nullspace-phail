@@ -180,6 +180,18 @@ def test_cpu_text_encoder_reaches_the_backend_as_its_flag(tmp_path):
     assert _log(tmp_path)[0]['argv'][-1] == '--cpu-text-encoder'
 
 
+def test_sampling_steps_reach_the_backend_as_its_flag(tmp_path):
+    model = server.flux3_action_model(
+        checkpoint=str(tmp_path),
+        flux_python=_flux_python(tmp_path, bfl_stand_in.Mode.SERVE),
+        backend_port=_free_port(),
+        num_inference_steps=3,
+    )
+    assert model.meta()['num_inference_steps'] == 3
+    model.close()
+    assert _log(tmp_path)[0]['argv'][-2:] == ['--num-inference-steps', '3']
+
+
 def test_a_warm_up_the_backend_refuses_fails_the_load_and_stops_the_backend(tmp_path):
     with pytest.raises(TextAnswer, match='the policy refused the request'):
         server.flux3_action_model(

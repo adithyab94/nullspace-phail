@@ -97,6 +97,9 @@ def main(argv: list[str] | None = None) -> None:
         action='store_true',
         help='keep the 8.9 GB text encoder on the CPU and encode each new caption there, to share the GPU',
     )
+    parser.add_argument(
+        '--num-inference-steps', type=int, help="replace the package's sampling steps; each step is one DiT pass"
+    )
     args = parser.parse_args(argv)
 
     # FOOTGUN: without this capture the warm-up dies on "Inplace update to inference tensor outside
@@ -114,6 +117,7 @@ def main(argv: list[str] | None = None) -> None:
         device='cuda',
         dtype='bfloat16',
         offload_text_encoder=True,
+        settings=None if args.num_inference_steps is None else {'num_inference_steps': args.num_inference_steps},
     )
     if args.cpu_text_encoder:
         # BFL's offload keeps the encoder on the CPU but moves it to the GPU for each new caption, which needs

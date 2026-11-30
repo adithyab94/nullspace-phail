@@ -1350,3 +1350,19 @@ Instrumentation (`a22de98e`, logging only): each session's end logs its lane, ca
 sessions also log the round trip to BFL's backend and the backend's own `infer_ms`. Built as
 `molmobot-flux-v6-timing` (same command as v6). One run of it tells where FLUX's time goes in the packed container:
 queue (too many sessions per lane), backend compute (the DiT), or the transfer around it.
+
+Discord, 29 Nov (JL_W, `277cb28614d43d54`): up to 36 sessions open at once against one container, in groups of at
+most 12; in one submission 28 of the 55 molmo.lab_v5 episodes started within 2 minutes, in another over 50 minutes.
+Wall time per simulated second: lab 1.1, molmo.stage_2 3.5, RoboLab about 5.6, so lab bursts load the server most.
+Their queue reached 2.1 s per call (model 0.3 s); lab success 2/22 with a queue above 1 s, 13/33 below. They asked
+whether the schedule is the same for all teams. Our two v6 runs spread lab over 47 and 25 minutes (lab 24 and 20).
+
+FLUX batching: BFL compiles the DiT for one shape (`torch.compile(dynamic=False, mode="reduce-overhead")`, CUDA
+graphs); the math carries a batch dimension, so a batched path needs a graph per batch size and a batched
+`predict_from_composite`. `predict_from_composite` keeps no state between calls (the history queue is only in
+`select_action`), so sessions do not leak into each other.
+
+`v6-timing` (`molmobot-flux-v6-timing` = `sha256:05a6caf6d5171b007014ff8d19d27e6e643ea2770b27d14390c04677a1485971`,
+v6 plus the timing log lines) submitted on the user's go: `f38be3926aefac3`, 30 Nov 09:10 UTC.
+**Prediction:** Total 0.43-0.49 (v6 runs 0.484, 0.429; the schedule decides). FLUX backend time per call 0.6-1.0 s,
+FLUX queue per call during lab bursts above 2 s; MolmoBot model time 0.20-0.30 s.

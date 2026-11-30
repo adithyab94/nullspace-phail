@@ -1,6 +1,7 @@
 """The FLUX 3 Action server, run against a stand-in for BFL's interpreter and its RoboLab server."""
 
 import json
+import logging
 import os
 import socket
 import sys
@@ -20,6 +21,7 @@ from positronic.offboard import roboarena
 from positronic.offboard.client import InferenceClient
 from positronic.offboard.server import PolicyServer
 from positronic.policy import keys as policy_keys
+from positronic.vendors import flux3_action
 from positronic.vendors.flux3_action import server
 from positronic.vendors.flux3_action.tests import bfl_stand_in
 
@@ -194,3 +196,29 @@ def test_a_backend_that_exits_fails_the_load(tmp_path):
     exits.chmod(0o755)
     with pytest.raises(RuntimeError, match='exited with code 3'):
         server.flux3_action_model(checkpoint=REPOSITORY, flux_python=str(exits), backend_port=_free_port())
+
+
+class _AnsweringClient:
+    """A backend client that answers each call at once, with the backend's own timing."""
+
+    def __init__(self, infer_ms: float):
+        self.infer_ms = infer_ms
+
+    def infer(self, obs):
+        return {flux3_action.ACTIONS: [np.zeros(8)], 'server_timing': {'infer_ms': self.infer_ms}}
+
+
+def test_a_session_end_logs_its_flux_calls_and_the_backends_time(caplog):
+    model = server.Flux3ActionModel.__new__(server.Flux3ActionModel)
+    model._latency = {}
+    model._client = _AnsweringClient(infer_ms=120.0)
+    model('obs', session_id='a')
+    model._client.infer_ms = 300.0
+    model('obs', session_id='a')
+    with caplog.at_level(logging.INFO, logger='positronic.vendors.flux3_action.server'):
+        model.end_session('a')
+        model.end_session('a')  # a second end has nothing left to log
+    lines = [r.getMessage() for r in caplog.records]
+    assert len(lines) == 1
+    assert 'Session a: FLUX 2 calls' in lines[0]
+    assert 'backend mean 210 ms max 300 ms' in lines[0]

@@ -9,7 +9,9 @@ Usage
       --model.subfolder=variants/gd
 """
 
+import logging
 import subprocess
+import time
 from functools import partial
 from pathlib import Path
 from typing import Any
@@ -34,6 +36,8 @@ from positronic.vendors.flux3_action import codecs
 
 BACKEND_SCRIPT = Path(__file__).with_name('backend.py')
 
+logger = logging.getLogger(__name__)
+
 
 class Flux3ActionModel(Model):
     """FLUX 3 Action behind BFL's server in a child process, which this model owns."""
@@ -42,9 +46,30 @@ class Flux3ActionModel(Model):
         self._backend = backend
         self._client = RoboarenaClient(port=port)
         self._meta = meta
+        # Per session: calls, round trip seconds, longest round trip, backend milliseconds, longest backend call.
+        self._latency: dict[str, list[float]] = {}
 
     def __call__(self, obs: Obs, *, session_id: str) -> list[dict[str, Any]]:
-        return [{ACTION: action} for action in self._client.infer(obs)[flux3_action.ACTIONS]]
+        start = time.monotonic()
+        answer = self._client.infer(obs)
+        elapsed = time.monotonic() - start
+        backend_ms = float((answer.get('server_timing') or {}).get('infer_ms') or 0.0)
+        latency = self._latency.setdefault(session_id, [0, 0.0, 0.0, 0.0, 0.0])
+        latency[0] += 1
+        latency[1] += elapsed
+        latency[2] = max(latency[2], elapsed)
+        latency[3] += backend_ms
+        latency[4] = max(latency[4], backend_ms)
+        return [{ACTION: action} for action in answer[flux3_action.ACTIONS]]
+
+    def end_session(self, session_id: str) -> None:
+        """Log the session's FLUX calls: the round trip to the backend, and the backend's own time within it."""
+        if latency := self._latency.pop(session_id, None):
+            calls, total, longest, backend_ms, backend_max = latency
+            logger.info(
+                f'Session {session_id}: FLUX {calls:.0f} calls, round trip mean {1000 * total / calls:.0f} ms '
+                f'max {1000 * longest:.0f} ms, backend mean {backend_ms / calls:.0f} ms max {backend_max:.0f} ms'
+            )
 
     def meta(self) -> dict[str, Any]:
         return self._meta

@@ -1199,3 +1199,24 @@ def test_calls_in_one_lane_run_one_at_a_time(start_server):
     while len(model.ended) < 3 and time.monotonic() < deadline:
         time.sleep(0.01)
     assert len(model.ended) == 3
+
+
+def test_a_session_logs_its_calls_queue_and_model_time_when_it_ends(stub_server, caplog):
+    host, port, _server, _policy = stub_server
+    client = InferenceClient(
+        client_websocket.WebsocketClientWire(), wire.HostPortAddress(host, port, wire.SESSION_PATH, '')
+    )
+    with caplog.at_level(logging.INFO, logger='positronic.offboard.server'):
+        session = client.new_session()
+        session_id = session.session_id
+        session.infer({'image': 'test'})
+        session.infer({'image': 'test'})
+        session.close()
+        deadline = time.monotonic() + 10
+        lines = []
+        while time.monotonic() < deadline and not lines:
+            lines = [r.getMessage() for r in caplog.records if f'Session {session_id}: lane' in r.getMessage()]
+            time.sleep(0.02)
+    assert len(lines) == 1
+    assert '2 calls, queued mean ' in lines[0]
+    assert ', model mean ' in lines[0]

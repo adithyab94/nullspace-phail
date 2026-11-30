@@ -171,7 +171,32 @@ class PolicyServer:
         session_id: str,
         infer_lane: Callable[[Obs], str],
     ) -> None:
-        """Answer observations until the client ends this session or disconnects."""
+        """Answer observations until the client ends this session or disconnects.
+
+        At the end, one log line gives the session's calls, the time they queued for their lane and the time the
+        model took, which tells a slow model from a crowded one.
+        """
+        # calls, queued seconds, longest queue, model seconds, longest model call, lane
+        stats: list[Any] = [0, 0.0, 0.0, 0.0, 0.0, '']
+        try:
+            await self._answer_until_end(conn, infer, session_id, infer_lane, stats)
+        finally:
+            calls, queued, queued_max, model_s, model_max, lane = stats
+            if calls:
+                logger.info(
+                    f'Session {session_id}: lane {lane!r}, {calls} calls, queued mean {1000 * queued / calls:.0f} ms '
+                    f'max {1000 * queued_max:.0f} ms, model mean {1000 * model_s / calls:.0f} ms '
+                    f'max {1000 * model_max:.0f} ms'
+                )
+
+    async def _answer_until_end(
+        self,
+        conn: server_wire.ServerConnection,
+        infer: Callable[[Obs], Any],
+        session_id: str,
+        infer_lane: Callable[[Obs], str],
+        stats: list[Any],
+    ) -> None:
         while True:
             message = await conn.receive()
             self._last_activity = time.monotonic()
@@ -186,9 +211,12 @@ class PolicyServer:
             try:
                 # Plain acquire, not the keepalive helper: the client is awaiting a ``result`` and would
                 # mis-parse a ``waiting`` message. Its ``infer_timeout`` bounds the wait.
-                lock = self._lane_lock(infer_lane(raw_obs), session_id)
+                lane = infer_lane(raw_obs)
+                lock = self._lane_lock(lane, session_id)
+                queued_from = time.monotonic()
                 with timing.phase(protocol.TIMING_QUEUED):
                     await lock.acquire()
+                model_from = time.monotonic()
                 try:
                     with timing.phase(protocol.TIMING_INFER):
                         work = asyncio.create_task(asyncio.to_thread(timing.infer, infer, raw_obs))
@@ -200,6 +228,13 @@ class PolicyServer:
                             raise
                 finally:
                     lock.release()
+                done = time.monotonic()
+                stats[0] += 1
+                stats[1] += model_from - queued_from
+                stats[2] = max(stats[2], model_from - queued_from)
+                stats[3] += done - model_from
+                stats[4] = max(stats[4], done - model_from)
+                stats[5] = lane
                 answer = serialise({protocol.RESULT: actions, protocol.TIMING: timing.report()})
                 await conn.send(answer)
             except wire.PeerDisconnected:

@@ -1431,3 +1431,5 @@ diagnostics: `pull: pending`, `container_started: false`, no startup log, no pol
 never started, so nothing about the image was tested. (The 24 Nov router-v1 crash said "each on a fault of the
 policy", `policy_setup_crash`.) Image 38.9 GB compressed (v6-timing 33.1 GB), under the 50 GB limit. The rules say
 failed submissions count, so both of today's slots are probably used.
+
+The organizers refunded the slot. `v7-sd` resubmitted (same digest): `53e9fd2f88b6ae6a`, 30 Nov. Prediction unchanged.

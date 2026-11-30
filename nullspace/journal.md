@@ -1366,3 +1366,24 @@ graphs); the math carries a batch dimension, so a batched path needs a graph per
 v6 plus the timing log lines) submitted on the user's go: `f38be3926aefac3`, 30 Nov 09:10 UTC.
 **Prediction:** Total 0.43-0.49 (v6 runs 0.484, 0.429; the schedule decides). FLUX backend time per call 0.6-1.0 s,
 FLUX queue per call during lab bursts above 2 s; MolmoBot model time 0.20-0.30 s.
+
+**v6-timing result** (`f38be3926aefac3`): molmo.stage_2 0.48, molmo.lab_v5 0.455, robolab.stage_2 0.549,
+robolab.lab_v5 0.40. MolmoSpaces 0.467, RoboLab 0.471, **Total 0.469**. One container again (the four part logs are
+overlapping time slices of one log: 211 sessions, 156 FLUX, 55 MolmoBot). RoboLab ran 09:31-11:05, MolmoSpaces
+09:53-10:23 inside it.
+
+| | measured | predicted | |
+|---|---|---|---|
+| Total | 0.469 | 0.43-0.49 | hit |
+| FLUX backend per call | 1.19 s (1.13 alone, 1.25-1.36 while MolmoBot runs) | 0.6-1.0 s | miss, slower |
+| FLUX queue per call, MolmoSpaces overlap 09:55-10:10 | 1.6-2.8 s (max 8.9 s) | above 2 s | hit |
+| MolmoBot model per call | 0.32 s (queue 0.12 s) | 0.20-0.30 s | miss by 0.02 |
+
+FLUX is the bottleneck: 4811 calls x 1.19 s = 95 min of compute in a 94 min run, so the one FLUX lane was busy the
+whole time. Queue over the run 1.07 s per call on top of 1.19 s compute; it fell to 0.1-0.3 s only after MolmoSpaces
+ended (10:30+). MolmoBot queue time does not predict success on molmo.stage_2 (terciles 8/16, 6/16, 10/18). FLUX
+episodes cannot be joined to their queue: the episode data covers molmo.stage_2 only.
+
+Reading: removing the queue would roughly halve FLUX's time per call during the overlap; whether that moves RoboLab
+is not measured. The gap to 10th place is RoboLab (ours 0.47, top-10 median about 0.58), and RoboLab is all FLUX.
+Script: `nullspace/tools/timing_from_log.py <results dir>`.

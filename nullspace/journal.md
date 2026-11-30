@@ -1440,3 +1440,8 @@ image that ran is 47.7-48.7 GB. The extra 7.1 GB package was added on top of gd-
 error text does not name the size, so this is the best explanation, not a confirmed one. Rebuild: a FLUX base with
 only `variants/sd-fp8r` (`flux3-sd-fp8r-base`), then `molmobot-flux-v7-sd-slim` on it. Check the unpacked size of
 every image against 55 GB before submitting.
+
+**Correction:** the organizers wrote (30 Nov, 15:23) that both `v7-sd` runs failed on their side, "a package server
+outside our platform did not answer while we started your image", now fixed; neither run counts. The size explanation
+above was wrong. The slim rebuild filled the local disk and was abandoned; local images and build caches were pruned.
+`v7-sd` resubmitted, same digest: `2c323328b05ebdd7`. Prediction unchanged.

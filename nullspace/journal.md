@@ -1523,3 +1523,9 @@ fetch 401. Built ahead so a bad v8 result costs no day.
 v9 checks: 50,335,730,395 bytes by docker (limit 55e9 as the platform counts, about 0.4 GB more),
 `ROUTER_COMMAND=molmobot_flux_lab_flow3_sd2`; in the image: steps 2, all else as v7-sd-slim; the backend in the image
 takes `--num-inference-steps`. Local copy removed, caches pruned.
+v8 smoke `4d8531d2490229c9` (private `robolab.subset_12`, 11:28-11:37 UTC): finished, no errors in the log,
+**0.75 (8/12)**. Earlier FLUX images on the same 12: v1 0.667 (6), v2 0.639 (5) (4-step gd, slower); the same 5 tasks
+solved plus GrabABagel, RubiksCubeAndBanana, StackYellowOnRed. FLUX 215 calls, queue mean 65 ms (max 1.1 s), model
+mean 343 ms, **max 861 ms** (limit 15 s). Holds per episode: sum median 3.0 s (max 12.1 s), longest hold median
+0.63 s. Light load (12 episodes, no MolmoBot), so the board's queue will be longer. Safe to submit; the score says
+little (one episode = 0.083, and sd + h16 both differ from v1/v2).

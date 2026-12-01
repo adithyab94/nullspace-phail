@@ -1511,3 +1511,12 @@ v8 checks: 50,335,729,524 bytes unpacked by docker (about 50.8e9 as the platform
 `ROUTER_COMMAND=molmobot_flux_lab_flow3_sd_h16`, anonymous manifest fetch 401. In the image, against v7-sd-slim's
 command: horizon 1.067 s (was none), all else equal (lead 0.267 s, fps 15, sd-fp8r, MolmoBot flow 3, skips 4/4).
 Local copy removed, caches pruned. Waits for the user's go and a free slot (2 Dec, 00:00 UTC).
+
+Private smoke run of v8 on `robolab.subset_12` (user's go, at most about 3 credits of 19.5): `4d8531d2490229c9`,
+10:51 UTC. Purpose: v8 starts, no call near 15 s, FLUX calls and queue with twice the replanning. 12 episodes cannot
+judge the score (one episode moves it 0.083).
+
+**v9** (`molmobot_flux_lab_flow3_sd2`): v7-sd-slim with the sd-fp8r package sampled in 2 steps; pipeline as v7
+(no horizon cap). One change against v7, so it is measured on its own. Image `molmobot-flux-v9-sd2` =
+`sha256:f00ecbe885f1904c46f8d4805e16551129c04c18feccaae8535eaf2929ad8348` (same patch layer recipe), anonymous
+fetch 401. Built ahead so a bad v8 result costs no day.

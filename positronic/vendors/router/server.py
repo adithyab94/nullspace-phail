@@ -174,6 +174,23 @@ COMMANDS = {
         ),
         pipeline=flux_pipeline,
     ),
+    # v7-sd with the step-distilled package sampled in 2 steps, not 1: each call about 0.3 s more on the backend
+    # (0.34 s at 1 step on v7-sd-slim, 1 Dec). Tests whether a second step buys back skill the distillation lost.
+    'molmobot_flux_lab_flow3_sd2': serve.override(
+        model=routed_flux_model.override(
+            molmobot_instruction=GENERATED_INSTRUCTION,
+            molmobot=molmobot_model.override(num_flow_steps=3, frame_lag=0, skip_steps=LEAD_STEPS),
+            flux=flux3_action_model.override(
+                checkpoint=FLUX_CHECKPOINT,
+                revision=FLUX_REVISION,
+                subfolder='variants/sd-fp8r',
+                flux_python=FLUX_PYTHON,
+                cpu_text_encoder=True,
+                num_inference_steps=2,
+            ),
+        ),
+        pipeline=flux_pipeline,
+    ),
     # v7-sd with FLUX replanning twice as often: each chunk plays at most 16 steps (1.07 s), not the 28 left of
     # FLUX's 32 after the skip. Calls now take about 0.34 s on the backend (v7-sd-slim, 1 Dec), down from 1.19 s,
     # so FLUX can afford more of them. MolmoBot's chunk (12 steps after its skip) is under the cap and runs as before.
@@ -210,6 +227,7 @@ FLUX_COMMANDS = (
     'molmobot_flux_lab_flow3_flux3',
     'molmobot_flux_lab_flow3_sd',
     'molmobot_flux_lab_flow3_sd_h16',
+    'molmobot_flux_lab_flow3_sd2',
     'molmobot_flux_split_test',
     'flux_only',
 )

@@ -1520,3 +1520,6 @@ judge the score (one episode moves it 0.083).
 (no horizon cap). One change against v7, so it is measured on its own. Image `molmobot-flux-v9-sd2` =
 `sha256:f00ecbe885f1904c46f8d4805e16551129c04c18feccaae8535eaf2929ad8348` (same patch layer recipe), anonymous
 fetch 401. Built ahead so a bad v8 result costs no day.
+v9 checks: 50,335,730,395 bytes by docker (limit 55e9 as the platform counts, about 0.4 GB more),
+`ROUTER_COMMAND=molmobot_flux_lab_flow3_sd2`; in the image: steps 2, all else as v7-sd-slim; the backend in the image
+takes `--num-inference-steps`. Local copy removed, caches pruned.

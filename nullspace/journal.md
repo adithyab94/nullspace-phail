@@ -1458,3 +1458,27 @@ Slim images: `flux3-sd-fp8r-base` = `sha256:77b433c09ea16bac008553cc7c5b35d48bce
 50.34 GB unpacked by docker (limit 55.00 GB as the platform counts, which reads about 0.4 GB more), 79k files,
 `ROUTER_COMMAND=molmobot_flux_lab_flow3_sd`, sd-fp8r config 1 step, no token, anonymous manifest fetch 401.
 On the user's go, a timed job submits it at 00:00:30 UTC on 1 Dec. Prediction as for v7-sd.
+
+### 1 Dec: v7-sd-slim result — speed helps RoboLab
+
+`194222ea721c348e` (`molmobot-flux-v7-sd-slim`, 1-step sd-fp8r): molmo.stage_2 0.580, molmo.lab_v5 0.382,
+robolab.stage_2 0.616, robolab.lab_v5 0.473. MolmoSpaces 0.476, RoboLab 0.541, **Total 0.508**, our best (v6 best
+0.484). Board `competition.sim_stage_2_v5`: **13th**; 10th (Loop) 0.532, 11th 0.527, 12th 0.524. Gap to 10th +0.024.
+
+| Measure | Result | Predicted | |
+|---|---|---|---|
+| FLUX backend per call | 0.34 s (v6 1.19) | 0.35-0.55 s | hit (just under) |
+| FLUX queue mean | 0.23 s (v6 1.07), max 2.8 s | below 0.3 s | hit |
+| RoboLab wall time | stage_2 48 min; lab_v5 132 min (00:43-02:55) | about 60 min | miss |
+| Total | 0.508 | 0.40-0.52 | hit |
+| RoboLab gain over v6 mean (0.474) | +0.067 | >0.05 means speed matters | **speed matters** |
+
+RoboLab per part against the three v6-family runs: stage_2 0.616 vs 0.535/0.502/0.549 (+0.087 over their mean),
+lab_v5 0.473 vs 0.473/0.400/0.400 (+0.049). MolmoSpaces 0.476 vs 0.467/0.410/0.467: unchanged, as expected (FLUX
+does not serve it). So 1-step distillation does not cost enough skill to cancel the speed gain. One run only; the
+v6 RoboLab spread across runs was 0.448-0.502, so this is about 1.3 spreads above the top, suggestive not settled.
+lab_v5's long wall time is the platform's pacing: after 01:40 FLUX got only 100-200 calls per 5 min with queue near
+0, so the server idled; not ours.
+
+Next: re-run the same digest in today's second slot to confirm (the final entry must be measured twice). If it holds,
+the remaining lever is RoboLab skill, not speed.

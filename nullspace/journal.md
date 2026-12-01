@@ -1507,3 +1507,7 @@ Image: one layer over v7-sd-slim (`docker/Dockerfile.patch-molmobot-flux`, only 
 unchanged within noise (25-31 of 50). Direction on FLUX parts uncertain, about 55% that it helps: lab 20-28 of 55,
 RoboLab pooled 0.50-0.60. Total 0.47-0.55. Rule: keep v8 if its FLUX parts (molmo.lab_v5 + RoboLab, 160 episodes)
 beat v7-sd-slim's two-run mean by 6+ episodes; within +-5, keep v7-sd-slim (fewer calls, measured); worse by 6+, drop.
+v8 checks: 50,335,729,524 bytes unpacked by docker (about 50.8e9 as the platform counts; limit 55e9),
+`ROUTER_COMMAND=molmobot_flux_lab_flow3_sd_h16`, anonymous manifest fetch 401. In the image, against v7-sd-slim's
+command: horizon 1.067 s (was none), all else equal (lead 0.267 s, fps 15, sd-fp8r, MolmoBot flow 3, skips 4/4).
+Local copy removed, caches pruned. Waits for the user's go and a free slot (2 Dec, 00:00 UTC).

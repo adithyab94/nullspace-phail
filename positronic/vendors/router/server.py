@@ -174,6 +174,23 @@ COMMANDS = {
         ),
         pipeline=flux_pipeline,
     ),
+    # v7-sd with FLUX replanning twice as often: each chunk plays at most 16 steps (1.07 s), not the 28 left of
+    # FLUX's 32 after the skip. Calls now take about 0.34 s on the backend (v7-sd-slim, 1 Dec), down from 1.19 s,
+    # so FLUX can afford more of them. MolmoBot's chunk (12 steps after its skip) is under the cap and runs as before.
+    'molmobot_flux_lab_flow3_sd_h16': serve.override(
+        model=routed_flux_model.override(
+            molmobot_instruction=GENERATED_INSTRUCTION,
+            molmobot=molmobot_model.override(num_flow_steps=3, frame_lag=0, skip_steps=LEAD_STEPS),
+            flux=flux3_action_model.override(
+                checkpoint=FLUX_CHECKPOINT,
+                revision=FLUX_REVISION,
+                subfolder='variants/sd-fp8r',
+                flux_python=FLUX_PYTHON,
+                cpu_text_encoder=True,
+            ),
+        ),
+        pipeline=pipeline.override(horizon_sec=16 / FPS),
+    ),
     # A test on MolmoSpaces' pick tasks: objects whose name starts with "s" to MolmoBot, the rest to FLUX, so one run
     # serves both routes at once, as the v5 set's MolmoSpaces part does.
     'molmobot_flux_split_test': serve.override(
@@ -192,6 +209,7 @@ FLUX_COMMANDS = (
     'molmobot_flux_lab_flow3',
     'molmobot_flux_lab_flow3_flux3',
     'molmobot_flux_lab_flow3_sd',
+    'molmobot_flux_lab_flow3_sd_h16',
     'molmobot_flux_split_test',
     'flux_only',
 )

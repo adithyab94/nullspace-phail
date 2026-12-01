@@ -1482,3 +1482,28 @@ lab_v5's long wall time is the platform's pacing: after 01:40 FLUX got only 100-
 
 Next: re-run the same digest in today's second slot to confirm (the final entry must be measured twice). If it holds,
 the remaining lever is RoboLab skill, not speed.
+
+### 1 Dec: the gap moved to MolmoSpaces lab; v8 = FLUX replans twice as often
+
+Board 1 Dec (v5): 10th Loop 0.532 (MolmoSpaces 0.533, RoboLab 0.531). Top-10 RoboLab 0.531-0.665, MolmoSpaces
+0.495-0.771. Ours 0.476 / 0.541: RoboLab is now inside the top-10 range; MolmoSpaces is the weak side.
+molmo.stage_2 29/50 (MolmoBot alone 31): faster FLUX gave MolmoBot its GPU back. molmo.lab_v5 is flat across four
+runs of this container (24, 20, 25, 21 of 55): speed did not move it. 23 of the 55 lab tasks are 0 of 4 in all four
+(drawers, flips, stacking, blocks/knife/pen in containers). MolmoBot (router-v2) solved 8 lab tasks once each,
+two of them our 0 of 7 (bottle on top of book, yellow block in cup): one trial each, too thin to route on. The finale
+uses unpublished tasks, so per-task routing fitted to published ones may not carry over; general control may.
+
+Re-run of v7-sd-slim submitted 08:35 UTC: `332c67ee3dd12ae5` (same digest).
+
+**v8** (`molmobot_flux_lab_flow3_sd_h16`): v7-sd-slim with every chunk capped at 16 steps (1.07 s). FLUX's chunk is
+32 steps, 4 skipped, so it played 28 (1.87 s) open loop; now it replans after 16. MolmoBot's chunk is 12 steps after
+its skip, under the cap, so MolmoBot runs as before. The lead (4 steps, 0.27 s) is one setting for both models, so
+it stays: FLUX's call is about 0.7 s end to end (0.34 s model, 0.23 s queue, transfer), so each FLUX chunk still
+waits about 0.45 s, now twice as often. RTC failed on 11 Nov because a call outlasted the chunk; here it does not.
+Image: one layer over v7-sd-slim (`docker/Dockerfile.patch-molmobot-flux`, only `router/server.py` and
+`ROUTER_COMMAND` change): `molmobot-flux-v8-sd-h16` = `sha256:f319fab23df7ba4a5b950bfcb209019615210cc0700aa5f9baf6c99179b5db29`.
+
+**Prediction v8:** FLUX calls about 1.8x v7's (8157 -> 13000-16000), FLUX queue mean 0.25-0.6 s. molmo.stage_2
+unchanged within noise (25-31 of 50). Direction on FLUX parts uncertain, about 55% that it helps: lab 20-28 of 55,
+RoboLab pooled 0.50-0.60. Total 0.47-0.55. Rule: keep v8 if its FLUX parts (molmo.lab_v5 + RoboLab, 160 episodes)
+beat v7-sd-slim's two-run mean by 6+ episodes; within +-5, keep v7-sd-slim (fewer calls, measured); worse by 6+, drop.

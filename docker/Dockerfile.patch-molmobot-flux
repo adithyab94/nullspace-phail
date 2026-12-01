@@ -1,0 +1,20 @@
+# syntax=docker/dockerfile:1.7
+# A MolmoBot+FLUX router image with this checkout's router server over a pushed one: one file and the command
+# change; dependencies, weights and every other file stay byte-identical. No `RUN` step, and with `--link` the
+# build needs none of the base image's layers on the machine.
+#
+# Usage (from the repository root)
+#   docker buildx build --builder patch --platform linux/amd64 --provenance=false --sbom=false \
+#       -f docker/Dockerfile.patch-molmobot-flux --build-arg COMMAND=molmobot_flux_lab_flow3_sd_h16 \
+#       -t docker.io/<you>/nullspace-flux:<tag> --push .
+#
+# A change of a dependency, of the weights or of other source files needs docker/Dockerfile.serve-molmobot-flux.
+
+# molmobot-flux-v7-sd-slim
+ARG BASE=docker.io/adibrao/nullspace-flux@sha256:37269b64fbe80f38fee3c89f3f5adbb38ae2e9ba493cc8ca3b511bc1766ab88a
+FROM ${BASE}
+
+COPY --link positronic/vendors/router/server.py /positronic/positronic/vendors/router/server.py
+
+ARG COMMAND
+ENV ROUTER_COMMAND=${COMMAND}

@@ -1529,3 +1529,17 @@ solved plus GrabABagel, RubiksCubeAndBanana, StackYellowOnRed. FLUX 215 calls, q
 mean 343 ms, **max 861 ms** (limit 15 s). Holds per episode: sum median 3.0 s (max 12.1 s), longest hold median
 0.63 s. Light load (12 episodes, no MolmoBot), so the board's queue will be longer. Safe to submit; the score says
 little (one episode = 0.083, and sd + h16 both differ from v1/v2).
+
+### 1 Dec afternoon: v7-sd-slim re-run
+
+`332c67ee3dd12ae5` (same digest): molmo.stage_2 0.48 (24/50), molmo.lab_v5 0.345 (19/55), robolab.stage_2 0.649,
+robolab.lab_v5 about 0.49 (from the pooled score). MolmoSpaces 0.410, RoboLab 0.566, **Total 0.488**, 2 h 35 min.
+
+Two runs of v7-sd-slim: Total 0.508, 0.488 (mean 0.498); MolmoSpaces 0.476, 0.410 (mean 0.443); RoboLab 0.541, 0.566
+(mean 0.553). v6 family (3 runs): Total mean 0.461, MolmoSpaces 0.448, RoboLab 0.474. So the RoboLab gain holds
+(+0.08, both runs above every v6 run); MolmoSpaces did not move. The 1-step FLUX package is the new baseline.
+Baseline for the v8/v9 rule, FLUX parts in episodes: molmo.lab_v5 20 (21, 19), RoboLab 58.1 of 105 (56.8, 59.4);
+sum 78.1. Keep a candidate at 84 or more, drop at 72 or less.
+
+Board (1 Dec, 13:00 UTC): best entry shown (0.509, 13th); 10th now Natural Intelligence 0.547 (Sim XR jumped to
+0.583). Gap from our two-run mean: +0.049.

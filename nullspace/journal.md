@@ -1543,3 +1543,12 @@ sum 78.1. Keep a candidate at 84 or more, drop at 72 or less.
 
 Board (1 Dec, 13:00 UTC): best entry shown (0.509, 13th); 10th now Natural Intelligence 0.547 (Sim XR jumped to
 0.583). Gap from our two-run mean: +0.049.
+
+### 1 Dec: plan for 2 Dec (user's go)
+
+Both slots of 2 Dec: **v8 twice** (`sha256:f319fab2…b5db29`), timed at 00:00:30 UTC by `nullspace/tools/submit_v8_x2.sh`
+(re-checks anonymous 401 and the manifest before submitting; compressed 33.76e9, unpacked 50.34e9). v9 (2 steps)
+deferred: lab did not move between 4-step gd and 1-step sd (20-25 vs 19-21), and 2 steps gives back speed that was
+shown to matter; its likely effect is below one run's noise. Decision rule as written: FLUX-part episodes over the
+two runs, mean against 78.1; keep at 84+, drop at 72 or less, between stays v7-sd-slim. v7-sd-slim remains the default
+final entry. If the second daily slot ends, drop v9 first.

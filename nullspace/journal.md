@@ -1608,3 +1608,11 @@ platform counts; limit 55e9); `ROUTER_COMMAND=molmobot_flux_lab_flow3_sd_adaptiv
 max 0.9 s, offset 0.08 s, first 4, keep 4); MolmoBot skip 0, flow 3; FLUX skip 0, sd-fp8r; MolmoBot instruction
 pattern as v7; client spec `inference_lead {"statistic": "mean", "last": 5, "max_sec": 0.9}`. Local copy removed,
 caches pruned. Waits for the user's go (smoke, then slots).
+
+### 2 Dec: plan for 3 Dec (user's go, slots swapped)
+
+v10 smoke `7234bceacb3672b7` (private `robolab.subset_12`) submitted 10:50 UTC on the user's go.
+3 Dec, by `nullspace/tools/submit_v10_then.sh` (00:00:30 UTC): slot 1 = v10 (`sha256:a4d1674e…5a6d`) only if the smoke
+passed (flag file set by hand after review); else v7-sd-slim alone. After v10's run: slot 2 = v10 again if its
+FLUX-part episodes >= 84, else v7-sd-slim (`sha256:37269b64…ab88a`) so the last entry is v7. Pre-checks dry-run:
+both 401 anonymous, compressed 33.76e9.

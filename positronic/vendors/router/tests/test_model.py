@@ -260,3 +260,38 @@ def test_without_adaptive_skip_routes_keep_their_fixed_skip(router, models):
     out = router({keys.DESCRIPTOR: 'remote.robolab.droid'}, session_id='x')
     out2 = router({keys.DESCRIPTOR: 'remote.robolab.droid'}, session_id='x')
     assert out[0]['step'] == out2[0]['step'] == 4
+
+
+@pytest.mark.parametrize(
+    ('instruction', 'molmobot'),
+    [
+        ('Pick up the shiny silver kettle', True),
+        ('pick up the shaker.', True),
+        ('pick up the fork and place it on the bowl.', True),
+        ('Pick up the red teardrop keychain holder and place it in or on the tan ceramic bowl', True),
+        ('close the dresser.', True),
+        ('open the drawer.', True),
+        # Lab and RoboLab tasks write "put" or capitalise open/close: FLUX.
+        ('Pick up the marker and put it on the right side of the table', False),
+        ('Close the top drawer', False),
+        ('Open the book', False),
+        ('Flip over the plate', False),
+        # Real-robot tasks of the 10 November check: FLUX.
+        ('Put the marker in the bag', False),
+        ('Move the toy to the left', False),
+        ('Remove the pen from the cup and put the pen on the book', False),
+        ('Use the cloth to wipe the plate', False),
+    ],
+)
+def test_task_type_routing_ignores_the_descriptor(instruction, molmobot):
+    from positronic.vendors.router.instructions import MOLMOBOT_TASK
+
+    router = RoutedModel(
+        [Route('molmobot', _FakeModel('molmobot', 16), _FakeCodec('m')), Route('flux', _FakeModel('flux', 32), _FakeCodec('f'))],
+        prefixes={'': 'molmobot'},
+        default='flux',
+        instructions={'': MOLMOBOT_TASK},
+    )
+    expected = 'molmobot' if molmobot else 'flux'
+    for descriptor in ('', 'remote.molmo_spaces.droid', 'remote.robolab.droid'):
+        assert router.route_for(descriptor, instruction) == expected

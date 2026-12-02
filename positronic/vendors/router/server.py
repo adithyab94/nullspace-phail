@@ -24,7 +24,7 @@ from positronic.vendors.molmobot.server import molmobot_model
 from positronic.vendors.openpi import codecs as openpi_codecs
 from positronic.vendors.openpi import ensure_paligemma_tokenizer
 from positronic.vendors.openpi.server import openpi_model
-from positronic.vendors.router.instructions import GENERATED_INSTRUCTION
+from positronic.vendors.router.instructions import GENERATED_INSTRUCTION, MOLMOBOT_TASK
 from positronic.vendors.router.model import AdaptiveSkip, Route, RoutedModel
 
 MOLMO_SPACES = 'remote.molmo_spaces.'
@@ -254,6 +254,40 @@ COMMANDS = {
         ),
         pipeline=adaptive_pipeline,
     ),
+    # v7-sd-slim and v10 routed by task type alone (`MOLMOBOT_TASK`), not by descriptor: the empty prefix matches every
+    # descriptor, so the instruction decides. The simulators will send an empty descriptor, as the real robot does.
+    'molmobot_flux_lab_flow3_sd_tasktype': serve.override(
+        model=routed_flux_model.override(
+            molmobot_prefix='',
+            molmobot_instruction=MOLMOBOT_TASK,
+            molmobot=molmobot_model.override(num_flow_steps=3, frame_lag=0, skip_steps=LEAD_STEPS),
+            flux=flux3_action_model.override(
+                checkpoint=FLUX_CHECKPOINT,
+                revision=FLUX_REVISION,
+                subfolder='variants/sd-fp8r',
+                flux_python=FLUX_PYTHON,
+                cpu_text_encoder=True,
+            ),
+        ),
+        pipeline=flux_pipeline,
+    ),
+    'molmobot_flux_lab_flow3_sd_adaptive_tasktype': serve.override(
+        model=routed_flux_model.override(
+            molmobot_prefix='',
+            molmobot_instruction=MOLMOBOT_TASK,
+            molmobot=molmobot_model.override(num_flow_steps=3, frame_lag=0, skip_steps=0),
+            flux=flux3_action_model.override(
+                checkpoint=FLUX_CHECKPOINT,
+                revision=FLUX_REVISION,
+                subfolder='variants/sd-fp8r',
+                flux_python=FLUX_PYTHON,
+                cpu_text_encoder=True,
+            ),
+            flux_skip_steps=0,
+            adaptive_skip=adaptive_skip,
+        ),
+        pipeline=adaptive_pipeline,
+    ),
     # A test on MolmoSpaces' pick tasks: objects whose name starts with "s" to MolmoBot, the rest to FLUX, so one run
     # serves both routes at once, as the v5 set's MolmoSpaces part does.
     'molmobot_flux_split_test': serve.override(
@@ -275,6 +309,8 @@ FLUX_COMMANDS = (
     'molmobot_flux_lab_flow3_sd_h16',
     'molmobot_flux_lab_flow3_sd2',
     'molmobot_flux_lab_flow3_sd_adaptive',
+    'molmobot_flux_lab_flow3_sd_tasktype',
+    'molmobot_flux_lab_flow3_sd_adaptive_tasktype',
     'molmobot_flux_split_test',
     'flux_only',
 )

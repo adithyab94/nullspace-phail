@@ -16,6 +16,7 @@ FROM ${BASE}
 
 COPY --link positronic/vendors/router/server.py /positronic/positronic/vendors/router/server.py
 COPY --link positronic/vendors/router/model.py /positronic/positronic/vendors/router/model.py
+COPY --link positronic/vendors/router/instructions.py /positronic/positronic/vendors/router/instructions.py
 
 ARG COMMAND
 ENV ROUTER_COMMAND=${COMMAND}

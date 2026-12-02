@@ -9,3 +9,14 @@
 # instructions; of their 55 task names only one ("close the top drawer") starts with these verbs. MolmoBot fails the
 # lab tasks (8/55) where FLUX does far better (25/55).
 GENERATED_INSTRUCTION = r'(?i:pick up|open|close) the .+'
+
+# The task types MolmoBot serves, from the instruction alone: the descriptor will be empty in both simulators, as it
+# is on the real DROID robot (organizer update, 2 December), so it cannot choose the model. MolmoBot takes picks
+# ("Pick up the shiny silver kettle", "pick up the shaker."), pick-and-place written with "place"
+# ("pick up the fork and place it on the bowl.", "... and place it in or on / next to the ..."), and open/close written
+# in the generator's lower case with a full stop ("close the dresser."). Everything else goes to FLUX. On our logs:
+# 321 of 333 MolmoSpaces standard and pick-mini instructions match (the misses are open/close or RoboLab class
+# names), no MolmoSpaces lab instruction (they write "put"), 3 of 110 RoboLab instructions ("Pick up the orange
+# measuring cup", "Pick up the green vegetable block", "Pick up the banana and place it in the bowl"), and none of
+# the 10 real-robot tasks of the 10 November check ("Put the marker in the bag", "Move the toy to the left", ...).
+MOLMOBOT_TASK = r'(?i:pick up the (?:(?!\band\b).)+|pick up the .+ and place it .+)|(?:open|close) the .+\.'

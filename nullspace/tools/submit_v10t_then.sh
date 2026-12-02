@@ -1,7 +1,7 @@
 #!/bin/bash
-# 3 Dec: slot 1 = v10t (v10 + task-type routing) if its smoke test passed (flag file), else v7-sd-slim alone.
-# When v10's run ends: slot 2 = v10 again if its FLUX-part episodes (molmo.lab_v5 + RoboLab pooled x105) >= 84,
-# else v7-sd-slim, so the last entry is never a v10 that did not beat v7 (78.1).
+# 3 Dec: slot 1 = v10t (v10 adaptive lead + task-type routing) if the v10 smoke test passed (flag file), else v7t alone.
+# When v10t's run ends: slot 2 = v10t again if its FLUX-part episodes (molmo.lab_v5 + RoboLab pooled x105) >= 84,
+# else v7t, so the last entry is always a task-type-routed image and never a v10t that did not beat v7 (78.1).
 # Never prints the registry password or the API key.
 set -u
 S=/tmp/claude-1709003110/-home-adithya-balaji-projects-adithya-website/99ef1a1d-ca27-4946-b23e-8fb854bb527b/scratchpad
@@ -63,14 +63,14 @@ t=$(date -u -d "2026-12-03 00:00:30" +%s); now=$(date -u +%s); [ $t -gt $now ] &
 echo "$(date -u +%H:%M:%S) start"
 
 if [ ! -f $OK_FLAG ]; then
-  echo "v10 smoke not passed (no flag): slot 1 = v7-sd-slim, no slot 2"
+  echo "v10 smoke not passed (no flag): slot 1 = v7t, no slot 2"
   check $V7 || exit 1
   id=$(submit $V7 nullspace-v7t-20261203-r1); [ -n "$id" ] || exit 1
   watch $id v7t-r1-v5; echo "all done"; exit 0
 fi
 
 check $V10 || exit 1
-id1=$(submit $V10 nullspace-v10t-20261203-r1); [ -n "$id1" ] || { echo "v10 submit failed; slot 1 -> v7-sd-slim"; check $V7 && id=$(submit $V7 nullspace-v7t-20261203-r1) && [ -n "$id" ] && watch $id v7t-r1-v5; exit 0; }
+id1=$(submit $V10 nullspace-v10t-20261203-r1); [ -n "$id1" ] || { echo "v10t submit failed; slot 1 -> v7t"; check $V7 && id=$(submit $V7 nullspace-v7t-20261203-r1) && [ -n "$id" ] && watch $id v7t-r1-v5; exit 0; }
 watch $id1 v10t-r1-v5
 
 flux=$(python3 -c "
@@ -83,11 +83,11 @@ try:
   print(round(s['molmo.lab_v5']*55 + r, 1))
 except Exception: print(-1)
 ")
-echo "v10 r1 FLUX-part episodes: $flux (v7 baseline 78.1; >= 84 -> v10 again)"
+echo "v10t r1 FLUX-part episodes: $flux (v7 baseline 78.1; >= 84 -> v10t again)"
 if python3 -c "import sys; sys.exit(0 if float('$flux') >= 84 else 1)"; then
-  D=$V10; key=nullspace-v10t-20261203-r2; label=v10t-r2-v5; echo "slot 2 = v10 again"
+  D=$V10; key=nullspace-v10t-20261203-r2; label=v10t-r2-v5; echo "slot 2 = v10t again"
 else
-  D=$V7; key=nullspace-v7t-20261203-r1; label=v7t-r1-v5; echo "slot 2 = v7-sd-slim (last entry)"
+  D=$V7; key=nullspace-v7t-20261203-r1; label=v7t-r1-v5; echo "slot 2 = v7t (last entry)"
 fi
 check $D || exit 1
 id2=$(submit $D $key); [ -n "$id2" ] || exit 1

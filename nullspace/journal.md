@@ -1660,3 +1660,6 @@ Task-type images (pushed after the user restored push access, 11:38 UTC): `molmo
 bytes unpacked by docker (~50.74e9 as the platform counts). In the images: prefix '', pattern == MOLMOBOT_TASK; v10t
 adaptive (as v10), v7t fixed lead 4 (as v7-sd-slim); route_for gives the same model for '', molmo_spaces and robolab
 descriptors on six sample instructions. `submit_v10t_then.sh` prepared (v10t / v7t); not armed until the user's go.
+
+### 2 Dec — switched tonight's job to task-type images
+User gave the go. Stopped the v10 / v7-sd-slim job (descriptor routing). Armed `tools/submit_v10t_then.sh` for 3 Dec 00:00:30 UTC: slot 1 = v10t (`sha256:a763ced3…79fc`); slot 2 = v10t again if FLUX-part >= 84, else v7t (`sha256:b91a11c5…ab21`). Pre-checks pass for both: anonymous fetch 401, compressed 33.76e9, unpacked 50.34e9 by Docker (~50.74e9 platform). Prediction for v10t unchanged from v10 (Total 0.50–0.56): while the descriptor is still set, routing gives the same split as v10 on the published tasks, apart from 12 standard-task instructions the regex misses (those go to FLUX).

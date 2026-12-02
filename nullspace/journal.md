@@ -1616,3 +1616,21 @@ v10 smoke `7234bceacb3672b7` (private `robolab.subset_12`) submitted 10:50 UTC o
 passed (flag file set by hand after review); else v7-sd-slim alone. After v10's run: slot 2 = v10 again if its
 FLUX-part episodes >= 84, else v7-sd-slim (`sha256:37269b64…ab88a`) so the last entry is v7. Pre-checks dry-run:
 both 401 anonymous, compressed 33.76e9.
+
+### 2 Dec: organizer notes (Discord, Vlad) and the descriptor risk
+
+Vlad: episodes run on several instances of the image, at most 12 each, pulled from a queue; queue wait in our server
+counts as call time ("if your policy slows down when scenes interleave, we consider it a slower policy"); dispatching
+models by environment "goes against the competition goal, but doesn't disqualify", they will keep it disadvantaged by
+interleaving and **"remove explicit indicators of which sim or real environment is running if we find those"**. After
+jlamperez's note (molmo.lab_v5 sends ~0.6 calls per wall second per episode, molmo.stage_2 0.25, RoboLab 0.17) they
+consider capping load at ~12 real-time sessions per instance -> scores may shift between days; compare candidates
+against a same-period control.
+
+Risk: our router sends MolmoSpaces sessions to MolmoBot by descriptor prefix `remote.molmo_spaces.`. Without it every
+session goes to FLUX: molmo.stage_2 FLUX alone 0.14 (FLUX v1) vs 0.48-0.58 with MolmoBot -> about -0.09 Total.
+Descriptor-free fallback checked on logged instructions: MolmoBot iff `pick up the X` (no "and") or
+`pick up the X and place it ...` -> 164/172 standard instructions (the 8 misses are open/close, which go to FLUX),
+0 of the lab instructions, 3 of 110 RoboLab ("Pick up the orange measuring cup", "Pick up the green vegetable block",
+"Pick up the banana and place it in the bowl"). Real-robot descriptor and phrasing unknown. Not built yet; tonight's
+plan unchanged.

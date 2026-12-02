@@ -1,8 +1,11 @@
 import logging
 import re
+import time
+from collections import deque
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass
 from functools import partial
+from statistics import fmean
 from typing import Any
 
 from positronic import keys
@@ -27,6 +30,38 @@ class Route:
     skip_steps: int = 0
 
 
+@dataclass(frozen=True)
+class AdaptiveSkip:
+    """Drops from each answer the steps that the client's adaptive lead plays the old chunk over.
+
+    The client stack's ``DelayEstimate.mean(last, max_sec)`` requests each chunk as long before the old one ends as the
+    mean of its last ``last`` call delays (capped at ``max_sec``, and at the old chunk's length). The new chunk then
+    starts that lead after its observation, so its first ``round(lead * fps)`` steps are already past. The server
+    mirrors the client's estimate with its own delays: from a request's arrival (``inference_lane``) to the answer,
+    plus ``offset_sec`` for what the client sees beyond that (encoding, transfer, reading the answer). A session's
+    first call has no lead and drops ``first_steps``. At least ``min_keep`` steps always remain.
+    """
+
+    fps: float
+    last: int
+    max_sec: float
+    offset_sec: float
+    first_steps: int
+    min_keep: int = 4
+
+    def __post_init__(self):
+        if self.fps <= 0 or self.last < 1 or self.max_sec < 0 or self.first_steps < 0 or self.min_keep < 1:
+            raise ValueError(f'Invalid adaptive skip: {self}')
+
+
+class _SkipState:
+    """One session's call delays and the length of its last chunk, as the client sees them."""
+
+    def __init__(self, last: int):
+        self.delays: deque[float] = deque(maxlen=last)
+        self.last_len: int | None = None
+
+
 class RoutedModel(Model):
     """Serves each session with one of several models, chosen by the descriptor of its first observation.
 
@@ -39,6 +74,9 @@ class RoutedModel(Model):
 
     Each route is its own inference lane: a call to one route never waits for a call to another, while calls to one
     route still run one at a time. On one container, a long FLUX call no longer holds up MolmoBot's sessions.
+
+    With ``adaptive_skip``, every route's answers drop the steps that the client's adaptive lead covers, in place of
+    each route's fixed ``skip_steps``; the routes' models must not drop steps themselves.
     """
 
     def __init__(
@@ -47,6 +85,7 @@ class RoutedModel(Model):
         prefixes: dict[str, str],
         default: str,
         instructions: dict[str, str] | None = None,
+        adaptive_skip: AdaptiveSkip | None = None,
     ):
         self._routes = {r.name: r for r in routes}
         if len(self._routes) != len(routes):
@@ -61,6 +100,9 @@ class RoutedModel(Model):
         self._instructions = {prefix: re.compile(pattern) for prefix, pattern in (instructions or {}).items()}
         self._default = default
         self._sessions: dict[str, tuple[Route, Callable[[Obs], Any]]] = {}
+        self._adaptive_skip = adaptive_skip
+        self._skip_states: dict[str, _SkipState] = {}
+        self._arrived: dict[str, float] = {}
 
     def route_for(self, descriptor: str, instruction: str = '') -> str:
         for prefix, name in self._prefixes.items():
@@ -78,19 +120,43 @@ class RoutedModel(Model):
             instruction = str(first.get(keys.TASK) or '')
             route = self._routes[self.route_for(descriptor, instruction)]
             call = partial(self._call_route, route, session_id)
+            if self._adaptive_skip is not None:
+                self._skip_states[session_id] = _SkipState(self._adaptive_skip.last)
             self._sessions[session_id] = (route, route.codec.wrap(call))
             logger.info(f'Session {session_id}: descriptor {descriptor!r}, route {route.name}, task {instruction!r}')
         return self._sessions[session_id]
 
     def inference_lane(self, obs: Obs, *, session_id: str) -> str:
-        """The name of the session's route; the first observation chooses it, as ``__call__`` would."""
+        """The name of the session's route; the first observation chooses it, as ``__call__`` would.
+
+        The server asks before the call waits for its lane, so this is when the request arrived.
+        """
+        self._arrived[session_id] = time.monotonic()
         return self._session(obs, session_id)[0].name
 
-    @staticmethod
-    def _call_route(route: Route, session_id: str, encoded: dict) -> Any:
+    def _adaptive_steps(self, state: _SkipState, chunk_len: int) -> int:
+        skip = self._adaptive_skip
+        assert skip is not None
+        if not state.delays or state.last_len is None:
+            steps = skip.first_steps
+        else:
+            lead_sec = min(fmean(state.delays), skip.max_sec, state.last_len / skip.fps)
+            steps = round(lead_sec * skip.fps)
+        return max(0, min(steps, chunk_len - skip.min_keep))
+
+    def _call_route(self, route: Route, session_id: str, encoded: dict) -> Any:
+        state = self._skip_states.get(session_id)
+        if state is None:
+            result = route.model(encoded, session_id=session_id)
+            return result[route.skip_steps :] if route.skip_steps else result
+        arrived = self._arrived.pop(session_id, None) or time.monotonic()
         result = route.model(encoded, session_id=session_id)
-        if route.skip_steps:
-            result = result[route.skip_steps :]
+        steps = self._adaptive_steps(state, len(result))
+        if steps:
+            result = result[steps:]
+        assert self._adaptive_skip is not None
+        state.delays.append(time.monotonic() - arrived + self._adaptive_skip.offset_sec)
+        state.last_len = len(result)
         return result
 
     def __call__(self, obs: Obs, *, session_id: str) -> Any:
@@ -99,6 +165,8 @@ class RoutedModel(Model):
 
     def end_session(self, session_id: str) -> None:
         entry = self._sessions.pop(session_id, None)
+        self._skip_states.pop(session_id, None)
+        self._arrived.pop(session_id, None)
         if entry is not None:
             entry[0].model.end_session(session_id)
 

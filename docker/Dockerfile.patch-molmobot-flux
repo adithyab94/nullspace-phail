@@ -15,6 +15,7 @@ ARG BASE=docker.io/adibrao/nullspace-flux@sha256:37269b64fbe80f38fee3c89f3f5adbb
 FROM ${BASE}
 
 COPY --link positronic/vendors/router/server.py /positronic/positronic/vendors/router/server.py
+COPY --link positronic/vendors/router/model.py /positronic/positronic/vendors/router/model.py
 
 ARG COMMAND
 ENV ROUTER_COMMAND=${COMMAND}

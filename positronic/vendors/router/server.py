@@ -16,7 +16,7 @@ from positronic.offboard.server import serve
 from positronic.offboard.spec import PolicyDeployment
 from positronic.policy import Sequential
 from positronic.policy.codecs import ResizeMode, TransformImages
-from positronic.policy.processors import ChunkedSchedule, ConstantDuration
+from positronic.policy.processors import ChunkedSchedule, ConstantDuration, DelayEstimate
 from positronic.vendors.flux3_action import codecs as flux_codecs
 from positronic.vendors.flux3_action.server import flux3_action_model
 from positronic.vendors.molmobot import codecs as molmobot_codecs
@@ -25,7 +25,7 @@ from positronic.vendors.openpi import codecs as openpi_codecs
 from positronic.vendors.openpi import ensure_paligemma_tokenizer
 from positronic.vendors.openpi.server import openpi_model
 from positronic.vendors.router.instructions import GENERATED_INSTRUCTION
-from positronic.vendors.router.model import Route, RoutedModel
+from positronic.vendors.router.model import AdaptiveSkip, Route, RoutedModel
 
 MOLMO_SPACES = 'remote.molmo_spaces.'
 FPS = 15.0
@@ -71,6 +71,7 @@ def routed_model(molmobot, pi05, molmobot_codec, pi05_codec, pi05_skip_steps: in
     flux_skip_steps=LEAD_STEPS,
     molmobot_prefix=MOLMO_SPACES,
     molmobot_instruction=None,
+    adaptive_skip=None,
 )
 def routed_flux_model(
     flux: cfn.Config,
@@ -80,6 +81,7 @@ def routed_flux_model(
     flux_skip_steps: int,
     molmobot_prefix: str,
     molmobot_instruction: str | None,
+    adaptive_skip: AdaptiveSkip | None,
 ):
     """MolmoBot for sessions whose descriptor starts with ``molmobot_prefix``; FLUX 3 Action for all others.
 
@@ -103,6 +105,7 @@ def routed_flux_model(
         prefixes={molmobot_prefix: 'molmobot'},
         default='flux',
         instructions=None if molmobot_instruction is None else {molmobot_prefix: molmobot_instruction},
+        adaptive_skip=adaptive_skip,
     )
 
 
@@ -117,6 +120,31 @@ def pipeline(fps: float, horizon_sec: float | None, inference_lead_sec: float, c
     return PolicyDeployment(
         Sequential(schedule, TransformImages(640, 640, mode=ResizeMode.BOUND)), None, compress_images=compress_images
     )
+
+
+# The adaptive lead: the client requests each chunk as long before the old one ends as its last calls took (mean of
+# ADAPTIVE_LAST, capped at ADAPTIVE_MAX_SEC), so an answer arrives about when the old chunk ends and the arm does not
+# stop to wait. With the fixed 4-step lead, a FLUX call (about 0.7 s end to end on the board) left the arm still for
+# about 0.4 s of every 1.9 s chunk. The server drops the steps the lead covers (`AdaptiveSkip`), so each chunk still
+# starts where the arm is. The offset is what the client sees beyond the server's own time: encoding, transfer and
+# reading the answer (about 90 ms measured for MolmoBot in October).
+ADAPTIVE_LAST = 5
+ADAPTIVE_MAX_SEC = 0.9
+ADAPTIVE_OFFSET_SEC = 0.08
+
+
+@cfn.config(fps=FPS, horizon_sec=None, last=ADAPTIVE_LAST, max_sec=ADAPTIVE_MAX_SEC, compress_images=True)
+def adaptive_pipeline(fps: float, horizon_sec: float | None, last: int, max_sec: float, compress_images: bool):
+    """`pipeline` with the lead taken from the episode's measured call delays, not a constant."""
+    schedule = ChunkedSchedule(fps, horizon_sec, inference_lead=DelayEstimate.mean(last=last, max_sec=max_sec))
+    return PolicyDeployment(
+        Sequential(schedule, TransformImages(640, 640, mode=ResizeMode.BOUND)), None, compress_images=compress_images
+    )
+
+
+adaptive_skip = AdaptiveSkip(
+    fps=FPS, last=ADAPTIVE_LAST, max_sec=ADAPTIVE_MAX_SEC, offset_sec=ADAPTIVE_OFFSET_SEC, first_steps=LEAD_STEPS
+)
 
 
 # FLUX answers 32 steps a call, and a call takes 1.1 to 1.6 s on a competition slice: no horizon cap, so the client
@@ -208,6 +236,24 @@ COMMANDS = {
         ),
         pipeline=pipeline.override(horizon_sec=16 / FPS),
     ),
+    # v10: v7-sd-slim (`molmobot_flux_lab_flow3_sd`) with the adaptive lead in place of the fixed 4 steps, for both
+    # routes: the client stack is one per session and is sent before the route is known.
+    'molmobot_flux_lab_flow3_sd_adaptive': serve.override(
+        model=routed_flux_model.override(
+            molmobot_instruction=GENERATED_INSTRUCTION,
+            molmobot=molmobot_model.override(num_flow_steps=3, frame_lag=0, skip_steps=0),
+            flux=flux3_action_model.override(
+                checkpoint=FLUX_CHECKPOINT,
+                revision=FLUX_REVISION,
+                subfolder='variants/sd-fp8r',
+                flux_python=FLUX_PYTHON,
+                cpu_text_encoder=True,
+            ),
+            flux_skip_steps=0,
+            adaptive_skip=adaptive_skip,
+        ),
+        pipeline=adaptive_pipeline,
+    ),
     # A test on MolmoSpaces' pick tasks: objects whose name starts with "s" to MolmoBot, the rest to FLUX, so one run
     # serves both routes at once, as the v5 set's MolmoSpaces part does.
     'molmobot_flux_split_test': serve.override(
@@ -228,6 +274,7 @@ FLUX_COMMANDS = (
     'molmobot_flux_lab_flow3_sd',
     'molmobot_flux_lab_flow3_sd_h16',
     'molmobot_flux_lab_flow3_sd2',
+    'molmobot_flux_lab_flow3_sd_adaptive',
     'molmobot_flux_split_test',
     'flux_only',
 )

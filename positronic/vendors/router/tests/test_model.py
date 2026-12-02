@@ -175,3 +175,88 @@ def test_each_route_is_its_own_inference_lane(router, models):
     assert molmo.calls == [] and pi.calls == []
     router({keys.DESCRIPTOR: 'remote.robolab.droid'}, session_id='a')
     assert len(molmo.calls) == 1 and pi.calls == []
+
+
+class _Clock:
+    def __init__(self):
+        self.now = 100.0
+
+    def __call__(self):
+        return self.now
+
+
+class _SlowModel(_FakeModel):
+    def __init__(self, name, steps, clock):
+        super().__init__(name, steps)
+        self.clock = clock
+        self.seconds = 0.0
+
+    def __call__(self, obs, *, session_id):
+        self.clock.now += self.seconds
+        return super().__call__(obs, session_id=session_id)
+
+
+@pytest.fixture
+def adaptive(monkeypatch):
+    from positronic.vendors.router import model as router_model
+    from positronic.vendors.router.model import AdaptiveSkip
+
+    clock = _Clock()
+    monkeypatch.setattr(router_model.time, 'monotonic', clock)
+    molmo, flux = _SlowModel('molmobot', 16, clock), _SlowModel('pi05', 32, clock)
+    router = RoutedModel(
+        [Route('molmobot', molmo, _FakeCodec('molmobot')), Route('pi05', flux, _FakeCodec('pi05'), skip_steps=4)],
+        prefixes={'remote.molmo_spaces.': 'molmobot'},
+        default='pi05',
+        adaptive_skip=AdaptiveSkip(fps=10.0, last=2, max_sec=0.9, offset_sec=0.1, first_steps=4),
+    )
+    return router, clock, molmo, flux
+
+
+def _call(router, clock, model, obs, session_id, seconds, queued=0.0):
+    model.seconds = seconds
+    router.inference_lane(obs, session_id=session_id)
+    clock.now += queued
+    return [a['step'] for a in router(obs, session_id=session_id)]
+
+
+def test_adaptive_skip_follows_the_mean_delay_with_queue_and_offset(adaptive):
+    router, clock, _, flux = adaptive
+    obs = {keys.DESCRIPTOR: 'remote.robolab.droid'}
+    # First call: no lead yet, the fixed first skip (not the route's own 4, which adaptive replaces; equal here).
+    assert _call(router, clock, flux, obs, 's', 0.3, queued=0.2)[0] == 4
+    # Delay 0.3 + 0.2 queued + 0.1 offset = 0.6 s -> 6 steps at 10 Hz.
+    assert _call(router, clock, flux, obs, 's', 0.1)[0] == 6
+    # Delays 0.6 and 0.2 -> mean 0.4 s -> 4 steps.
+    assert _call(router, clock, flux, obs, 's', 1.5)[0] == 4
+    # Delays 0.2 and 1.6 (last=2) -> mean 0.9, capped at max_sec 0.9 -> 9 steps.
+    assert _call(router, clock, flux, obs, 's', 0.0)[0] == 9
+
+
+def test_adaptive_skip_is_capped_by_the_last_chunk_and_keeps_min_steps(adaptive):
+    router, clock, molmo, _ = adaptive
+    obs = {keys.DESCRIPTOR: 'remote.molmo_spaces.droid'}
+    out = _call(router, clock, molmo, obs, 'm', 5.0)
+    assert out[0] == 4 and len(out) == 12
+    # Mean 5.1 s, capped by max_sec 0.9 and by the last chunk (12 steps = 1.2 s) -> 9 steps; 7 remain.
+    out = _call(router, clock, molmo, obs, 'm', 5.0)
+    assert out[0] == 9 and len(out) == 7
+    # Last chunk 7 steps = 0.7 s caps the lead -> 7 steps.
+    assert _call(router, clock, molmo, obs, 'm', 0.0)[0] == 7
+
+
+def test_adaptive_skip_state_is_per_session_and_cleared(adaptive):
+    router, clock, _, flux = adaptive
+    obs = {keys.DESCRIPTOR: 'remote.robolab.droid'}
+    _call(router, clock, flux, obs, 'a', 0.7)
+    assert _call(router, clock, flux, obs, 'b', 0.0)[0] == 4
+    assert _call(router, clock, flux, obs, 'a', 0.0)[0] == 8
+    router.end_session('a')
+    assert 'a' not in router._skip_states and 'a' not in router._arrived
+    assert _call(router, clock, flux, obs, 'a', 0.0)[0] == 4
+
+
+def test_without_adaptive_skip_routes_keep_their_fixed_skip(router, models):
+    out = router({keys.DESCRIPTOR: 'remote.robolab.droid'}, session_id='x')
+    out2 = router({keys.DESCRIPTOR: 'remote.robolab.droid'}, session_id='x')
+    assert out[0]['step'] == out2[0]['step'] == 4

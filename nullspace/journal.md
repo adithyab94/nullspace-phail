@@ -1579,3 +1579,27 @@ Lesson: never submit the same digest twice at the same time; it measures a share
 
 **Final entry is now v8 r2 (0.416)** — the last scored stage-2 submission. v7-sd-slim (`sha256:37269b64…ab88a`) must be
 resubmitted as the last submission before 13 Dec. Board unchanged (best run shown): 13th, 0.509; 10th 0.547.
+
+### 2 Dec: v10 = adaptive lead (FLUX stops waiting)
+
+Finale model (Monte Carlo, 22 teams above baselines; others' board = best of 2-15 runs, run sigma 0.025; unseen-task
+shift per team 0.02-0.06; finale noise 0.015): P(top 10) 0.30-0.46 at our mean 0.498, 0.56-0.76 at 0.528. Assumptions,
+not data; the lever that moves it is our mean.
+
+Lever: with the fixed 4-step lead (0.27 s) and FLUX's ~0.7 s end-to-end call on the board, the arm holds ~0.4 s per
+1.9 s chunk (~19%). v6 -> v7 (shorter waits): RoboLab +0.08; v8 (twice the waits, shorter chunks): RoboLab -0.12.
+
+v10 (`a757893e`, command `molmobot_flux_lab_flow3_sd_adaptive`): v7-sd-slim with the client lead
+`DelayEstimate.mean(last=5, max_sec=0.9)` (upstream since 17 Oct, so the platform client has it) and a server-side
+`AdaptiveSkip` that mirrors it: per session, the mean of the last 5 delays (request arrival at `inference_lane` to
+answer, +0.08 s offset), capped at 0.9 s and at the last chunk's length, keeps >= 4 steps; first call skips 4 as before.
+MolmoBot and FLUX both skip 0 themselves. Late answers still hold the arm at the old chunk's end and the new chunk
+starts at the lead, so positions stay consistent. 4 new unit tests, 31 pass.
+Image `molmobot-flux-v10-adaptive` = `sha256:a4d1674e7449beeee1d35212fc3e63cdf4fc31bf892164366e4fb8ec1acd5a6d`
+(patch over v7-sd-slim: router `server.py` + `model.py`), anonymous fetch 401.
+
+**Prediction v10** (before any run). Smoke on `robolab.subset_12`: no errors, longest call < 2 s, holds per episode
+sum median < 1.5 s (v8 smoke 3.0 s). Board: FLUX calls 9.5-12k (chunks play ~22 steps, not 28), queue 0.2-0.45 s;
+molmo.stage_2 24-30; molmo.lab_v5 19-26; RoboLab pooled 0.55-0.63; Total 0.50-0.56; about 60% that FLUX parts beat
+v7. Rule: FLUX-part episodes (molmo.lab + RoboLab x105) >= 84 -> second run; <= 72 -> drop; between -> one more run only
+if a slot is free, else v7-sd-slim. Adopt only on a two-run mean >= 82.

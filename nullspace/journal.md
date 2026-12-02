@@ -1552,3 +1552,30 @@ deferred: lab did not move between 4-step gd and 1-step sd (20-25 vs 19-21), and
 shown to matter; its likely effect is below one run's noise. Decision rule as written: FLUX-part episodes over the
 two runs, mean against 78.1; keep at 84+, drop at 72 or less, between stays v7-sd-slim. v7-sd-slim remains the default
 final entry. If the second daily slot ends, drop v9 first.
+
+### 2 Dec: v8 x2 result — dropped
+
+Submitted 00:00:35 / 00:00:37 UTC (pre-checks: anonymous 401, compressed 33.76e9). Both finished.
+
+| run | molmo.stage_2 | molmo.lab_v5 | robolab.stage_2 | robolab.lab_v5 | MolmoSpaces | RoboLab | Total | FLUX eps |
+|---|---|---|---|---|---|---|---|---|
+| v7 `194222ea` | 29/50 | 21/55 | 0.616 | 26/55 | 0.476 | 0.541 | 0.509 | 77.8 |
+| v7 `332c67ee` | 24/50 | 19/55 | 0.649 | 27/55 | 0.410 | 0.566 | 0.488 | 78.5 |
+| v8 `50503d71` | 23/50 | 15/55 | 0.537 | 18/55 | 0.362 | 0.427 | 0.394 | 59.8 |
+| v8 `24b64e32` | 24/50 | 18/55 | 0.608 | 15/55 | 0.400 | 0.433 | 0.416 | 63.4 |
+
+Rule: FLUX-part mean 61.6 vs baseline 78.1, below 72 -> **drop v8**. v7-sd-slim stays the image for the final entry.
+The loss is mostly robolab.lab_v5 (16.5 vs 26.5 of 55) and molmo.lab_v5 (16.5 vs 20).
+
+Prediction check: FLUX calls 13-16k per run -> hit (about 13.4k, 86.6 calls per session vs 54.2); queue 0.25-0.6 s
+-> hit (0.29 s call-weighted); molmo.stage_2 25-31 -> miss (23, 24); lab 20-28 -> miss (15, 18); RoboLab 0.50-0.60
+-> miss (0.43); Total 0.47-0.55 -> miss (0.39, 0.42). "55% it helps" -> wrong direction.
+
+Confound found: the two runs of the same digest **shared policy servers** (identical session lines in both runs'
+policy logs, from 00:39 when r2 started). Load does not explain the drop: queue rose only modestly, and r2's
+robolab.lab_v5 had queue mean 57 ms (v7: 59 ms) and still scored 15/55. Reading: replanning every 16 steps hurts
+FLUX — longer open-loop chunks are better for it, and v7 already plays 28 of 32 steps, close to the limit.
+Lesson: never submit the same digest twice at the same time; it measures a shared server.
+
+**Final entry is now v8 r2 (0.416)** — the last scored stage-2 submission. v7-sd-slim (`sha256:37269b64…ab88a`) must be
+resubmitted as the last submission before 13 Dec. Board unchanged (best run shown): 13th, 0.509; 10th 0.547.

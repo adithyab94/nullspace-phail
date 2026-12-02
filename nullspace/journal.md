@@ -1603,3 +1603,8 @@ sum median < 1.5 s (v8 smoke 3.0 s). Board: FLUX calls 9.5-12k (chunks play ~22 
 molmo.stage_2 24-30; molmo.lab_v5 19-26; RoboLab pooled 0.55-0.63; Total 0.50-0.56; about 60% that FLUX parts beat
 v7. Rule: FLUX-part episodes (molmo.lab + RoboLab x105) >= 84 -> second run; <= 72 -> drop; between -> one more run only
 if a slot is free, else v7-sd-slim. Adopt only on a two-run mean >= 82.
+v10 checks in the pulled image (`--network none`): 50,335,741,170 bytes unpacked by docker (about 50.74e9 as the
+platform counts; limit 55e9); `ROUTER_COMMAND=molmobot_flux_lab_flow3_sd_adaptive`; AdaptiveSkip(fps 15, last 5,
+max 0.9 s, offset 0.08 s, first 4, keep 4); MolmoBot skip 0, flow 3; FLUX skip 0, sd-fp8r; MolmoBot instruction
+pattern as v7; client spec `inference_lead {"statistic": "mean", "last": 5, "max_sec": 0.9}`. Local copy removed,
+caches pruned. Waits for the user's go (smoke, then slots).

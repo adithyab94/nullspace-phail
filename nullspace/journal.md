@@ -1634,3 +1634,23 @@ Descriptor-free fallback checked on logged instructions: MolmoBot iff `pick up t
 0 of the lab instructions, 3 of 110 RoboLab ("Pick up the orange measuring cup", "Pick up the green vegetable block",
 "Pick up the banana and place it in the bowl"). Real-robot descriptor and phrasing unknown. Not built yet; tonight's
 plan unchanged.
+
+### 2 Dec: v10 smoke passed; descriptor goes empty (organizer email); task-type routing
+
+v10 smoke `7234bceacb3672b7` (`robolab.subset_12`, 11:12-11:23 UTC): **0.847** (v8 0.75, v1 0.667, v2 0.639 on the
+same 12), no errors; hold_sum per episode median **0.83 s** (v8 3.00 s), max 3.27 s (v8 12.1 s); hold_max median
+0.20 s (v8 0.63 s); emitted/scheduled 0.97; FLUX model max 842 ms, queue max 737 ms. Prediction (no errors, longest
+call < 2 s, hold_sum median < 1.5 s): **hit** on all three. Flag `v10_smoke_ok` set: the 3 Dec job submits v10 first.
+
+Organizer email (2 Dec): both DROID simulators will send an **empty descriptor**, as the real DROID robot does;
+"ready", not live on 2 Dec. Also: the image runs in several copies (up to 12 sessions each; one copy can serve
+several submissions of the same image); positronic 0.4.13 adds `eval download`; a list of simulator changes since
+13 Nov (lab gripper scale 27 Nov, container-lift check, etc.: scores across those dates do not compare).
+The real-robot check tasks (robot-check.json) are worded "Put the marker in the bag", "Move the toy to the left",
+"Remove the pen from the cup and put the pen on the book", "Use the cloth to wipe the plate".
+
+Task-type routing (`40fefde4`, `MOLMOBOT_TASK`, prefix '' so the instruction alone decides): 321/333 standard and
+pick-mini instructions to MolmoBot, 0 MolmoSpaces lab, 3/110 RoboLab, 0/10 real robot. Commands
+`molmobot_flux_lab_flow3_sd_tasktype` (v7t) and `molmobot_flux_lab_flow3_sd_adaptive_tasktype` (v10t); 51 router
+tests pass. Push failed: the v10 check script had run `docker login` with the read-only pull credential, which
+replaced the push login. Needs the user to log in again with a push token.

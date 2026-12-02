@@ -1654,3 +1654,9 @@ pick-mini instructions to MolmoBot, 0 MolmoSpaces lab, 3/110 RoboLab, 0/10 real 
 `molmobot_flux_lab_flow3_sd_tasktype` (v7t) and `molmobot_flux_lab_flow3_sd_adaptive_tasktype` (v10t); 51 router
 tests pass. Push failed: the v10 check script had run `docker login` with the read-only pull credential, which
 replaced the push login. Needs the user to log in again with a push token.
+Task-type images (pushed after the user restored push access, 11:38 UTC): `molmobot-flux-v10t-adaptive-tasktype` =
+`sha256:a763ced307002f5de2fc05e10090f6a8a7e48ab67de768b16c14a93ca37a79fc`, `molmobot-flux-v7t-tasktype` =
+`sha256:b91a11c5a5f1b756ed17338644f9ab4bfecc8aeee7c2c0e432b882b684ceab21`; anonymous fetch 401; both 50,335,744,945
+bytes unpacked by docker (~50.74e9 as the platform counts). In the images: prefix '', pattern == MOLMOBOT_TASK; v10t
+adaptive (as v10), v7t fixed lead 4 (as v7-sd-slim); route_for gives the same model for '', molmo_spaces and robolab
+descriptors on six sample instructions. `submit_v10t_then.sh` prepared (v10t / v7t); not armed until the user's go.

@@ -1685,3 +1685,14 @@ Descriptor timeline from our logs: set on 2 Dec (v8 r2; smoke 11:20 UTC), empty 
 | top 10 median | ~32 (pick ~13-16/18) | ~31 | ~22 | ~39 |
 
 Gap is MolmoSpaces: lab (FLUX) ~10 episodes under the top-10 median (≈ +0.024 Total), standard (MolmoBot) ~5 under, mostly pick (≈ +0.012). RoboLab std we are among the best; RoboLab lab ~4 under. Board rows are best runs, most scored while the descriptor was still set; a descriptor-routed final entry would lose in the finale.
+
+### 3 Dec — free checks on v7t's MolmoSpaces parts (positronic 0.4.13 `eval download`, lab files now reachable)
+**Lab (FLUX), 55 episodes:** commanded grip spans 0..1; measured grip 0.012 open, 0.902 closed on nothing, 0.65-0.89 closed on an
+object. Scale looks consistent; no sign of a mismatch from the 27 Nov gripper change. Of 31 failures, 16 held the object
+and never placed it (mostly "into" and stacking: bowl, cup, drawer, tower), 15 never held it; most ran to the 200-240 s
+limit. First command 1.1 s median after the first observation (max 3.4 s), small against the limit.
+**Standard (MolmoBot), 42 pick and pick-and-place episodes:** horizons 20 s (pick) and 40-45 s (pnp). Failures are mostly
+missed grasps (contact, grip closes fully, held_steps 0: 11 episodes), a few short holds (2-15 steps). First command
+0.26-0.66 s. 27/50 sits in the ~30/50 band measured for untrained MolmoBot-DROID (Day 4: settings levelled off).
+Conclusion: no software bug. The MolmoSpaces gap to the top 10 is model skill; leaders at 34-38/50 standard most
+likely trained (Chans on Day 5).

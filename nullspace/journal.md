@@ -1674,3 +1674,14 @@ User gave the go. Stopped the v10 / v7-sd-slim job (descriptor routing). Armed `
 - v10t FLUX-part 80.8 < 84, so slot 2 went to v7t, as planned. v7t is now our best and our final entry: 0.517, 14th. 10th is 0.560.
 - Timing: v10t made more FLUX calls (11003 vs 8741) and queued longer (mean 325 ms vs 137 ms). Skipping the measured delay empties chunks sooner, so calls come more often and the queue grows. FLUX-part gain over v7 is within noise (80.8 vs 81.6).
 - Prediction v10 (Total 0.50–0.56): **miss**, 0.499. Call-count direction also missed (expected fewer hold seconds, not more calls). Adaptive lead dropped.
+
+### 3 Dec — where the top 10 beat us (board replays, standard parts; lab = pooled x105 - standard)
+Descriptor timeline from our logs: set on 2 Dec (v8 r2; smoke 11:20 UTC), empty from 3 Dec 00:18 UTC. The organizers' email ("not live yet") is out of date.
+
+| | MolmoSpaces std /50 | MolmoSpaces lab /55 | RoboLab std /50 | RoboLab lab /55 |
+|---|---|---|---|---|
+| Null Space (v7t) | 27 (pick 11/18, pnp 12/24, oc 4/8) | 21 | 26 | 34.6 |
+| top 10 range | 23-38 | 26-44 | 15-28 | 32-46 |
+| top 10 median | ~32 (pick ~13-16/18) | ~31 | ~22 | ~39 |
+
+Gap is MolmoSpaces: lab (FLUX) ~10 episodes under the top-10 median (≈ +0.024 Total), standard (MolmoBot) ~5 under, mostly pick (≈ +0.012). RoboLab std we are among the best; RoboLab lab ~4 under. Board rows are best runs, most scored while the descriptor was still set; a descriptor-routed final entry would lose in the finale.

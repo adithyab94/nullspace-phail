@@ -1718,3 +1718,11 @@ command uses `MOLMOBOT_TASK_V2`; sample routing as tested. User's go (3 Dec): on
 (`tools/submit_v7t2.sh`), then v7t2 stays the last entry. Fine-tune and LoRA dropped by the user.
 Free check: v7t lab episodes emit 98-100% of scheduled actions (failed: hold_sum median 37 s of 240), standard 96-99%;
 the 30 Nov idle-arm lever is gone.
+
+### 3 Dec — FLUX instruction rewording: not built (premise false)
+FLUX 3 Action DROID was trained on `nvidia/Cosmos3-DROID` captions (`flux-action` `data/droid/cosmos.py`, raw
+`tasks[0]`, paraphrases split on " | ", no text normalisation). Its `success/meta/tasks.parquet`: 53,086 tasks,
+159,255 paraphrases, 99% capitalised, 13% end with a period, median 8 words, first words put/move/pick/remove/open.
+Our FLUX instructions are already in that style, and most are verbatim training captions: MolmoSpaces lab 50/55,
+RoboLab 51/110, robot check 10/10 (exact string match). Lower-casing or rewriting would move them away from training.
+Not built; no slot used.

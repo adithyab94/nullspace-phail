@@ -1663,3 +1663,14 @@ descriptors on six sample instructions. `submit_v10t_then.sh` prepared (v10t / v
 
 ### 2 Dec — switched tonight's job to task-type images
 User gave the go. Stopped the v10 / v7-sd-slim job (descriptor routing). Armed `tools/submit_v10t_then.sh` for 3 Dec 00:00:30 UTC: slot 1 = v10t (`sha256:a763ced3…79fc`); slot 2 = v10t again if FLUX-part >= 84, else v7t (`sha256:b91a11c5…ab21`). Pre-checks pass for both: anonymous fetch 401, compressed 33.76e9, unpacked 50.34e9 by Docker (~50.74e9 platform). Prediction for v10t unchanged from v10 (Total 0.50–0.56): while the descriptor is still set, routing gives the same split as v10 on the published tasks, apart from 12 standard-task instructions the regex misses (those go to FLUX).
+
+### 3 Dec — v10t and v7t results; empty descriptor is live
+| run | id | molmo.stage_2 | molmo.lab_v5 | robolab.stage_2 | robolab.lab_v5 | MolmoSpaces | RoboLab | Total | FLUX-part |
+|---|---|---|---|---|---|---|---|---|---|
+| v10t r1 | 6ec6a4bc62600557 | 0.48 | 0.418 | 0.637 | 0.473 | 0.448 | 0.551 | 0.499 | 80.8 |
+| v7t r1 | 7f4a1665e32d32a4 | 0.54 | 0.382 | 0.672 | 0.491 | 0.457 | 0.577 | 0.517 | 81.6 |
+
+- **Descriptor is empty ('') in every session of both runs.** The organizers' change is live. The old descriptor-routed images (v7-sd-slim, v10) would have sent every MolmoSpaces task to FLUX. Task-type routing worked: 51 sessions to MolmoBot (the 50 molmo.stage_2 tasks + 1), no molmo-style instruction sent to FLUX.
+- v10t FLUX-part 80.8 < 84, so slot 2 went to v7t, as planned. v7t is now our best and our final entry: 0.517, 14th. 10th is 0.560.
+- Timing: v10t made more FLUX calls (11003 vs 8741) and queued longer (mean 325 ms vs 137 ms). Skipping the measured delay empties chunks sooner, so calls come more often and the queue grows. FLUX-part gain over v7 is within noise (80.8 vs 81.6).
+- Prediction v10 (Total 0.50–0.56): **miss**, 0.499. Call-count direction also missed (expected fewer hold seconds, not more calls). Adaptive lead dropped.

@@ -1713,3 +1713,8 @@ Image `molmobot-flux-v7t2` = `sha256:f4fc98803755384c3039019d2f294eee8b827c872cb
 33.76e9. 69 router tests pass.
 **Prediction (board run):** same as v7t within noise, Total 0.48-0.55. A board run only checks nothing broke; the gain
 is on unseen wording. Plan: v7t2 replaces v7t as the final entry once one board run shows no breakage.
+v7t2 in-image check: 50,335,746,984 bytes by docker (~50.74e9 platform, limit 55e9), `ROUTER_COMMAND=molmobot_flux_lab_flow3_sd_tasktype2`,
+command uses `MOLMOBOT_TASK_V2`; sample routing as tested. User's go (3 Dec): one board run at 4 Dec 00:00:30 UTC
+(`tools/submit_v7t2.sh`), then v7t2 stays the last entry. Fine-tune and LoRA dropped by the user.
+Free check: v7t lab episodes emit 98-100% of scheduled actions (failed: hold_sum median 37 s of 240), standard 96-99%;
+the 30 Nov idle-arm lever is gone.

@@ -24,7 +24,7 @@ from positronic.vendors.molmobot.server import molmobot_model
 from positronic.vendors.openpi import codecs as openpi_codecs
 from positronic.vendors.openpi import ensure_paligemma_tokenizer
 from positronic.vendors.openpi.server import openpi_model
-from positronic.vendors.router.instructions import GENERATED_INSTRUCTION, MOLMOBOT_TASK
+from positronic.vendors.router.instructions import GENERATED_INSTRUCTION, MOLMOBOT_TASK, MOLMOBOT_TASK_V2
 from positronic.vendors.router.model import AdaptiveSkip, Route, RoutedModel
 
 MOLMO_SPACES = 'remote.molmo_spaces.'
@@ -288,6 +288,22 @@ COMMANDS = {
         ),
         pipeline=adaptive_pipeline,
     ),
+    # v7t with `MOLMOBOT_TASK_V2`: also "pick up some ..." and object names that hold "and", for unpublished tasks.
+    'molmobot_flux_lab_flow3_sd_tasktype2': serve.override(
+        model=routed_flux_model.override(
+            molmobot_prefix='',
+            molmobot_instruction=MOLMOBOT_TASK_V2,
+            molmobot=molmobot_model.override(num_flow_steps=3, frame_lag=0, skip_steps=LEAD_STEPS),
+            flux=flux3_action_model.override(
+                checkpoint=FLUX_CHECKPOINT,
+                revision=FLUX_REVISION,
+                subfolder='variants/sd-fp8r',
+                flux_python=FLUX_PYTHON,
+                cpu_text_encoder=True,
+            ),
+        ),
+        pipeline=flux_pipeline,
+    ),
     # A test on MolmoSpaces' pick tasks: objects whose name starts with "s" to MolmoBot, the rest to FLUX, so one run
     # serves both routes at once, as the v5 set's MolmoSpaces part does.
     'molmobot_flux_split_test': serve.override(
@@ -311,6 +327,7 @@ FLUX_COMMANDS = (
     'molmobot_flux_lab_flow3_sd_adaptive',
     'molmobot_flux_lab_flow3_sd_tasktype',
     'molmobot_flux_lab_flow3_sd_adaptive_tasktype',
+    'molmobot_flux_lab_flow3_sd_tasktype2',
     'molmobot_flux_split_test',
     'flux_only',
 )

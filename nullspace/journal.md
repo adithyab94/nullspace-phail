@@ -1696,3 +1696,20 @@ missed grasps (contact, grip closes fully, held_steps 0: 11 episodes), a few sho
 0.26-0.66 s. 27/50 sits in the ~30/50 band measured for untrained MolmoBot-DROID (Day 4: settings levelled off).
 Conclusion: no software bug. The MolmoSpaces gap to the top 10 is model skill; leaders at 34-38/50 standard most
 likely trained (Chans on Day 5).
+
+### 3 Dec — finale insurance: wider task-type routing (v7t2)
+The finale runs unpublished tasks. AllenAI's public benchmark task lists (`allenai/molmospaces`, mujoco benchmarks
+bench-v1 2026-03-18 and bench-v2 2026-03-30, `language.task_description`) hold 13,123 distinct Franka pick and
+pick-and-place instructions. `MOLMOBOT_TASK` misses 1,301: all of FrankaPickDroidMiniBench and its pick-and-place
+("Pick up some dark green wine bottle"), and object names holding "and" ("... mountains and landscape"). Those would
+go to FLUX (~0.14 on sim picks, strict) instead of MolmoBot (~0.6).
+`MOLMOBOT_TASK_V2` allows "some" and "and" inside the object, but not a second verb or "from". It misses 14 (empty
+object names). Negatives unchanged: 3/110 RoboLab (the same 3 as before), 0/55 MolmoSpaces lab, 0/10 robot check.
+On all 190 instructions in our logs, both patterns route identically, so on the board v7t2 behaves as v7t.
+Open/close stays lower case with a full stop: the benchmarks' "Open the cabinet" reads like lab "Close the top
+drawer", and FLUX ties MolmoBot on open/close.
+Image `molmobot-flux-v7t2` = `sha256:f4fc98803755384c3039019d2f294eee8b827c872cb0759ee0c80fb696ebd3c0`
+(v7-sd-slim + router files, `ROUTER_COMMAND=molmobot_flux_lab_flow3_sd_tasktype2`), anonymous fetch 401, compressed
+33.76e9. 69 router tests pass.
+**Prediction (board run):** same as v7t within noise, Total 0.48-0.55. A board run only checks nothing broke; the gain
+is on unseen wording. Plan: v7t2 replaces v7t as the final entry once one board run shows no breakage.

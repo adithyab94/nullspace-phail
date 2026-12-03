@@ -295,3 +295,43 @@ def test_task_type_routing_ignores_the_descriptor(instruction, molmobot):
     expected = 'molmobot' if molmobot else 'flux'
     for descriptor in ('', 'remote.molmo_spaces.droid', 'remote.robolab.droid'):
         assert router.route_for(descriptor, instruction) == expected
+
+
+@pytest.mark.parametrize(
+    ('instruction', 'molmobot'),
+    [
+        # Everything `MOLMOBOT_TASK` sends to MolmoBot.
+        ('Pick up the shiny silver kettle', True),
+        ('pick up the shaker.', True),
+        ('pick up the fork and place it on the bowl.', True),
+        ('Pick up the red teardrop keychain holder and place it in or on the tan ceramic bowl', True),
+        ('close the dresser.', True),
+        # New: "some", and object names that hold "and" (FrankaPickDroidMiniBench, FrankaPickHardBench).
+        ('Pick up some dark green wine bottle', True),
+        ('Pick up some polished metal fork with curve and place it in the blue bowl', True),
+        ('Pick up the framed painting of mountains and landscape', True),
+        ('Pick up the slim remote control with buttons and knobs', True),
+        # Lab, RoboLab and real-robot tasks stay with FLUX.
+        ('Pick up the marker and put it on the right side of the table', False),
+        ('Pick up the toy and put it on the plate', False),
+        ('Pick up the bottle from the box and put it on the table', False),
+        ('Pick a Rubik\'s cube from the storage box and put it on the table', False),
+        ('Close the top drawer', False),
+        ('Open the cabinet', False),
+        ('Put the marker in the bag', False),
+        ('Remove the pen from the cup and put the pen on the book', False),
+        ('Take the banana and put it on the table', False),
+    ],
+)
+def test_task_type_routing_v2(instruction, molmobot):
+    from positronic.vendors.router.instructions import MOLMOBOT_TASK_V2
+
+    router = RoutedModel(
+        [Route('molmobot', _FakeModel('molmobot', 16), _FakeCodec('m')), Route('flux', _FakeModel('flux', 32), _FakeCodec('f'))],
+        prefixes={'': 'molmobot'},
+        default='flux',
+        instructions={'': MOLMOBOT_TASK_V2},
+    )
+    expected = 'molmobot' if molmobot else 'flux'
+    for descriptor in ('', 'remote.molmo_spaces.droid', 'remote.robolab.droid'):
+        assert router.route_for(descriptor, instruction) == expected

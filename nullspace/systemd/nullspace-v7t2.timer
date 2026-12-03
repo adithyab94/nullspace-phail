@@ -1,0 +1,10 @@
+[Unit]
+Description=PhAIL: start the v7t2 submission job every 10 minutes (it exits at once before 4 Dec 00:00:30 UTC or when done)
+
+[Timer]
+OnCalendar=*:0/10
+OnBootSec=2min
+Persistent=true
+
+[Install]
+WantedBy=timers.target

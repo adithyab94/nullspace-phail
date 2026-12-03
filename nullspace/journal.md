@@ -1726,3 +1726,14 @@ FLUX 3 Action DROID was trained on `nvidia/Cosmos3-DROID` captions (`flux-action
 Our FLUX instructions are already in that style, and most are verbatim training captions: MolmoSpaces lab 50/55,
 RoboLab 51/110, robot check 10/10 (exact string match). Lower-casing or rewriting would move them away from training.
 Not built; no slot used.
+
+### 3 Dec — v7t2 job made reboot- and sleep-proof (user travels)
+Daily count resets at 00:00 UTC (rules); both 3 Dec slots used, so v7t2 goes on 4 Dec. This laptop may sleep or
+reboot, and Ubuntu empties /tmp at boot, so the work moved from the session scratchpad to `~/nullspace-work`
+(same layout; this clone is the one to use from now on). The /tmp background job was stopped.
+`nullspace-v7t2.timer` (systemd user, linger on; copies in `nullspace/systemd/`) starts
+`tools/submit_v7t2_durable.sh` every 10 min and after boot (`Persistent=true`). The script exits before
+2026-12-04 00:00:30 UTC or when `~/nullspace-work/v7t2_state/DONE` exists; else it checks the image, submits under
+transaction key `nullspace-v7t2-20261204-r1` (a repeat returns the original and spends no quota: `eval run` docs),
+watches, saves results, appends the scores here, commits, pushes and writes DONE. Log: `v7t2_state/run.log`.
+One slot only (user's call on the second slot in the morning). Disable: `systemctl --user disable --now nullspace-v7t2.timer`.

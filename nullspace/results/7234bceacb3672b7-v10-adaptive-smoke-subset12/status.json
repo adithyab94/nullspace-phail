@@ -1,0 +1,43 @@
+{
+  "status": "finished",
+  "evals": [
+    {
+      "eval": "robolab.subset_12",
+      "status": "finished",
+      "scores": {
+        "primary": 0.8472222238779068
+      },
+      "artifacts": {
+        "result": "https://storage.uk-south2.nebius.cloud/pp-artifacts-uk-south2/users/39a56be9e0ffe77e/submissions/7234bceacb3672b7/result.json?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=NAKIA0EOFA3GTCD453SX%2F20261202%2Fuk-south2%2Fs3%2Faws4_request&X-Amz-Date=20261202T112345Z&X-Amz-Expires=900&X-Amz-SignedHeaders=host&X-Amz-Signature=ec10af85264329fe203d6bc1d1cfb2dbbecfb8db2eb710f4da53dc7bff65e34d",
+        "diagnostics": null,
+        "policy_log": "https://storage.uk-south2.nebius.cloud/pp-artifacts-uk-south2/users/39a56be9e0ffe77e/submissions/7234bceacb3672b7/policy.log?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=NAKIA0EOFA3GTCD453SX%2F20261202%2Fuk-south2%2Fs3%2Faws4_request&X-Amz-Date=20261202T112345Z&X-Amz-Expires=900&X-Amz-SignedHeaders=host&X-Amz-Signature=9001625e8329ad99b8672b5cd10c019f6ce8d62abb336dad8904110614d12482"
+      },
+      "episodes": {
+        "total": 12,
+        "done": 12,
+        "outstanding": 0
+      },
+      "runs": [
+        {
+          "run_tag": "10ffdec7690e908f",
+          "started_at": "2026-12-02T11:11:47.002680Z",
+          "ended_at": "2026-12-02T11:21:42.445632Z",
+          "episodes": {
+            "total": 12,
+            "done": 12,
+            "outstanding": 0
+          }
+        }
+      ]
+    }
+  ],
+  "resolved": null,
+  "id": "7234bceacb3672b7",
+  "replay": {
+    "url": "https://app.positronic.ro/v/7d/jxE6gm5imNIoap-h31dvKg/",
+    "expires_at": "2026-12-09T11:21:51.358950Z"
+  },
+  "report": null,
+  "outcome": null,
+  "started_at": "2026-12-02T11:11:47.002680Z"
+}

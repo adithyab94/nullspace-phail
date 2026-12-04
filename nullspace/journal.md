@@ -1801,3 +1801,13 @@ is MolmoBot-side noise (MolmoBot unchanged), a reminder that 50 episodes swing a
 
 ### v11-r1-v5 board run (automatic, 2026-12-04 17:56 UTC)
 `3410a21080316cc2` (v11-r1-v5): finished: molmo.stage_2=0.420 molmo.lab_v5=0.473 robolab.stage_2=0.647 robolab.lab_v5=0.491 | MolmoSpaces 0.448 RoboLab 0.565 Total 0.506
+v11 verdict: FLUX-part 0.473x55 + 0.565x105 = **85.3** (baseline 80.4; v7t2 79.1). molmo.lab 26/55 (v7t2 22), robolab.stage_2
+0.647 (v7t2 0.602), robolab.lab 0.491 (v7t2 0.491). Total 0.506: molmo.stage_2 fell to 21/50, MolmoBot only (all 50 are
+MolmoBot picks, the fade does not touch that route; same-config runs 27, 29, 26, 21; MolmoBot model mean 233 ms, as
+before), so noise. Prediction (FLUX-part 76-92, central 84; Total 0.49-0.56): **hit** on both. Rule: >= 85 -> second
+run: armed for 5 Dec slot 2 (timer `nullspace-sub@v11-r2-v5`, key `nullspace-v11-20261205-r2`, NOT_BEFORE 00:02 UTC,
+same digest `sha256:4bd212e0…6ea25`, size as checked in image, 50,335,750,666 by docker).
+**v13** (`molmobot_flux_lab_flow3_sd_tasktype2_fade14`, `21978bc6`): v11 with fade 14 steps (0.93 s) instead of 8. Image
+`molmobot-flux-v13-fade14` = `sha256:32e163178af8c844548949c0286c56bd4b3eb63ce9ea809f9a5dd50ddf352306` (patch over
+v7-sd-slim). For 5 Dec slot 3. **Prediction v13:** FLUX-part 76-92, central 83 (the longer fade keeps the arm on the old
+plan for half the chunk; could gain or lag). Same rule.

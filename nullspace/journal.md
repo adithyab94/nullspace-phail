@@ -1744,3 +1744,15 @@ Prediction (Total 0.48-0.55, same as v7t within noise): **hit**, 0.515 (v7t 0.51
 lab 22/55 (21); RoboLab 0.544 (0.577). Descriptor '' in every session; no errors in the logs. The laptop woke at
 07:54 UTC; the first start found no network and exited, the 08:00 start submitted. Timer disabled after the run.
 v7t2 is the final entry (last scored stage-2 submission). Board unchanged (best run shown): 14th, 0.517.
+
+### 4 Dec — spare slots are free experiments (user)
+An unused slot is lost (the count resets at 00:00 UTC). Only the last scored stage-2 submission before the close counts,
+so every spare slot until then tests a candidate, and v7t2 (or a candidate that beat it twice) is resubmitted last.
+Baseline v7t/v7t2: Total 0.517, 0.515; FLUX-part episodes (molmo.lab x55 + RoboLab pooled x105) 81.6, 79.1, mean 80.4.
+
+**v9t2** (`molmobot_flux_lab_flow3_sd2_tasktype2`) = v7t2 with FLUX's sd-fp8r sampled in 2 steps (v9 was built 1 Dec,
+never run). Image `molmobot-flux-v9t2` = `sha256:a46786cebf17ad586e723aeafa580135d48c9600165202f6ad13aaddf078b19c`.
+**Prediction:** FLUX model call +100-150 ms (330 -> 430-480 ms mean). FLUX-part 72-86 (baseline 80.4); about 30% that it
+is above 84. Total 0.47-0.54. Rule: FLUX-part >= 85 -> run it again; <= 75 -> drop; between -> one more run only if a
+slot is spare. Adopt only on a two-run FLUX-part mean >= 84 with RoboLab not lower.
+Generic reboot-proof runner: `tools/submit_durable.sh DIGEST KEY LABEL [NOT_BEFORE]` under `systemd-run --user`.

@@ -411,3 +411,29 @@ def test_routes_without_fade_are_untouched(router, models):
     out = router({keys.DESCRIPTOR: 'remote.robolab.droid'}, session_id='x')
     out2 = router({keys.DESCRIPTOR: 'remote.robolab.droid'}, session_id='x')
     assert out[0]['step'] == out2[0]['step'] == 4 and not router._last_actions
+
+
+def test_fade_also_follows_the_adaptive_skip(monkeypatch):
+    import numpy as np
+
+    from positronic.vendors.router import model as router_model
+    from positronic.vendors.router.model import AdaptiveSkip
+
+    clock = _Clock()
+    monkeypatch.setattr(router_model.time, 'monotonic', clock)
+    flux = _ArrayModel()
+    router = RoutedModel(
+        [Route('flux', flux, _FakeCodec('flux'), fade_steps=3)],
+        prefixes={},
+        default='flux',
+        adaptive_skip=AdaptiveSkip(fps=10.0, last=2, max_sec=0.9, offset_sec=0.0, first_steps=1),
+    )
+    obs = {keys.DESCRIPTOR: ''}
+    flux.next = _chunk(0.0, 6)
+    router.inference_lane(obs, session_id='s')
+    assert np.allclose([a['action'][0] for a in router(obs, session_id='s')], [1, 2, 3, 4, 5])
+    # No time passed: the adaptive lead is 0 steps, so the answer starts at 10; last command 5 -> offset -5.
+    flux.next = _chunk(10.0, 5)
+    router.inference_lane(obs, session_id='s')
+    out = [a['action'][0] for a in router(obs, session_id='s')]
+    assert np.allclose(out, [10 - 3.75, 11 - 2.5, 12 - 1.25, 13, 14])

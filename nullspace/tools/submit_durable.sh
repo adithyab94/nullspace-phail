@@ -23,6 +23,7 @@ ACC='application/vnd.oci.image.manifest.v1+json,application/vnd.docker.distribut
 EVAL=competition.sim_stage_2_v5
 
 [ -f $DONE ] && exit 0
+exec 9>$STATE/lock; flock -n 9 || exit 0   # one instance per label (timer start vs a running one)
 [ $(date -u +%s) -lt $(date -u -d "$NOT_BEFORE" +%s) ] && exit 0
 echo "$(date -u '+%F %T') start (pid $$)"
 

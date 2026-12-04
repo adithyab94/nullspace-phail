@@ -166,6 +166,8 @@ class RoutedModel(Model):
         steps = self._adaptive_steps(state, len(result))
         if steps:
             result = result[steps:]
+        if route.fade_steps:
+            result = self._fade(route, session_id, result)
         assert self._adaptive_skip is not None
         state.delays.append(time.monotonic() - arrived + self._adaptive_skip.offset_sec)
         state.last_len = len(result)

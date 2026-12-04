@@ -344,6 +344,26 @@ COMMANDS = {
         ),
         pipeline=flux_pipeline,
     ),
+    # v12: v11's fade with v10's adaptive lead (routing as v7t2). v10 shortened the holds but replanned more often and
+    # came out even (FLUX-part 80.8 vs 81.6); with each boundary faded, the extra replans may cost less.
+    'molmobot_flux_lab_flow3_sd_adaptive_tasktype2_fade8': serve.override(
+        model=routed_flux_model.override(
+            molmobot_prefix='',
+            molmobot_instruction=MOLMOBOT_TASK_V2,
+            molmobot=molmobot_model.override(num_flow_steps=3, frame_lag=0, skip_steps=0),
+            flux=flux3_action_model.override(
+                checkpoint=FLUX_CHECKPOINT,
+                revision=FLUX_REVISION,
+                subfolder='variants/sd-fp8r',
+                flux_python=FLUX_PYTHON,
+                cpu_text_encoder=True,
+            ),
+            flux_skip_steps=0,
+            adaptive_skip=adaptive_skip,
+            flux_fade_steps=8,
+        ),
+        pipeline=adaptive_pipeline,
+    ),
     # A test on MolmoSpaces' pick tasks: objects whose name starts with "s" to MolmoBot, the rest to FLUX, so one run
     # serves both routes at once, as the v5 set's MolmoSpaces part does.
     'molmobot_flux_split_test': serve.override(
@@ -370,6 +390,7 @@ FLUX_COMMANDS = (
     'molmobot_flux_lab_flow3_sd_tasktype2',
     'molmobot_flux_lab_flow3_sd2_tasktype2',
     'molmobot_flux_lab_flow3_sd_tasktype2_fade8',
+    'molmobot_flux_lab_flow3_sd_adaptive_tasktype2_fade8',
     'molmobot_flux_split_test',
     'flux_only',
 )

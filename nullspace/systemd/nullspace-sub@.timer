@@ -1,0 +1,10 @@
+[Unit]
+Description=Start PhAIL submission %i every 10 minutes and after boot, until its DONE flag exists
+
+[Timer]
+OnBootSec=2min
+OnCalendar=*:0/10
+Persistent=true
+
+[Install]
+WantedBy=timers.target

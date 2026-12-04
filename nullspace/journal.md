@@ -1756,3 +1756,29 @@ never run). Image `molmobot-flux-v9t2` = `sha256:a46786cebf17ad586e723aeafa58013
 is above 84. Total 0.47-0.54. Rule: FLUX-part >= 85 -> run it again; <= 75 -> drop; between -> one more run only if a
 slot is spare. Adopt only on a two-run FLUX-part mean >= 84 with RoboLab not lower.
 Generic reboot-proof runner: `tools/submit_durable.sh DIGEST KEY LABEL [NOT_BEFORE]` under `systemd-run --user`.
+
+### 4 Dec — limit 3/day, 30 credits; v9t2 submitted; v11 = FLUX chunk-boundary fade
+Organizer email (4 Dec): daily limit **3** from 12:10 UTC (until further notice); a 30-credit voucher (redeemed, balance
+about 46). Office hours Mon 7 Dec 10:00-11:00 UTC. User: use every slot; v7t2 (or a candidate that beat it twice) goes
+last. Molmo 3 (AllenAI, 2-3 Dec) is a VLM (4B/8B), no DROID/Franka action checkpoint on AllenAI's HF; not usable
+without training an action head (fine-tune dropped).
+
+v9t2 submitted 14:17 UTC (slot 2): `8db203f1a8007c`, by `tools/submit_durable.sh` under `systemd-run --user`.
+
+**Free check, v7t lab episodes (55, FLUX):** every 28 commands (a chunk) the arm holds, then the new chunk's first
+command jumps **0.126 rad** (joint norm, median; p90 0.275, p99 0.44) against 0.024 between steps inside a chunk.
+At the boundary the arm has settled on the old target (commanded minus measured 0.017 rad median). The jump points
+**backward**: cos with the last motion median -0.45, negative in 81%; it moves the command away from the measured arm
+in 80%. So each boundary pulls the arm back about five steps' worth and re-traverses: a stutter and a jerk every
+1.9 s, through grasps and placements ("held, never placed" is the largest lab failure class). MolmoBot's boundaries
+are mild (median 0.037 vs 0.022 within), so it is left alone. Real-time chunking (prefix inpainting) is out: the DROID
+package's config has no `rtc_max_prefix` (trained without committed prefixes; 1-step sampling).
+
+**v11** (`molmobot_flux_lab_flow3_sd_tasktype2_fade8`, `9073754a`): v7t2 + `Route.fade_steps=8` on FLUX: each chunk after
+a session's first starts at the last command sent, and the joint offset to the model's plan fades out linearly over 8
+steps (0.53 s); gripper untouched. 72 router tests pass. Image `molmobot-flux-v11-fade8` =
+`sha256:4bd212e00ecad965fba4ba85bd8f132aa31fb0501e8e0befef6b6c386476ea25` (patch over v7-sd-slim, as v7t2), anonymous
+401, compressed 33.76e9. Private smoke `4f5a1b2ef8bda38` (`robolab.subset_12`, voucher credits).
+**Prediction v11** (before any run): smoke no errors, longest call < 2 s. Board: molmo.stage_2 as v7t2 within noise
+(MolmoBot untouched); FLUX-part 76-92 (baseline 80.4), central 84; about 50% that it reaches 84. Total 0.49-0.56.
+Rule as for v9t2: FLUX-part >= 85 -> second run; <= 75 -> drop; adopt on a two-run mean >= 84 with RoboLab not lower.

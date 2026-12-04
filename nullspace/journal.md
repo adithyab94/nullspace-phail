@@ -1795,3 +1795,6 @@ last 5. Armed for 5 Dec slot 1 (00:00:30 UTC, timer `nullspace-sub@v12-r1-v5`, k
 
 ### v9t2-r1-v5 board run (automatic, 2026-12-04 17:11 UTC)
 `8db203f1a8007c` (v9t2-r1-v5): finished: molmo.stage_2=0.520 molmo.lab_v5=0.345 robolab.stage_2=0.547 robolab.lab_v5=0.436 | MolmoSpaces 0.429 RoboLab 0.489 Total 0.459
+v9t2 verdict: FLUX-part 0.345x55 + 0.489x105 = **70.3** (baseline 80.4); Total 0.459. Prediction (FLUX-part 72-86,
+Total 0.47-0.54): **miss**, below on both. Rule: <= 75 -> drop. 2-step sampling is out. molmo.stage_2 0.520 (v7t2 0.580)
+is MolmoBot-side noise (MolmoBot unchanged), a reminder that 50 episodes swing about +-3.

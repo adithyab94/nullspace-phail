@@ -1782,3 +1782,9 @@ steps (0.53 s); gripper untouched. 72 router tests pass. Image `molmobot-flux-v1
 **Prediction v11** (before any run): smoke no errors, longest call < 2 s. Board: molmo.stage_2 as v7t2 within noise
 (MolmoBot untouched); FLUX-part 76-92 (baseline 80.4), central 84; about 50% that it reaches 84. Total 0.49-0.56.
 Rule as for v9t2: FLUX-part >= 85 -> second run; <= 75 -> drop; adopt on a two-run mean >= 84 with RoboLab not lower.
+v11 in-image check: 50,335,750,666 bytes by docker (~50.74e9 platform, limit 55e9), command `..._tasktype2_fade8`, V2
+routing, fade 8, MolmoBot skip 4 flow 3, FLUX skip 4 sd-fp8r; the fade run on FLUX-shaped float32 arrays inside the image
+joins 0.31 -> 0.336 ... into the new plan, gripper untouched. Smoke `4f5a1b2ef8bda38` (robolab.subset_12): **0.736**
+(v10 0.847, v8 0.75, v1 0.667; 12 episodes), 0 errors, longest FLUX round trip 970 ms. Smoke prediction: hit.
+v11 board run (slot 3, timer `nullspace-sub@v11-r1-v5`): `3410a21080316cc2`, 15:20 UTC. v12 (adaptive + fade8) =
+`sha256:a9174762a9bafe42448b15fe5524bab50eddb4311aebf66c15556d64e0914261`, anonymous 401; in-image check pending.

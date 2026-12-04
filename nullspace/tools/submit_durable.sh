@@ -34,7 +34,7 @@ check() {  # $1 digest: anonymous fetch refused, manifest resolves, compressed <
   echo "anonymous manifest fetch: $code"; [ "$code" = 401 ] || { echo "ABORT: readable anonymously or offline"; return 1; }
   tok=$(curl -s -u "adibrao:$(cat $PW)" "https://auth.docker.io/token?service=registry.docker.io&scope=repository:$REPO:pull" | python3 -c "import sys,json;print(json.load(sys.stdin).get('token',''))")
   comp=$(curl -s -H "Authorization: Bearer $tok" -H "Accept: $ACC" https://registry-1.docker.io/v2/$REPO/manifests/$1 | python3 -c "import sys,json;m=json.load(sys.stdin);print(sum(l['size'] for l in m['layers']))" 2>/dev/null)
-  echo "compressed: ${comp:-?} (limit 50e9); unpacked about 50.34e9 by docker (checked at build) (limit 55e9 as the platform counts, ~+0.4e9)"
+  echo "compressed: ${comp:-?} (limit 50e9); unpacked about 50.34e9 by docker (checked in image) (limit 55e9 as the platform counts, ~+0.4e9)"
   [ -n "$comp" ] && [ "$comp" -lt 50000000000 ] || { echo "ABORT: manifest missing or too large"; return 1; }
 }
 

@@ -1792,3 +1792,6 @@ v12 in-image check: 50,335,751,756 bytes by docker, command `..._adaptive_taskty
 (last 5, max 0.9 s, offset 0.08 s, first 4), MolmoBot skip 0 flow 3, FLUX skip 0 sd-fp8r, fade 8; client lead mean of
 last 5. Armed for 5 Dec slot 1 (00:00:30 UTC, timer `nullspace-sub@v12-r1-v5`, key `nullspace-v12-20261205-r1`).
 **Prediction v12:** FLUX-part 76-92, central 83 (two changes vs v7t2; v10 alone 80.8). Same rule as v11.
+
+### v9t2-r1-v5 board run (automatic, 2026-12-04 17:11 UTC)
+`8db203f1a8007c` (v9t2-r1-v5): finished: molmo.stage_2=0.520 molmo.lab_v5=0.345 robolab.stage_2=0.547 robolab.lab_v5=0.436 | MolmoSpaces 0.429 RoboLab 0.489 Total 0.459

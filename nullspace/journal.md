@@ -1788,3 +1788,7 @@ joins 0.31 -> 0.336 ... into the new plan, gripper untouched. Smoke `4f5a1b2ef8b
 (v10 0.847, v8 0.75, v1 0.667; 12 episodes), 0 errors, longest FLUX round trip 970 ms. Smoke prediction: hit.
 v11 board run (slot 3, timer `nullspace-sub@v11-r1-v5`): `3410a21080316cc2`, 15:20 UTC. v12 (adaptive + fade8) =
 `sha256:a9174762a9bafe42448b15fe5524bab50eddb4311aebf66c15556d64e0914261`, anonymous 401; in-image check pending.
+v12 in-image check: 50,335,751,756 bytes by docker, command `..._adaptive_tasktype2_fade8`, AdaptiveSkip as v10
+(last 5, max 0.9 s, offset 0.08 s, first 4), MolmoBot skip 0 flow 3, FLUX skip 0 sd-fp8r, fade 8; client lead mean of
+last 5. Armed for 5 Dec slot 1 (00:00:30 UTC, timer `nullspace-sub@v12-r1-v5`, key `nullspace-v12-20261205-r1`).
+**Prediction v12:** FLUX-part 76-92, central 83 (two changes vs v7t2; v10 alone 80.8). Same rule as v11.

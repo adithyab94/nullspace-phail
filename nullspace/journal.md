@@ -1740,3 +1740,7 @@ One slot only (user's call on the second slot in the morning). Disable: `systemc
 
 ### 4 Dec — v7t2 board run (automatic, 2026-12-04 09:46 UTC)
 `1b61daac7c98cbf5` (v7t2-r1-v5): finished: molmo.stage_2=0.580 molmo.lab_v5=0.400 robolab.stage_2=0.602 robolab.lab_v5=0.491 | MolmoSpaces 0.486 RoboLab 0.544 Total 0.515
+Prediction (Total 0.48-0.55, same as v7t within noise): **hit**, 0.515 (v7t 0.517). molmo.stage_2 29/50 (v7t 27),
+lab 22/55 (21); RoboLab 0.544 (0.577). Descriptor '' in every session; no errors in the logs. The laptop woke at
+07:54 UTC; the first start found no network and exited, the 08:00 start submitted. Timer disabled after the run.
+v7t2 is the final entry (last scored stage-2 submission). Board unchanged (best run shown): 14th, 0.517.

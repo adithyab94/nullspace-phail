@@ -72,6 +72,7 @@ def routed_model(molmobot, pi05, molmobot_codec, pi05_codec, pi05_skip_steps: in
     molmobot_prefix=MOLMO_SPACES,
     molmobot_instruction=None,
     adaptive_skip=None,
+    flux_fade_steps=0,
 )
 def routed_flux_model(
     flux: cfn.Config,
@@ -82,6 +83,7 @@ def routed_flux_model(
     molmobot_prefix: str,
     molmobot_instruction: str | None,
     adaptive_skip: AdaptiveSkip | None,
+    flux_fade_steps: int,
 ):
     """MolmoBot for sessions whose descriptor starts with ``molmobot_prefix``; FLUX 3 Action for all others.
 
@@ -90,6 +92,8 @@ def routed_flux_model(
     FLUX loads first: its load and warm-up peak above what it holds once serving, and its backend frees the rest
     before MolmoBot takes its share of the GPU. Each FLUX answer drops the ``flux_skip_steps`` that the client
     plays the old chunk over; the arm holds still for the rest of a call, so the chunk starts where the arm is.
+    With ``flux_fade_steps``, each FLUX chunk after the first starts at the last command of the one before, and the
+    joint offset to the model's own plan fades out over that many steps (`Route.fade_steps`).
     """
     flux_model = flux.instantiate()
     try:
@@ -100,7 +104,7 @@ def routed_flux_model(
     return RoutedModel(
         [
             Route('molmobot', molmobot_model_, molmobot_codec),
-            Route('flux', flux_model, flux_codec, skip_steps=flux_skip_steps),
+            Route('flux', flux_model, flux_codec, skip_steps=flux_skip_steps, fade_steps=flux_fade_steps),
         ],
         prefixes={molmobot_prefix: 'molmobot'},
         default='flux',
@@ -321,6 +325,25 @@ COMMANDS = {
         ),
         pipeline=flux_pipeline,
     ),
+    # v11: v7t2 with FLUX's chunk boundaries faded. On v7t's 55 lab episodes each new FLUX chunk started 0.126 rad
+    # (joint norm, median; p90 0.275) away from the last command, against 0.024 between steps inside a chunk: the arm
+    # jumped about 5 steps' worth in 66 ms every 28 steps. The offset now fades out over 8 steps (0.53 s); gripper as is.
+    'molmobot_flux_lab_flow3_sd_tasktype2_fade8': serve.override(
+        model=routed_flux_model.override(
+            molmobot_prefix='',
+            molmobot_instruction=MOLMOBOT_TASK_V2,
+            molmobot=molmobot_model.override(num_flow_steps=3, frame_lag=0, skip_steps=LEAD_STEPS),
+            flux=flux3_action_model.override(
+                checkpoint=FLUX_CHECKPOINT,
+                revision=FLUX_REVISION,
+                subfolder='variants/sd-fp8r',
+                flux_python=FLUX_PYTHON,
+                cpu_text_encoder=True,
+            ),
+            flux_fade_steps=8,
+        ),
+        pipeline=flux_pipeline,
+    ),
     # A test on MolmoSpaces' pick tasks: objects whose name starts with "s" to MolmoBot, the rest to FLUX, so one run
     # serves both routes at once, as the v5 set's MolmoSpaces part does.
     'molmobot_flux_split_test': serve.override(
@@ -346,6 +369,7 @@ FLUX_COMMANDS = (
     'molmobot_flux_lab_flow3_sd_adaptive_tasktype',
     'molmobot_flux_lab_flow3_sd_tasktype2',
     'molmobot_flux_lab_flow3_sd2_tasktype2',
+    'molmobot_flux_lab_flow3_sd_tasktype2_fade8',
     'molmobot_flux_split_test',
     'flux_only',
 )

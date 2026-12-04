@@ -335,3 +335,79 @@ def test_task_type_routing_v2(instruction, molmobot):
     expected = 'molmobot' if molmobot else 'flux'
     for descriptor in ('', 'remote.molmo_spaces.droid', 'remote.robolab.droid'):
         assert router.route_for(descriptor, instruction) == expected
+
+
+class _ArrayModel(Model):
+    """Answers chunks of 8-vectors (7 joints and the gripper) that the test sets before each call."""
+
+    def __init__(self):
+        self.next: list = []
+
+    def __call__(self, obs, *, session_id):
+        import numpy as np
+
+        return [{'action': np.array(a, dtype=np.float32)} for a in self.next]
+
+    def end_session(self, session_id):
+        pass
+
+    def meta(self):
+        return {'type': 'flux'}
+
+    def close(self):
+        pass
+
+
+@pytest.fixture
+def fading():
+    flux = _ArrayModel()
+    router = RoutedModel(
+        [Route('flux', flux, _FakeCodec('flux'), skip_steps=1, fade_steps=3)], prefixes={}, default='flux'
+    )
+    return router, flux
+
+
+def _chunk(start: float, n: int, grip: float = 0.0):
+    return [[start + i] * 7 + [grip] for i in range(n)]
+
+
+def test_fade_joins_each_chunk_to_the_last_command(fading):
+    import numpy as np
+
+    router, flux = fading
+    obs = {keys.DESCRIPTOR: ''}
+    flux.next = _chunk(0.0, 6)
+    first = [a['action'] for a in router(obs, session_id='s')]
+    # First chunk: only the skip; nothing to join to.
+    assert np.allclose([a[0] for a in first], [1, 2, 3, 4, 5])
+    # Next chunk after the skip starts at 11 while the last command was 5: offset -6 fades over 3 steps (3/4, 2/4, 1/4).
+    flux.next = _chunk(10.0, 7, grip=1.0)
+    second = [a['action'] for a in router(obs, session_id='s')]
+    assert np.allclose([a[0] for a in second], [11 - 4.5, 12 - 3.0, 13 - 1.5, 14, 15, 16])
+    # Every joint is faded alike; the gripper keeps the model's value.
+    assert np.allclose(second[0][:7], 6.5) and np.allclose([a[7] for a in second], 1.0)
+    # The third chunk joins to the second's last command (16), not to the model's raw answer.
+    flux.next = _chunk(20.0, 3)
+    third = [a['action'] for a in router(obs, session_id='s')]
+    assert np.allclose([a[0] for a in third], [21 - 3.75, 22 - 2.5])
+
+
+def test_fade_state_is_per_session_and_cleared(fading):
+    import numpy as np
+
+    router, flux = fading
+    obs = {keys.DESCRIPTOR: ''}
+    flux.next = _chunk(0.0, 3)
+    router(obs, session_id='a')
+    flux.next = _chunk(10.0, 3)
+    assert np.isclose(router(obs, session_id='b')[0]['action'][0], 11)  # b's first chunk: no fade
+    assert not np.isclose(router(obs, session_id='a')[0]['action'][0], 11)  # a's second: faded
+    router.end_session('a')
+    assert 'a' not in router._last_actions
+    assert np.isclose(router(obs, session_id='a')[0]['action'][0], 11)
+
+
+def test_routes_without_fade_are_untouched(router, models):
+    out = router({keys.DESCRIPTOR: 'remote.robolab.droid'}, session_id='x')
+    out2 = router({keys.DESCRIPTOR: 'remote.robolab.droid'}, session_id='x')
+    assert out[0]['step'] == out2[0]['step'] == 4 and not router._last_actions

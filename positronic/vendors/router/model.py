@@ -8,10 +8,12 @@ from functools import partial
 from statistics import fmean
 from typing import Any
 
+import numpy as np
+
 from positronic import keys
 from positronic.offboard.spec import Model
 from positronic.policy.base import Obs
-from positronic.policy.codecs import Codec
+from positronic.policy.codecs import ACTION, Codec
 
 logger = logging.getLogger(__name__)
 
@@ -22,12 +24,19 @@ class Route:
 
     ``skip_steps`` drops the steps of each answer that the client's ``inference_lead`` plays the old chunk over. A
     model that drops them itself, as MolmoBot does, takes 0 here.
+
+    ``fade_steps`` > 0 joins each answer after a session's first to the last command of the answer before: the offset
+    of the first ``fade_joints`` entries of ``ACTION`` between that command and the new answer's first step fades out
+    linearly over ``fade_steps`` steps, so the arm is not told to jump at the chunk boundary. Other entries (the
+    gripper) stay as the model says.
     """
 
     name: str
     model: Model
     codec: Codec
     skip_steps: int = 0
+    fade_steps: int = 0
+    fade_joints: int = 7
 
 
 @dataclass(frozen=True)
@@ -103,6 +112,7 @@ class RoutedModel(Model):
         self._adaptive_skip = adaptive_skip
         self._skip_states: dict[str, _SkipState] = {}
         self._arrived: dict[str, float] = {}
+        self._last_actions: dict[str, np.ndarray] = {}
 
     def route_for(self, descriptor: str, instruction: str = '') -> str:
         for prefix, name in self._prefixes.items():
@@ -148,7 +158,9 @@ class RoutedModel(Model):
         state = self._skip_states.get(session_id)
         if state is None:
             result = route.model(encoded, session_id=session_id)
-            return result[route.skip_steps :] if route.skip_steps else result
+            if route.skip_steps:
+                result = result[route.skip_steps :]
+            return self._fade(route, session_id, result) if route.fade_steps else result
         arrived = self._arrived.pop(session_id, None) or time.monotonic()
         result = route.model(encoded, session_id=session_id)
         steps = self._adaptive_steps(state, len(result))
@@ -159,6 +171,24 @@ class RoutedModel(Model):
         state.last_len = len(result)
         return result
 
+    def _fade(self, route: Route, session_id: str, result: list[dict]) -> list[dict]:
+        if not result:
+            return result
+        joints, steps = route.fade_joints, route.fade_steps
+        previous = self._last_actions.get(session_id)
+        if previous is not None:
+            offset = previous[:joints] - np.asarray(result[0][ACTION], dtype=np.float64)[:joints]
+            faded = []
+            for i, step in enumerate(result):
+                if i < steps:
+                    action = np.array(step[ACTION], copy=True)
+                    action[:joints] = action[:joints] + offset * ((steps - i) / (steps + 1))
+                    step = {**step, ACTION: action}
+                faded.append(step)
+            result = faded
+        self._last_actions[session_id] = np.array(result[-1][ACTION], dtype=np.float64, copy=True)
+        return result
+
     def __call__(self, obs: Obs, *, session_id: str) -> Any:
         _, call = self._session(obs, session_id)
         return call(obs)
@@ -167,6 +197,7 @@ class RoutedModel(Model):
         entry = self._sessions.pop(session_id, None)
         self._skip_states.pop(session_id, None)
         self._arrived.pop(session_id, None)
+        self._last_actions.pop(session_id, None)
         if entry is not None:
             entry[0].model.end_session(session_id)
 

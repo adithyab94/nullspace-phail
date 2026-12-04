@@ -1737,3 +1737,6 @@ reboot, and Ubuntu empties /tmp at boot, so the work moved from the session scra
 transaction key `nullspace-v7t2-20261204-r1` (a repeat returns the original and spends no quota: `eval run` docs),
 watches, saves results, appends the scores here, commits, pushes and writes DONE. Log: `v7t2_state/run.log`.
 One slot only (user's call on the second slot in the morning). Disable: `systemctl --user disable --now nullspace-v7t2.timer`.
+
+### 4 Dec — v7t2 board run (automatic, 2026-12-04 09:46 UTC)
+`1b61daac7c98cbf5` (v7t2-r1-v5): finished: molmo.stage_2=0.580 molmo.lab_v5=0.400 robolab.stage_2=0.602 robolab.lab_v5=0.491 | MolmoSpaces 0.486 RoboLab 0.544 Total 0.515

@@ -364,6 +364,24 @@ COMMANDS = {
         ),
         pipeline=adaptive_pipeline,
     ),
+    # v13: v11 with the fade over 14 steps (0.93 s, half the 28 played) instead of 8. v11 gained (FLUX-part 85.3 vs
+    # 80.4); this tests whether a gentler join gains more or whether the arm now lags the new plan too long.
+    'molmobot_flux_lab_flow3_sd_tasktype2_fade14': serve.override(
+        model=routed_flux_model.override(
+            molmobot_prefix='',
+            molmobot_instruction=MOLMOBOT_TASK_V2,
+            molmobot=molmobot_model.override(num_flow_steps=3, frame_lag=0, skip_steps=LEAD_STEPS),
+            flux=flux3_action_model.override(
+                checkpoint=FLUX_CHECKPOINT,
+                revision=FLUX_REVISION,
+                subfolder='variants/sd-fp8r',
+                flux_python=FLUX_PYTHON,
+                cpu_text_encoder=True,
+            ),
+            flux_fade_steps=14,
+        ),
+        pipeline=flux_pipeline,
+    ),
     # A test on MolmoSpaces' pick tasks: objects whose name starts with "s" to MolmoBot, the rest to FLUX, so one run
     # serves both routes at once, as the v5 set's MolmoSpaces part does.
     'molmobot_flux_split_test': serve.override(
@@ -391,6 +409,7 @@ FLUX_COMMANDS = (
     'molmobot_flux_lab_flow3_sd2_tasktype2',
     'molmobot_flux_lab_flow3_sd_tasktype2_fade8',
     'molmobot_flux_lab_flow3_sd_adaptive_tasktype2_fade8',
+    'molmobot_flux_lab_flow3_sd_tasktype2_fade14',
     'molmobot_flux_split_test',
     'flux_only',
 )

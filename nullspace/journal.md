@@ -1811,3 +1811,9 @@ same digest `sha256:4bd212e0…6ea25`, size as checked in image, 50,335,750,666 
 `molmobot-flux-v13-fade14` = `sha256:32e163178af8c844548949c0286c56bd4b3eb63ce9ea809f9a5dd50ddf352306` (patch over
 v7-sd-slim). For 5 Dec slot 3. **Prediction v13:** FLUX-part 76-92, central 83 (the longer fade keeps the arm on the old
 plan for half the chunk; could gain or lag). Same rule.
+v13 in-image check: 50,335,752,677 bytes by docker (~50.74e9 platform, limit 55e9), command `..._tasktype2_fade14`, V2
+routing, fade 14, MolmoBot skip 4 flow 3, FLUX skip 4 sd-fp8r; the in-image fade joins 0.31 -> 0.325, 0.351 ... gripper
+untouched. No smoke (same code path as v11, one number changed). Armed for 5 Dec slot 3 (timer
+`nullspace-sub@v13-r1-v5`, key `nullspace-v13-20261205-r1`, NOT_BEFORE 00:03:30 UTC).
+5 Dec plan: slot 1 v12 (adaptive + fade8), slot 2 v11 r2, slot 3 v13 (fade14). Last scored entry stays v7t2-equivalent
+until a two-run winner exists; v11 needs r2 >= ~83 for a two-run mean >= 84 with RoboLab not lower (v7t2 0.544).

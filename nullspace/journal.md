@@ -1826,3 +1826,8 @@ until a two-run winner exists; v11 needs r2 >= ~83 for a two-run mean >= 84 with
 
 ### v12-r1-v5 board run (automatic, 2026-12-05 02:11 UTC)
 `7b0d164afe32dd2b` (v12-r1-v5): finished: molmo.stage_2=0.540 molmo.lab_v5=0.364 robolab.stage_2=0.632 robolab.lab_v5=0.436 | MolmoSpaces 0.448 RoboLab 0.529 Total 0.488
+v14/v14b in-image checks: both 50,335,756,925 bytes by docker (~50.74e9 platform, limit 55e9), V2 routing, MolmoBot
+skip 4 flow 3, FLUX skip 4 sd-fp8r, no fade; grip 0.5/0.3 (v14) and 0.5/None (v14b); in-image snap on
+[0.1, 0.6, 0.45, 0.35, 0.29, 0.4, 0.87, 0.55, 0.2] gives v14 [0,1,1,1,0,0,1,1,0], v14b [0,1,0,0,0,0,1,1,0], joints kept.
+Smoke v14 `5ae35c622d4ba95a` (robolab.subset_12): **0.806** (v10 0.847, v8 0.75, v11 0.736, v1 0.667), 0 errors,
+longest FLUX model call ~1.0 s. Smoke prediction (>= 0.6, 0 errors): **hit**. Gate `state/v14-smoke-ok` written 21:45 UTC.

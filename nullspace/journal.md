@@ -1817,3 +1817,6 @@ untouched. No smoke (same code path as v11, one number changed). Armed for 5 Dec
 `nullspace-sub@v13-r1-v5`, key `nullspace-v13-20261205-r1`, NOT_BEFORE 00:03:30 UTC).
 5 Dec plan: slot 1 v12 (adaptive + fade8), slot 2 v11 r2, slot 3 v13 (fade14). Last scored entry stays v7t2-equivalent
 until a two-run winner exists; v11 needs r2 >= ~83 for a two-run mean >= 84 with RoboLab not lower (v7t2 0.544).
+
+### v13-r1-v5 board run (automatic, 2026-12-05 02:01 UTC)
+`229f95066eec5578` (v13-r1-v5): finished: molmo.stage_2=0.480 molmo.lab_v5=0.473 robolab.stage_2=0.542 robolab.lab_v5=0.473 | MolmoSpaces 0.476 RoboLab 0.506 Total 0.491

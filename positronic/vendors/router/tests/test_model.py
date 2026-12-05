@@ -437,3 +437,64 @@ def test_fade_also_follows_the_adaptive_skip(monkeypatch):
     router.inference_lane(obs, session_id='s')
     out = [a['action'][0] for a in router(obs, session_id='s')]
     assert np.allclose(out, [10 - 3.75, 11 - 2.5, 12 - 1.25, 13, 14])
+
+
+def test_grip_threshold_snaps_only_the_gripper():
+    import numpy as np
+
+    flux = _ArrayModel()
+    router = RoutedModel(
+        [Route('flux', flux, _FakeCodec('flux'), skip_steps=1, grip_threshold=0.5)], prefixes={}, default='flux'
+    )
+    flux.next = [[0.1 * i] * 7 + [g] for i, g in enumerate([0.9, 0.2, 0.49, 0.5, 0.87, 0.0])]
+    out = [a['action'] for a in router({keys.DESCRIPTOR: ''}, session_id='s')]
+    assert [float(a[7]) for a in out] == [0.0, 0.0, 1.0, 1.0, 0.0]
+    assert np.allclose([a[0] for a in out], [0.1, 0.2, 0.3, 0.4, 0.5])
+    assert all(a.dtype == np.float32 for a in out)
+
+
+def test_grip_threshold_with_fade_keeps_the_faded_joints():
+    import numpy as np
+
+    flux = _ArrayModel()
+    router = RoutedModel(
+        [Route('flux', flux, _FakeCodec('flux'), skip_steps=1, fade_steps=3, grip_threshold=0.5)],
+        prefixes={},
+        default='flux',
+    )
+    obs = {keys.DESCRIPTOR: ''}
+    flux.next = _chunk(0.0, 6, grip=0.3)
+    router(obs, session_id='s')
+    flux.next = _chunk(10.0, 7, grip=0.7)
+    second = [a['action'] for a in router(obs, session_id='s')]
+    assert np.allclose([a[0] for a in second], [11 - 4.5, 12 - 3.0, 13 - 1.5, 14, 15, 16])
+    assert np.allclose([a[7] for a in second], 1.0)
+
+
+def test_no_grip_threshold_leaves_the_gripper(fading):
+    import numpy as np
+
+    router, flux = fading
+    flux.next = _chunk(0.0, 4, grip=0.63)
+    out = [a['action'] for a in router({keys.DESCRIPTOR: ''}, session_id='s')]
+    assert np.allclose([a[7] for a in out], 0.63)
+
+
+def test_grip_hysteresis_holds_state_between_thresholds_across_chunks():
+    flux = _ArrayModel()
+    router = RoutedModel(
+        [Route('flux', flux, _FakeCodec('flux'), grip_threshold=0.5, grip_open_below=0.3)],
+        prefixes={},
+        default='flux',
+    )
+    obs = {keys.DESCRIPTOR: ''}
+    flux.next = [[0.0] * 7 + [g] for g in [0.4, 0.6, 0.45, 0.31]]
+    assert [float(a['action'][7]) for a in router(obs, session_id='s')] == [0.0, 1.0, 1.0, 1.0]
+    # The next chunk starts between the thresholds: still closed until it reaches 0.3.
+    flux.next = [[0.0] * 7 + [g] for g in [0.4, 0.29, 0.45, 0.5]]
+    assert [float(a['action'][7]) for a in router(obs, session_id='s')] == [1.0, 0.0, 0.0, 1.0]
+    # A new session starts open; ending one clears its state.
+    flux.next = [[0.0] * 7 + [0.4]]
+    assert float(router(obs, session_id='t')[0]['action'][7]) == 0.0
+    router.end_session('s')
+    assert 's' not in router._grip_closed

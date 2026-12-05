@@ -29,6 +29,11 @@ class Route:
     of the first ``fade_joints`` entries of ``ACTION`` between that command and the new answer's first step fades out
     linearly over ``fade_steps`` steps, so the arm is not told to jump at the chunk boundary. Other entries (the
     gripper) stay as the model says.
+
+    ``grip_threshold`` set snaps the gripper entry (``ACTION[grip_index]``, the closed fraction) to 1.0 at or above it
+    and to 0.0 below, so a closing gripper squeezes fully instead of stopping at a half-closed target. With
+    ``grip_open_below`` too, the snap has hysteresis: it closes at or above ``grip_threshold``, opens at or below
+    ``grip_open_below``, and between the two keeps the session's last snapped state (open before the first).
     """
 
     name: str
@@ -37,6 +42,9 @@ class Route:
     skip_steps: int = 0
     fade_steps: int = 0
     fade_joints: int = 7
+    grip_threshold: float | None = None
+    grip_open_below: float | None = None
+    grip_index: int = 7
 
 
 @dataclass(frozen=True)
@@ -113,6 +121,7 @@ class RoutedModel(Model):
         self._skip_states: dict[str, _SkipState] = {}
         self._arrived: dict[str, float] = {}
         self._last_actions: dict[str, np.ndarray] = {}
+        self._grip_closed: dict[str, bool] = {}
 
     def route_for(self, descriptor: str, instruction: str = '') -> str:
         for prefix, name in self._prefixes.items():
@@ -160,18 +169,43 @@ class RoutedModel(Model):
             result = route.model(encoded, session_id=session_id)
             if route.skip_steps:
                 result = result[route.skip_steps :]
-            return self._fade(route, session_id, result) if route.fade_steps else result
+            return self._post(route, session_id, result)
         arrived = self._arrived.pop(session_id, None) or time.monotonic()
         result = route.model(encoded, session_id=session_id)
         steps = self._adaptive_steps(state, len(result))
         if steps:
             result = result[steps:]
-        if route.fade_steps:
-            result = self._fade(route, session_id, result)
+        result = self._post(route, session_id, result)
         assert self._adaptive_skip is not None
         state.delays.append(time.monotonic() - arrived + self._adaptive_skip.offset_sec)
         state.last_len = len(result)
         return result
+
+    def _post(self, route: Route, session_id: str, result: list[dict]) -> list[dict]:
+        if route.fade_steps:
+            result = self._fade(route, session_id, result)
+        if route.grip_threshold is not None:
+            result = self._snap_grip(route, session_id, result)
+        return result
+
+    def _snap_grip(self, route: Route, session_id: str, result: list[dict]) -> list[dict]:
+        close_at = route.grip_threshold
+        open_at = route.grip_open_below
+        closed = self._grip_closed.get(session_id, False)
+        snapped = []
+        for step in result:
+            action = np.array(step[ACTION], copy=True)
+            grip = float(action[route.grip_index])
+            if open_at is None:
+                closed = grip >= close_at
+            elif grip >= close_at:
+                closed = True
+            elif grip <= open_at:
+                closed = False
+            action[route.grip_index] = 1.0 if closed else 0.0
+            snapped.append({**step, ACTION: action})
+        self._grip_closed[session_id] = closed
+        return snapped
 
     def _fade(self, route: Route, session_id: str, result: list[dict]) -> list[dict]:
         if not result:
@@ -200,6 +234,7 @@ class RoutedModel(Model):
         self._skip_states.pop(session_id, None)
         self._arrived.pop(session_id, None)
         self._last_actions.pop(session_id, None)
+        self._grip_closed.pop(session_id, None)
         if entry is not None:
             entry[0].model.end_session(session_id)
 

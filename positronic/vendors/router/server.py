@@ -73,6 +73,9 @@ def routed_model(molmobot, pi05, molmobot_codec, pi05_codec, pi05_skip_steps: in
     molmobot_instruction=None,
     adaptive_skip=None,
     flux_fade_steps=0,
+    flux_grip_threshold=None,
+    flux_grip_open_below=None,
+    molmobot_grip_threshold=None,
 )
 def routed_flux_model(
     flux: cfn.Config,
@@ -84,6 +87,9 @@ def routed_flux_model(
     molmobot_instruction: str | None,
     adaptive_skip: AdaptiveSkip | None,
     flux_fade_steps: int,
+    flux_grip_threshold: float | None,
+    flux_grip_open_below: float | None,
+    molmobot_grip_threshold: float | None,
 ):
     """MolmoBot for sessions whose descriptor starts with ``molmobot_prefix``; FLUX 3 Action for all others.
 
@@ -93,7 +99,8 @@ def routed_flux_model(
     before MolmoBot takes its share of the GPU. Each FLUX answer drops the ``flux_skip_steps`` that the client
     plays the old chunk over; the arm holds still for the rest of a call, so the chunk starts where the arm is.
     With ``flux_fade_steps``, each FLUX chunk after the first starts at the last command of the one before, and the
-    joint offset to the model's own plan fades out over that many steps (`Route.fade_steps`).
+    joint offset to the model's own plan fades out over that many steps (`Route.fade_steps`). A grip threshold snaps
+    that route's gripper command to fully open or fully closed (`Route.grip_threshold`).
     """
     flux_model = flux.instantiate()
     try:
@@ -103,8 +110,16 @@ def routed_flux_model(
         raise
     return RoutedModel(
         [
-            Route('molmobot', molmobot_model_, molmobot_codec),
-            Route('flux', flux_model, flux_codec, skip_steps=flux_skip_steps, fade_steps=flux_fade_steps),
+            Route('molmobot', molmobot_model_, molmobot_codec, grip_threshold=molmobot_grip_threshold),
+            Route(
+                'flux',
+                flux_model,
+                flux_codec,
+                skip_steps=flux_skip_steps,
+                fade_steps=flux_fade_steps,
+                grip_threshold=flux_grip_threshold,
+                grip_open_below=flux_grip_open_below,
+            ),
         ],
         prefixes={molmobot_prefix: 'molmobot'},
         default='flux',
@@ -382,6 +397,44 @@ COMMANDS = {
         ),
         pipeline=flux_pipeline,
     ),
+    # v14b: v7t2 with FLUX's gripper command snapped to 0 or 1 at 0.5. On v7t's 55 lab episodes FLUX commanded the
+    # gripper between 0.15 and 0.85 in ~40% of steps. Where a held object was lost with the command above 0.5, the
+    # command had sagged (0.82 -> 0.60) below the object's width (0.65-0.89 measured) and the fingers opened (0.73 ->
+    # 0.55): 18 of 34 failures. Snapped, a closed gripper stays fully closed until FLUX clearly opens it.
+    'molmobot_flux_lab_flow3_sd_tasktype2_grip50': serve.override(
+        model=routed_flux_model.override(
+            molmobot_prefix='',
+            molmobot_instruction=MOLMOBOT_TASK_V2,
+            molmobot=molmobot_model.override(num_flow_steps=3, frame_lag=0, skip_steps=LEAD_STEPS),
+            flux=flux3_action_model.override(
+                checkpoint=FLUX_CHECKPOINT,
+                revision=FLUX_REVISION,
+                subfolder='variants/sd-fp8r',
+                flux_python=FLUX_PYTHON,
+                cpu_text_encoder=True,
+            ),
+            flux_grip_threshold=0.5,
+        ),
+        pipeline=flux_pipeline,
+    ),
+    # v14: v14b with hysteresis: closes at >= 0.5, opens only at <= 0.3, keeps its state between (no chatter).
+    'molmobot_flux_lab_flow3_sd_tasktype2_grip50h30': serve.override(
+        model=routed_flux_model.override(
+            molmobot_prefix='',
+            molmobot_instruction=MOLMOBOT_TASK_V2,
+            molmobot=molmobot_model.override(num_flow_steps=3, frame_lag=0, skip_steps=LEAD_STEPS),
+            flux=flux3_action_model.override(
+                checkpoint=FLUX_CHECKPOINT,
+                revision=FLUX_REVISION,
+                subfolder='variants/sd-fp8r',
+                flux_python=FLUX_PYTHON,
+                cpu_text_encoder=True,
+            ),
+            flux_grip_threshold=0.5,
+            flux_grip_open_below=0.3,
+        ),
+        pipeline=flux_pipeline,
+    ),
     # A test on MolmoSpaces' pick tasks: objects whose name starts with "s" to MolmoBot, the rest to FLUX, so one run
     # serves both routes at once, as the v5 set's MolmoSpaces part does.
     'molmobot_flux_split_test': serve.override(
@@ -410,6 +463,8 @@ FLUX_COMMANDS = (
     'molmobot_flux_lab_flow3_sd_tasktype2_fade8',
     'molmobot_flux_lab_flow3_sd_adaptive_tasktype2_fade8',
     'molmobot_flux_lab_flow3_sd_tasktype2_fade14',
+    'molmobot_flux_lab_flow3_sd_tasktype2_grip50',
+    'molmobot_flux_lab_flow3_sd_tasktype2_grip50h30',
     'molmobot_flux_split_test',
     'flux_only',
 )

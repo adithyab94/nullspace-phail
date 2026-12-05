@@ -1,7 +1,7 @@
 #!/bin/bash
 # Reboot- and sleep-proof single submission: submit_durable.sh DIGEST KEY LABEL [NOT_BEFORE_UTC]. Run it from a systemd
 # user unit (transient via systemd-run, or a timer for a later start), so it outlives the session; each start:
-#   - exits at once before NOT_BEFORE_UTC, or when $S/state/LABEL/DONE exists;
+#   - exits at once before NOT_BEFORE_UTC, when $S/state/LABEL/DONE exists, or while an exported GATE file is missing;
 #   - otherwise checks the image, submits it under one transaction key (a repeat returns the original submission and
 #     spends no quota, so a restart after a reboot is safe), watches it, saves the results, commits and pushes them,
 #     and writes the DONE flag.
@@ -25,6 +25,7 @@ EVAL=competition.sim_stage_2_v5
 [ -f $DONE ] && exit 0
 exec 9>$STATE/lock; flock -n 9 || exit 0   # one instance per label (timer start vs a running one)
 [ $(date -u +%s) -lt $(date -u -d "$NOT_BEFORE" +%s) ] && exit 0
+[ -n "${GATE:-}" ] && [ ! -f "$GATE" ] && exit 0   # optional: wait for a file (smoke passed, an earlier run DONE)
 echo "$(date -u '+%F %T') start (pid $$)"
 
 check() {  # $1 digest: anonymous fetch refused, manifest resolves, compressed < 50e9

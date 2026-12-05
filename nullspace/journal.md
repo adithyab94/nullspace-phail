@@ -1823,3 +1823,6 @@ until a two-run winner exists; v11 needs r2 >= ~83 for a two-run mean >= 84 with
 
 ### v11-r2-v5 board run (automatic, 2026-12-05 02:06 UTC)
 `5c3b822a6189012e` (v11-r2-v5): finished: molmo.stage_2=0.460 molmo.lab_v5=0.400 robolab.stage_2=0.561 robolab.lab_v5=0.455 | MolmoSpaces 0.429 RoboLab 0.505 Total 0.467
+
+### v12-r1-v5 board run (automatic, 2026-12-05 02:11 UTC)
+`7b0d164afe32dd2b` (v12-r1-v5): finished: molmo.stage_2=0.540 molmo.lab_v5=0.364 robolab.stage_2=0.632 robolab.lab_v5=0.436 | MolmoSpaces 0.448 RoboLab 0.529 Total 0.488

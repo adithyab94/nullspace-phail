@@ -1,0 +1,130 @@
+{
+  "status": "finished",
+  "evals": [
+    {
+      "eval": "molmo.stage_2",
+      "status": "finished",
+      "scores": {
+        "primary": 0.54
+      },
+      "artifacts": {
+        "result": "https://store.positronic.ro/pp-artifacts-uk-south2/users/39a56be9e0ffe77e/submissions/69347ee8a308667b/result.json?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=2FF3U17T0M2X7O5MGCSX%2F20261205%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261205T021039Z&X-Amz-Expires=900&X-Amz-SignedHeaders=host&X-Amz-Signature=a0469eb2bdfcd134cc95a6083aa7192a5b4d4ea76952b275728380a80ef14ccd",
+        "diagnostics": null,
+        "policy_log": "https://store.positronic.ro/pp-artifacts-uk-south2/users/39a56be9e0ffe77e/submissions/69347ee8a308667b/policy.log?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=2FF3U17T0M2X7O5MGCSX%2F20261205%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261205T021039Z&X-Amz-Expires=900&X-Amz-SignedHeaders=host&X-Amz-Signature=dd4f7d03e1d0ec7c64ce84f32ee4ffc8d88b0a5bbbc9ff9bc1cc1339b74c76cc"
+      },
+      "episodes": {
+        "total": 50,
+        "done": 50,
+        "outstanding": 0
+      },
+      "runs": [
+        {
+          "run_tag": "da65b2a6a6d511f",
+          "started_at": "2026-12-05T00:29:20.550707Z",
+          "ended_at": "2026-12-05T01:03:53.654923Z",
+          "episodes": {
+            "total": 50,
+            "done": 50,
+            "outstanding": 0
+          }
+        }
+      ]
+    },
+    {
+      "eval": "molmo.lab_v5",
+      "status": "finished",
+      "scores": {
+        "primary": 0.36363636363636365
+      },
+      "artifacts": {
+        "result": "https://store.positronic.ro/pp-artifacts-uk-south2/users/39a56be9e0ffe77e/submissions/36b168854ee7136/result.json?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=2FF3U17T0M2X7O5MGCSX%2F20261205%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261205T021039Z&X-Amz-Expires=900&X-Amz-SignedHeaders=host&X-Amz-Signature=2b1201f6e047b2102bbd56dbbadf6a90f37971e4119aea00836c984f617a034a",
+        "diagnostics": null,
+        "policy_log": "https://store.positronic.ro/pp-artifacts-uk-south2/users/39a56be9e0ffe77e/submissions/36b168854ee7136/policy.log?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=2FF3U17T0M2X7O5MGCSX%2F20261205%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261205T021039Z&X-Amz-Expires=900&X-Amz-SignedHeaders=host&X-Amz-Signature=9e82a995ca259bec216a7ea90b46d6a49314d4965ce657f2bca662fe4d65b9ae"
+      },
+      "episodes": {
+        "total": 55,
+        "done": 55,
+        "outstanding": 0
+      },
+      "runs": [
+        {
+          "run_tag": "1a6cfb86a435a1b5",
+          "started_at": "2026-12-05T00:28:56.006911Z",
+          "ended_at": "2026-12-05T01:19:21.055780Z",
+          "episodes": {
+            "total": 55,
+            "done": 55,
+            "outstanding": 0
+          }
+        }
+      ]
+    },
+    {
+      "eval": "robolab.stage_2",
+      "status": "finished",
+      "scores": {
+        "primary": 0.6316666680574418
+      },
+      "artifacts": {
+        "result": "https://store.positronic.ro/pp-artifacts-uk-south2/users/39a56be9e0ffe77e/submissions/736be85ec677829c/result.json?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=2FF3U17T0M2X7O5MGCSX%2F20261205%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261205T021039Z&X-Amz-Expires=900&X-Amz-SignedHeaders=host&X-Amz-Signature=976e03e93f9b9b73c4c896c9ea2033115cc512d871ac38e6b6715434ef11116e",
+        "diagnostics": null,
+        "policy_log": "https://store.positronic.ro/pp-artifacts-uk-south2/users/39a56be9e0ffe77e/submissions/736be85ec677829c/policy.log?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=2FF3U17T0M2X7O5MGCSX%2F20261205%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261205T021039Z&X-Amz-Expires=900&X-Amz-SignedHeaders=host&X-Amz-Signature=ed449e3d1316231ff5f692cd7096d43e891307a63a329e712f169a75d0a75476"
+      },
+      "episodes": {
+        "total": 50,
+        "done": 50,
+        "outstanding": 0
+      },
+      "runs": [
+        {
+          "run_tag": "6ffdc73370bfa5d4",
+          "started_at": "2026-12-05T00:51:57.238268Z",
+          "ended_at": "2026-12-05T01:51:56.342426Z",
+          "episodes": {
+            "total": 50,
+            "done": 50,
+            "outstanding": 0
+          }
+        }
+      ]
+    },
+    {
+      "eval": "robolab.lab_v5",
+      "status": "finished",
+      "scores": {
+        "primary": 0.43636363636363634
+      },
+      "artifacts": {
+        "result": "https://store.positronic.ro/pp-artifacts-uk-south2/users/39a56be9e0ffe77e/submissions/64828c3f1e6f18e0/result.json?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=2FF3U17T0M2X7O5MGCSX%2F20261205%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261205T021039Z&X-Amz-Expires=900&X-Amz-SignedHeaders=host&X-Amz-Signature=3662c75a9e9b48ee8072fd661482224d8d1a6370e2969ef8ddbe86e89197204b",
+        "diagnostics": null,
+        "policy_log": "https://store.positronic.ro/pp-artifacts-uk-south2/users/39a56be9e0ffe77e/submissions/64828c3f1e6f18e0/policy.log?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=2FF3U17T0M2X7O5MGCSX%2F20261205%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261205T021039Z&X-Amz-Expires=900&X-Amz-SignedHeaders=host&X-Amz-Signature=ae9522cf6931161b71d6a006796401d0ce5ae250330d126953a6a3c4f220c460"
+      },
+      "episodes": {
+        "total": 55,
+        "done": 55,
+        "outstanding": 0
+      },
+      "runs": [
+        {
+          "run_tag": "70688c13465e3ab3",
+          "started_at": "2026-12-05T00:30:43.851588Z",
+          "ended_at": "2026-12-05T02:08:11.046900Z",
+          "episodes": {
+            "total": 55,
+            "done": 55,
+            "outstanding": 0
+          }
+        }
+      ]
+    }
+  ],
+  "resolved": null,
+  "id": "7b0d164afe32dd2b",
+  "replay": {
+    "url": "https://app.positronic.ro/v/7d/e6l-c6vlCTNdqNVrll0sLw/",
+    "expires_at": "2026-12-12T01:04:04.441241Z"
+  },
+  "report": null,
+  "outcome": null,
+  "started_at": "2026-12-05T00:28:56.006911Z"
+}

@@ -1837,3 +1837,6 @@ longest FLUX model call ~1.0 s. Smoke prediction (>= 0.6, 0 errors): **hit**. Ga
 
 ### v14-r1-v6 board run (automatic, 2026-12-06 01:56 UTC)
 `4f409e2bd01c509b` (v14-r1-v6): finished: molmo.stage_2=0.600 molmo.lab_v5=0.382 robolab.stage_2=0.643 robolab.lab_v5=0.473 | MolmoSpaces 0.486 RoboLab 0.554 Total 0.520
+
+### v14-r2-v6 board run (automatic, 2026-12-06 03:30 UTC)
+`4924f777de625ed7` (v14-r2-v6): finished: molmo.stage_2=0.540 molmo.lab_v5=0.436 robolab.stage_2=0.677 robolab.lab_v5=0.545 | MolmoSpaces 0.486 RoboLab 0.608 Total 0.547

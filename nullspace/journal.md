@@ -1831,3 +1831,6 @@ skip 4 flow 3, FLUX skip 4 sd-fp8r, no fade; grip 0.5/0.3 (v14) and 0.5/None (v1
 [0.1, 0.6, 0.45, 0.35, 0.29, 0.4, 0.87, 0.55, 0.2] gives v14 [0,1,1,1,0,0,1,1,0], v14b [0,1,0,0,0,0,1,1,0], joints kept.
 Smoke v14 `5ae35c622d4ba95a` (robolab.subset_12): **0.806** (v10 0.847, v8 0.75, v11 0.736, v1 0.667), 0 errors,
 longest FLUX model call ~1.0 s. Smoke prediction (>= 0.6, 0 errors): **hit**. Gate `state/v14-smoke-ok` written 21:45 UTC.
+
+### v14b-r1-v6 board run (automatic, 2026-12-06 01:40 UTC)
+`a7a0ff3a10eed9b` (v14b-r1-v6): finished: molmo.stage_2=0.540 molmo.lab_v5=0.309 robolab.stage_2=0.647 robolab.lab_v5=0.509 | MolmoSpaces 0.419 RoboLab 0.575 Total 0.497

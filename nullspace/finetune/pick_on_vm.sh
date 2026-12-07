@@ -32,6 +32,11 @@ if [ ! -f "$M/.done" ]; then
   for c in FrankaPickOmniCamConfig FrankaPickAndPlaceOmniCamConfig; do
     python bulk_download.py --config $c --part 0 --max_part_shards 2 --split train --yes "$M"
   done
+  # The trainer needs a val/ dir: hold out the 4 highest-numbered TRAIN houses of each set (not eval scenes).
+  for r in "$M/FrankaPickOmniCamConfig/part0" "$M/FrankaPickAndPlaceOmniCamConfig/part0"; do
+    mkdir -p "$r/val"
+    for h in $(ls "$r" | grep ^house_ | sort -t_ -k2 -n | tail -4); do mv "$r/$h" "$r/val/"; done
+  done
   python ft/scripts/prep_train_set.py ckpt/config.yaml ft/stats.yaml \
       "$M/FrankaPickOmniCamConfig/part0" "$M/FrankaPickAndPlaceOmniCamConfig/part0"
   touch "$M/.done"

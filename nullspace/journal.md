@@ -1869,3 +1869,16 @@ by > 6 episodes.
 
 ### v14-r4-v7 board run (automatic, 2026-12-07 11:00 UTC)
 `2b68d5556678fa30` (v14-r4-v7): finished: molmo.stage_2=0.400 molmo.lab_v5=0.400 robolab.stage_2=0.622 robolab.lab_v5=0.473 | MolmoSpaces 0.400 RoboLab 0.544 Total 0.472
+
+### 7 Dec results — v14 four runs, v15 first run
+| run | molmo.stage_2 | molmo.lab | RoboLab | FLUX-part | Total |
+|---|---|---|---|---|---|
+| v14 r3 `76c2696fb8caadd2` | 0.56 | 0.382 | 0.546 | 78.3 | 0.507 |
+| v14 r4 `2b68d5556678fa30` | 0.40 | 0.400 | 0.544 | 79.1 | 0.472 |
+| **v14 mean of 4** | 0.525 | 0.400 | **0.563** | 81.1 | 0.512 |
+| v15 r1 `31fb3a7bdcc27293` | 0.50 | **0.473** | 0.553 | **84.1** | 0.519 |
+| no-snap mean of 8 | ~0.50 | 0.407 | 0.533 | 78.4 | 0.493 |
+v14: RoboLab above the no-snap mean in all 4 runs (+0.030), lab flat; worth ~+0.015 Total. Runs 3-4 regress from run 2's
+0.547. molmo.stage_2 (MolmoBot only, unchanged) swings 20-30/50 and drives most Total spread. v15 prediction (FLUX-part
+76-92, RoboLab 0.54-0.62): **hit**. v15 r2 armed for 8 Dec 00:00:30 (timer `nullspace-sub@v15-r2-v8`, same digest,
+size as checked).

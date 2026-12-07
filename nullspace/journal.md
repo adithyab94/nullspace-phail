@@ -1898,3 +1898,13 @@ $100 total): `gpu-h100-sxm` 1gpu-16vcpu-200gb, 400 GiB network SSD (`computedisk
 `computeinstance-<id>`, started ~13:50 UTC; `nullspace/finetune/pick_on_vm.sh` (same recipe as the
 notebook, device batch 4) powers the VM off 20 min after it ends. Expected ~3 h, ~$10. Delete VM + disk after copying
 the weights back.
+Fine-tune started 12:20 UTC (not 13:50; CET/UTC slip). First launch failed: the trainer needs `val/` in each data
+path; held out the 4 highest-numbered TRAIN houses per set (pick 2002 train / 70 val trajectories, pnp 673 / 28).
+Private `molmo.franka_pick_mini_large` baseline (v15 digest) `5ac5674dbc655dae`: **0.915** (cost 1.93 credits). Ceiling:
+too easy to show a gain; kept only as a harm check (reject a checkpoint below ~0.89). Gain test switched to private
+`molmo.competition_v2` (320 eps, the old stage-1 mix; base image mean 0.614 over 9 runs in Nov).
+v16 (`..._grip50h15_mbft`, v15 + MolmoBot action expert from the fine-tune; `docker/Dockerfile.patch-molmobot-flux-ft`):
+step 500 `sha256:50afb698…b6c9` (51,408,006,288 bytes by docker, ~51.8e9 platform; weights sha 6ca47e02… in image; config
+checked), step 1000 `sha256:12143117…e6d` (same layers, weights sha 4b3e0d7c…). competition_v2 runs: base
+`2af41b132949e800`, s500 `44fe941513ff2c8e`, s1000 (below).
+**Prediction:** fine-tune within +-3 points of base on competition_v2 (central +1); pick_mini_large not below 0.89.

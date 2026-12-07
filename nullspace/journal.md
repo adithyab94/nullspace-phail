@@ -1918,3 +1918,11 @@ The fine-tune again loses MolmoBot pick skill (-10 on pick+pnp). Prediction (wit
 Steps 1000/1500 still running; expect no better. Fine-tune not going to the board unless they beat 0.65.
 8 Dec plan: v15 r2 (00:00:30, armed), r3 and r4 gated on the previous run's DONE (same digest never concurrent).
 Then compare v15 x4 with v14 x4 (Total 0.512, FLUX-part 81.1, RoboLab 0.563) for the final entry.
+
+### 7 Dec evening — v16 step 1000 on private competition_v2
+`7310ce1ffc0f00bc` (13:20 to 15:18 UTC, slow on the platform side): **0.5875** (188 of 320: pick+pnp 160/244,
+close 17, open 6, next-to 5). Base 0.609 (195: 168, 17, 6, 4); step 500 0.5625 (180: 158, 13, 6, 3).
+Prediction (within +-3 of base): **miss**, -7. One standard error on 320 episodes is about 9 successes, so -7 alone
+is noise-sized, but pick+pnp is down at both checkpoints (-10, -8): the fine-tune does not add pick skill and
+probably costs a little. Below the 0.65 bar: step 1000 does not go to the board. Step 1500 (`595e9867e3389a71`)
+still running.

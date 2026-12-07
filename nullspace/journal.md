@@ -1853,3 +1853,10 @@ Predictions (FLUX-part 76-94, Total 0.49-0.57): **hit** on all three. All three 
 chatters; hysteresis matters). v14 two-run FLUX-part 83.5, just under the 84 bar; Total mean 0.533 vs 0.493. v14 is the
 lead candidate for the final entry. 7 Dec slot 1: v14 r3 `76c2696fb8caadd2` (08:04 UTC, same digest, size as checked).
 Downloading v14 lab episodes to see what the snap changed before building a variant.
+Lab episodes of v14 r1/r2 (downloaded): grip commands now only 0/1; failure mix unchanged (never held 19/13, held never
+placed 10/13, placed not success 5/5; v7t 15/14/5) — MolmoSpaces lab is FLUX skill, the snap's gain is RoboLab.
+**v15** (`..._grip50h15`, `d2b1ad6c`): v14 with the band widened, opens only at <= 0.15. Image
+`sha256:b68df452…40660`, 50,335,757,790 bytes by docker (~50.74e9 platform), in-image snap correct, no smoke (one number vs
+v14). 7 Dec slot 2 (gate `state/v15-check-ok`). Slot 3: v14 r4, gated on v14 r3 DONE.
+**Prediction v15:** FLUX-part 76-92, central 83; RoboLab 0.54-0.62. Indistinguishable from v14 in one run unless lab moves
+by > 6 episodes.

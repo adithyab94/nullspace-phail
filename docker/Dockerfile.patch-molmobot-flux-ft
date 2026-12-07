@@ -1,0 +1,21 @@
+# syntax=docker/dockerfile:1.7
+# docker/Dockerfile.patch-molmobot-flux plus a MolmoBot action-expert fine-tune at the path that the `*_mbft` router
+# commands load. The `ft` build context is the dir that holds `action_expert.pt`.
+#
+# Usage (from the repository root)
+#   docker buildx build --builder patch --platform linux/amd64 --provenance=false --sbom=false \
+#       -f docker/Dockerfile.patch-molmobot-flux-ft --build-context ft=<dir> \
+#       --build-arg COMMAND=molmobot_flux_lab_flow3_sd_tasktype2_grip50h15_mbft \
+#       -t docker.io/<you>/nullspace-flux:<tag> --push .
+
+# molmobot-flux-v7-sd-slim
+ARG BASE=docker.io/adibrao/nullspace-flux@sha256:37269b64fbe80f38fee3c89f3f5adbb38ae2e9ba493cc8ca3b511bc1766ab88a
+FROM ${BASE}
+
+COPY --link positronic/vendors/router/server.py /positronic/positronic/vendors/router/server.py
+COPY --link positronic/vendors/router/model.py /positronic/positronic/vendors/router/model.py
+COPY --link positronic/vendors/router/instructions.py /positronic/positronic/vendors/router/instructions.py
+COPY --link --from=ft action_expert.pt /opt/molmobot-ft/action_expert.pt
+
+ARG COMMAND
+ENV ROUTER_COMMAND=${COMMAND}

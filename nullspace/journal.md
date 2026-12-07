@@ -1882,3 +1882,14 @@ v14: RoboLab above the no-snap mean in all 4 runs (+0.030), lab flat; worth ~+0.
 0.547. molmo.stage_2 (MolmoBot only, unchanged) swings 20-30/50 and drives most Total spread. v15 prediction (FLUX-part
 76-92, RoboLab 0.54-0.62): **hit**. v15 r2 armed for 8 Dec 00:00:30 (timer `nullspace-sub@v15-r2-v8`, same digest,
 size as checked).
+
+### 7 Dec afternoon — budget, Colab pick fine-tune v2, private pick baseline
+User: up to $100 total (incl. $64 Nebius credit) and ~200 Colab compute units that expire. Correction logged: training
+is not a proven +0.05 lever here (8 Nov MolmoBot fine-tune lost pick skill 0.614 -> 0.50; top teams at office hours:
+"fine-tuning gave small gains"). Plan: one free (Colab) MolmoBot pick fine-tune, gated on private pick episodes.
+`nullspace/finetune/finetune_pick_colab.ipynb` (self-contained; copy on the Desktop): action expert only, MolmoBot-Data
+TRAIN shards (2 pick + 2 pick-and-place; never val, the benchmark scenes come from val), no open/close demos, lr 1e-5
+(8 Nov: 5e-5), 1500 steps, checkpoints 500/1000/1500 to MyDrive/nullspace_pick/. No eval-run data.
+Gate: private `molmo.franka_pick_mini_large` (272 eps, <= 4.1 credits each). Baseline with the current image (v15
+digest): `5ac5674dbc655dae`. A checkpoint goes to the board only if it beats the baseline there by >= 4 points
+(272 eps: sd ~3 points). Credits: 38.8 available (1 credit = 6e10 units; 20 credits cost $60).

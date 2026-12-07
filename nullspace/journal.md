@@ -1893,3 +1893,8 @@ TRAIN shards (2 pick + 2 pick-and-place; never val, the benchmark scenes come fr
 Gate: private `molmo.franka_pick_mini_large` (272 eps, <= 4.1 credits each). Baseline with the current image (v15
 digest): `5ac5674dbc655dae`. A checkpoint goes to the board only if it beats the baseline there by >= 4 points
 (272 eps: sd ~3 points). Credits: 38.8 available (1 credit = 6e10 units; 20 credits cost $60).
+Colab A100 and L4 would not connect (no capacity). Moved the pick fine-tune v2 to Nebius (user's $64 credit, budget
+$100 total): `gpu-h100-sxm` 1gpu-16vcpu-200gb, 400 GiB network SSD (`computedisk-<id>`), instance
+`computeinstance-<id>`, started ~13:50 UTC; `nullspace/finetune/pick_on_vm.sh` (same recipe as the
+notebook, device batch 4) powers the VM off 20 min after it ends. Expected ~3 h, ~$10. Delete VM + disk after copying
+the weights back.

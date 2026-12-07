@@ -17,6 +17,7 @@ from positronic.offboard.spec import PolicyDeployment
 from positronic.policy import Sequential
 from positronic.policy.codecs import ResizeMode, TransformImages
 from positronic.policy.processors import ChunkedSchedule, ConstantDuration, DelayEstimate
+from positronic.vendors import flux3_action
 from positronic.vendors.flux3_action import codecs as flux_codecs
 from positronic.vendors.flux3_action.server import flux3_action_model
 from positronic.vendors.molmobot import codecs as molmobot_codecs
@@ -76,6 +77,7 @@ def routed_model(molmobot, pi05, molmobot_codec, pi05_codec, pi05_skip_steps: in
     flux_grip_threshold=None,
     flux_grip_open_below=None,
     molmobot_grip_threshold=None,
+    flux_grip_empty_at=None,
 )
 def routed_flux_model(
     flux: cfn.Config,
@@ -90,6 +92,7 @@ def routed_flux_model(
     flux_grip_threshold: float | None,
     flux_grip_open_below: float | None,
     molmobot_grip_threshold: float | None,
+    flux_grip_empty_at: float | None,
 ):
     """MolmoBot for sessions whose descriptor starts with ``molmobot_prefix``; FLUX 3 Action for all others.
 
@@ -100,7 +103,8 @@ def routed_flux_model(
     plays the old chunk over; the arm holds still for the rest of a call, so the chunk starts where the arm is.
     With ``flux_fade_steps``, each FLUX chunk after the first starts at the last command of the one before, and the
     joint offset to the model's own plan fades out over that many steps (`Route.fade_steps`). A grip threshold snaps
-    that route's gripper command to fully open or fully closed (`Route.grip_threshold`).
+    that route's gripper command to fully open or fully closed (`Route.grip_threshold`); with ``flux_grip_empty_at``
+    a FLUX gripper observed closed that far (on nothing) may reopen past the hysteresis (`Route.grip_empty_at`).
     """
     flux_model = flux.instantiate()
     try:
@@ -119,6 +123,8 @@ def routed_flux_model(
                 fade_steps=flux_fade_steps,
                 grip_threshold=flux_grip_threshold,
                 grip_open_below=flux_grip_open_below,
+                grip_empty_at=flux_grip_empty_at,
+                grip_state_key=flux3_action.GRIPPER_POSITION,
             ),
         ],
         prefixes={molmobot_prefix: 'molmobot'},
@@ -453,6 +459,27 @@ COMMANDS = {
         ),
         pipeline=flux_pipeline,
     ),
+    # v17: v15, and a FLUX gripper observed closed on nothing (>= 0.88; held objects stop it at 0.3 to 0.87) drops the
+    # hysteresis, so FLUX can reopen after a missed grasp. In v14's lab runs a missed grasp stayed closed on nothing
+    # for a median 67-80% of the episode, against 24% without the snap.
+    'molmobot_flux_lab_flow3_sd_tasktype2_grip50h15e88': serve.override(
+        model=routed_flux_model.override(
+            molmobot_prefix='',
+            molmobot_instruction=MOLMOBOT_TASK_V2,
+            molmobot=molmobot_model.override(num_flow_steps=3, frame_lag=0, skip_steps=LEAD_STEPS),
+            flux=flux3_action_model.override(
+                checkpoint=FLUX_CHECKPOINT,
+                revision=FLUX_REVISION,
+                subfolder='variants/sd-fp8r',
+                flux_python=FLUX_PYTHON,
+                cpu_text_encoder=True,
+            ),
+            flux_grip_threshold=0.5,
+            flux_grip_open_below=0.15,
+            flux_grip_empty_at=0.88,
+        ),
+        pipeline=flux_pipeline,
+    ),
     # v16: v15 with MolmoBot's action expert from the pick fine-tune v2 (MolmoBot-Data train shards, lr 1e-5), baked in
     # at `FINETUNE_ACTION_EXPERT` by docker/Dockerfile.patch-molmobot-flux-ft.
     'molmobot_flux_lab_flow3_sd_tasktype2_grip50h15_mbft': serve.override(
@@ -506,6 +533,7 @@ FLUX_COMMANDS = (
     'molmobot_flux_lab_flow3_sd_tasktype2_grip50h30',
     'molmobot_flux_lab_flow3_sd_tasktype2_grip50h15',
     'molmobot_flux_lab_flow3_sd_tasktype2_grip50h15_mbft',
+    'molmobot_flux_lab_flow3_sd_tasktype2_grip50h15e88',
     'molmobot_flux_split_test',
     'flux_only',
 )

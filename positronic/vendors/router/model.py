@@ -34,6 +34,11 @@ class Route:
     and to 0.0 below, so a closing gripper squeezes fully instead of stopping at a half-closed target. With
     ``grip_open_below`` too, the snap has hysteresis: it closes at or above ``grip_threshold``, opens at or below
     ``grip_open_below``, and between the two keeps the session's last snapped state (open before the first).
+
+    ``grip_empty_at`` set, with ``grip_state_key`` naming the gripper position in the encoded request: when the
+    observed gripper is closed at least that far, it has closed on nothing, so the hysteresis is dropped for that
+    answer and the plain ``grip_threshold`` snap lets the model reopen and try again. While an object is held the
+    fingers stop short of it and the hysteresis holds.
     """
 
     name: str
@@ -45,6 +50,8 @@ class Route:
     grip_threshold: float | None = None
     grip_open_below: float | None = None
     grip_index: int = 7
+    grip_empty_at: float | None = None
+    grip_state_key: str | None = None
 
 
 @dataclass(frozen=True)
@@ -169,28 +176,37 @@ class RoutedModel(Model):
             result = route.model(encoded, session_id=session_id)
             if route.skip_steps:
                 result = result[route.skip_steps :]
-            return self._post(route, session_id, result)
+            return self._post(route, session_id, result, encoded)
         arrived = self._arrived.pop(session_id, None) or time.monotonic()
         result = route.model(encoded, session_id=session_id)
         steps = self._adaptive_steps(state, len(result))
         if steps:
             result = result[steps:]
-        result = self._post(route, session_id, result)
+        result = self._post(route, session_id, result, encoded)
         assert self._adaptive_skip is not None
         state.delays.append(time.monotonic() - arrived + self._adaptive_skip.offset_sec)
         state.last_len = len(result)
         return result
 
-    def _post(self, route: Route, session_id: str, result: list[dict]) -> list[dict]:
+    def _post(self, route: Route, session_id: str, result: list[dict], encoded: Any = None) -> list[dict]:
         if route.fade_steps:
             result = self._fade(route, session_id, result)
         if route.grip_threshold is not None:
-            result = self._snap_grip(route, session_id, result)
+            result = self._snap_grip(route, session_id, result, self._empty_grip(route, encoded))
         return result
 
-    def _snap_grip(self, route: Route, session_id: str, result: list[dict]) -> list[dict]:
+    @staticmethod
+    def _empty_grip(route: Route, encoded: Any) -> bool:
+        if route.grip_empty_at is None or route.grip_state_key is None or not isinstance(encoded, dict):
+            return False
+        position = encoded.get(route.grip_state_key)
+        if position is None:
+            return False
+        return float(np.ravel(np.asarray(position, dtype=np.float64))[0]) >= route.grip_empty_at
+
+    def _snap_grip(self, route: Route, session_id: str, result: list[dict], empty: bool = False) -> list[dict]:
         close_at = route.grip_threshold
-        open_at = route.grip_open_below
+        open_at = None if empty else route.grip_open_below
         closed = self._grip_closed.get(session_id, False)
         snapped = []
         for step in result:

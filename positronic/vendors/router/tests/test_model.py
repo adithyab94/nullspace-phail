@@ -480,6 +480,35 @@ def test_no_grip_threshold_leaves_the_gripper(fading):
     assert np.allclose([a[7] for a in out], 0.63)
 
 
+def test_grip_empty_drops_hysteresis_only_while_the_gripper_is_closed_on_nothing():
+    flux = _ArrayModel()
+    router = RoutedModel(
+        [
+            Route(
+                'flux',
+                flux,
+                _FakeCodec('flux'),
+                grip_threshold=0.5,
+                grip_open_below=0.15,
+                grip_empty_at=0.88,
+                grip_state_key='grip_pos',
+            )
+        ],
+        prefixes={},
+        default='flux',
+    )
+    flux.next = [[0.0] * 7 + [g] for g in [0.6, 0.4]]
+    # Fingers stopped on an object (0.73): the hysteresis holds, 0.4 stays closed.
+    got = router({keys.DESCRIPTOR: '', 'grip_pos': [0.73]}, session_id='s')
+    assert [float(a['action'][7]) for a in got] == [1.0, 1.0]
+    # Fingers fully closed (0.9): nothing in hand, so 0.4 reopens.
+    got = router({keys.DESCRIPTOR: '', 'grip_pos': [0.9]}, session_id='s')
+    assert [float(a['action'][7]) for a in got] == [1.0, 0.0]
+    # No position in the request: the hysteresis holds as before.
+    flux.next = [[0.0] * 7 + [g] for g in [0.6, 0.4]]
+    assert [float(a['action'][7]) for a in router({keys.DESCRIPTOR: ''}, session_id='t')] == [1.0, 1.0]
+
+
 def test_grip_hysteresis_holds_state_between_thresholds_across_chunks():
     flux = _ArrayModel()
     router = RoutedModel(

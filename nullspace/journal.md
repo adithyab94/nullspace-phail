@@ -1860,3 +1860,6 @@ placed 10/13, placed not success 5/5; v7t 15/14/5) — MolmoSpaces lab is FLUX s
 v14). 7 Dec slot 2 (gate `state/v15-check-ok`). Slot 3: v14 r4, gated on v14 r3 DONE.
 **Prediction v15:** FLUX-part 76-92, central 83; RoboLab 0.54-0.62. Indistinguishable from v14 in one run unless lab moves
 by > 6 episodes.
+
+### v14-r3-v7 board run (automatic, 2026-12-07 09:05 UTC)
+`76c2696fb8caadd2` (v14-r3-v7): finished: molmo.stage_2=0.560 molmo.lab_v5=0.382 robolab.stage_2=0.627 robolab.lab_v5=0.473 | MolmoSpaces 0.467 RoboLab 0.546 Total 0.507

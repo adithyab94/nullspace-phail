@@ -1912,3 +1912,9 @@ Fine-tune finished 13:37 UTC (1500 steps, ~1 h of training). Weights copied (`~/
 sha 6ca47e02… / 4b3e0d7c… / 7402f670…, hashes match the VM), VM and disk deleted 13:39 UTC (lists empty). VM time
 ~1.3 h, ~$4 of the Nebius credit. v16 step 1500 `sha256:33a79968…06d7` (same 76 layers as s500/s1000); private
 competition_v2 run `595e9867e3389a71`; s1000 run is `7310ce1ffc0f00bc`.
+Private competition_v2 (320 eps): base (v15 digest) `2af41b132949e800` **0.609** (195: pick+pnp 168/244, close 17,
+open 6, next-to 4); v16 step 500 `44fe941513ff2c8e` **0.5625** (180: pick+pnp 158, close 13, open 6, next-to 3).
+The fine-tune again loses MolmoBot pick skill (-10 on pick+pnp). Prediction (within +-3 of base): **miss**, -15.
+Steps 1000/1500 still running; expect no better. Fine-tune not going to the board unless they beat 0.65.
+8 Dec plan: v15 r2 (00:00:30, armed), r3 and r4 gated on the previous run's DONE (same digest never concurrent).
+Then compare v15 x4 with v14 x4 (Total 0.512, FLUX-part 81.1, RoboLab 0.563) for the final entry.

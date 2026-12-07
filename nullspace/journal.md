@@ -1908,3 +1908,7 @@ step 500 `sha256:50afb698…b6c9` (51,408,006,288 bytes by docker, ~51.8e9 platf
 checked), step 1000 `sha256:12143117…e6d` (same layers, weights sha 4b3e0d7c…). competition_v2 runs: base
 `2af41b132949e800`, s500 `44fe941513ff2c8e`, s1000 (below).
 **Prediction:** fine-tune within +-3 points of base on competition_v2 (central +1); pick_mini_large not below 0.89.
+Fine-tune finished 13:37 UTC (1500 steps, ~1 h of training). Weights copied (`~/nullspace-work/ft_pick/step{500,1000,1500}/`,
+sha 6ca47e02… / 4b3e0d7c… / 7402f670…, hashes match the VM), VM and disk deleted 13:39 UTC (lists empty). VM time
+~1.3 h, ~$4 of the Nebius credit. v16 step 1500 `sha256:33a79968…06d7` (same 76 layers as s500/s1000); private
+competition_v2 run `595e9867e3389a71`; s1000 run is `7310ce1ffc0f00bc`.

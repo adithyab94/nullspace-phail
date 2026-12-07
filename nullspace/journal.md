@@ -1926,3 +1926,27 @@ Prediction (within +-3 of base): **miss**, -7. One standard error on 320 episode
 is noise-sized, but pick+pnp is down at both checkpoints (-10, -8): the fine-tune does not add pick skill and
 probably costs a little. Below the 0.65 bar: step 1000 does not go to the board. Step 1500 (`595e9867e3389a71`)
 still running.
+
+### 7 Dec evening — v17: let a gripper closed on nothing reopen (8 Dec runs re-armed)
+Finding (free, `ana/miss_grasp.py` on lab downloads): in missed-grasp lab episodes (never held) the snapped gripper
+sits fully closed on nothing for a median 80% / 67% of the episode (v14 r1 / r2; 19 / 13 episodes), against 24%
+without the snap (v7t, 15). Stuck closed on nothing at the end: 9 / 6 against 2. The hysteresis holds the gripper
+shut while FLUX's command sits between 0.15 and 0.5, so FLUX cannot reopen and retry. Held objects stop the fingers at
+0.30-0.87 (99% of held steps below 0.88); the sim closes fully at about 0.90 (organizer note of 27 Nov).
+Also checked, no wrapper fix: held-then-lost lab episodes (8-14 per run) are mostly objects slipping out while the
+command is closed, or FLUX opening early and regrasping; grasp skill, not the gripper command.
+
+**v17** (`molmobot_flux_lab_flow3_sd_tasktype2_grip50h15e88`, commit `d94b01f0`): v15, and when the observed FLUX
+gripper position is >= 0.88 the answer uses the plain 0.5 snap (no hysteresis). Image
+`molmobot-flux-v17-sd-e88` = `sha256:e1801489f940231925d1d4c5e95eefb073ab9cdf4c6bc0fa7b6c4d1ae8df8fe5`; checks:
+50,335,761,294 bytes unpacked by docker (~50.74e9 as the platform counts; limit 55e9), command in FLUX_COMMANDS,
+grip 0.5/0.15/empty 0.88, codec sends `observation/gripper_position` from `grip`, in-image snap: held 0.73 keeps
+closed on 0.4, empty 0.90 reopens on 0.4; anonymous manifest fetch 401.
+
+**Prediction v17:** FLUX-part 80-94 of 160 (central 86; v15 r1 84.1, v14 mean 81.1); molmo.lab 22-29 of 55; missed-grasp
+episodes closed on nothing for a median under 40% of the episode. Expected gain is small (+2-5 FLUX episodes, about
++0.01 Total). Rule: v17 becomes the final-entry candidate if its FLUX-part mean over >= 3 runs beats the v14+v15
+pooled mean by 3+; otherwise the final entry is whichever of v14/v15 has the better mean.
+
+8 Dec, re-armed: `v15-r2-v8` (00:00:30 UTC) -> `v17-r1-v8` (gate r2 DONE) -> `v17-r2-v8` (gate v17 r1 DONE). v15 r3/r4
+timers disabled. Timeline: tests 8-11 Dec; final entry submitted about 12:00 UTC 12 Dec, nothing after it.

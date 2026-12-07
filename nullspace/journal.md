@@ -1950,3 +1950,11 @@ pooled mean by 3+; otherwise the final entry is whichever of v14/v15 has the bet
 
 8 Dec, re-armed: `v15-r2-v8` (00:00:30 UTC) -> `v17-r1-v8` (gate r2 DONE) -> `v17-r2-v8` (gate v17 r1 DONE). v15 r3/r4
 timers disabled. Timeline: tests 8-11 Dec; final entry submitted about 12:00 UTC 12 Dec, nothing after it.
+
+### 7 Dec evening — v16 step 1500; fine-tune v2 verdict
+`595e9867e3389a71` (14:49 UTC start): **0.5625** (180 of 320: pick+pnp 157/244, close 17, open 4, next-to 2).
+All three checkpoints sit below the base (195): step 500 180, step 1000 188, step 1500 180; pick+pnp -10, -8, -11.
+One checkpoint alone is within about 1-2 standard errors (~9 successes), but three below the base, and pick+pnp
+down every time, say the action-expert fine-tune on 2+2 train shards at lr 1e-5 does not add MolmoBot skill and costs
+a little. Prediction (within +-3 of base): miss on all three. **Fine-tune dropped; v16 never goes to the board.**
+Private tests settled; Positronic credits 24.73 available, 0 reserved.

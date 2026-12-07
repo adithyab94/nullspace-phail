@@ -1,0 +1,621 @@
+{
+  "artifact_location": "s3://pp-artifacts-uk-south2/users/39a56be9e0ffe77e/submissions/4b33d190d79c381c/",
+  "attempt_location": null,
+  "episode_locations": [
+    "s3://pp-artifacts-uk-south2/users/39a56be9e0ffe77e/submissions/4b33d190d79c381c/attempts/18/episodes/000000000000/000000000008/",
+    "s3://pp-artifacts-uk-south2/users/39a56be9e0ffe77e/submissions/4b33d190d79c381c/attempts/19/episodes/000000000000/000000000012/",
+    "s3://pp-artifacts-uk-south2/users/39a56be9e0ffe77e/submissions/4b33d190d79c381c/attempts/4/episodes/000000000000/000000000011/",
+    "s3://pp-artifacts-uk-south2/users/39a56be9e0ffe77e/submissions/4b33d190d79c381c/attempts/13/episodes/000000000000/000000000009/",
+    "s3://pp-artifacts-uk-south2/users/39a56be9e0ffe77e/submissions/4b33d190d79c381c/attempts/12/episodes/000000000000/000000000009/",
+    "s3://pp-artifacts-uk-south2/users/39a56be9e0ffe77e/submissions/4b33d190d79c381c/attempts/16/episodes/000000000000/000000000006/",
+    "s3://pp-artifacts-uk-south2/users/39a56be9e0ffe77e/submissions/4b33d190d79c381c/attempts/27/episodes/000000000000/000000000008/",
+    "s3://pp-artifacts-uk-south2/users/39a56be9e0ffe77e/submissions/4b33d190d79c381c/attempts/30/episodes/000000000000/000000000014/",
+    "s3://pp-artifacts-uk-south2/users/39a56be9e0ffe77e/submissions/4b33d190d79c381c/attempts/24/episodes/000000000000/000000000014/",
+    "s3://pp-artifacts-uk-south2/users/39a56be9e0ffe77e/submissions/4b33d190d79c381c/attempts/29/episodes/000000000000/000000000014/",
+    "s3://pp-artifacts-uk-south2/users/39a56be9e0ffe77e/submissions/4b33d190d79c381c/attempts/17/episodes/000000000000/000000000013/",
+    "s3://pp-artifacts-uk-south2/users/39a56be9e0ffe77e/submissions/4b33d190d79c381c/attempts/36/episodes/000000000000/000000000013/",
+    "s3://pp-artifacts-uk-south2/users/39a56be9e0ffe77e/submissions/4b33d190d79c381c/attempts/49/episodes/000000000000/000000000121/",
+    "s3://pp-artifacts-uk-south2/users/39a56be9e0ffe77e/submissions/4b33d190d79c381c/attempts/21/episodes/000000000000/000000000010/",
+    "s3://pp-artifacts-uk-south2/users/39a56be9e0ffe77e/submissions/4b33d190d79c381c/attempts/42/episodes/000000000000/000000000022/",
+    "s3://pp-artifacts-uk-south2/users/39a56be9e0ffe77e/submissions/4b33d190d79c381c/attempts/40/episodes/000000000000/000000000135/",
+    "s3://pp-artifacts-uk-south2/users/39a56be9e0ffe77e/submissions/4b33d190d79c381c/attempts/39/episodes/000000000000/000000000011/",
+    "s3://pp-artifacts-uk-south2/users/39a56be9e0ffe77e/submissions/4b33d190d79c381c/attempts/46/episodes/000000000000/000000000013/",
+    "s3://pp-artifacts-uk-south2/users/39a56be9e0ffe77e/submissions/4b33d190d79c381c/attempts/5/episodes/000000000000/000000000009/",
+    "s3://pp-artifacts-uk-south2/users/39a56be9e0ffe77e/submissions/4b33d190d79c381c/attempts/2/episodes/000000000000/000000000009/",
+    "s3://pp-artifacts-uk-south2/users/39a56be9e0ffe77e/submissions/4b33d190d79c381c/attempts/6/episodes/000000000000/000000000114/",
+    "s3://pp-artifacts-uk-south2/users/39a56be9e0ffe77e/submissions/4b33d190d79c381c/attempts/9/episodes/000000000000/000000000010/",
+    "s3://pp-artifacts-uk-south2/users/39a56be9e0ffe77e/submissions/4b33d190d79c381c/attempts/11/episodes/000000000000/000000000124/",
+    "s3://pp-artifacts-uk-south2/users/39a56be9e0ffe77e/submissions/4b33d190d79c381c/attempts/20/episodes/000000000000/000000000119/",
+    "s3://pp-artifacts-uk-south2/users/39a56be9e0ffe77e/submissions/4b33d190d79c381c/attempts/47/episodes/000000000000/000000000025/",
+    "s3://pp-artifacts-uk-south2/users/39a56be9e0ffe77e/submissions/4b33d190d79c381c/attempts/33/episodes/000000000000/000000000013/",
+    "s3://pp-artifacts-uk-south2/users/39a56be9e0ffe77e/submissions/4b33d190d79c381c/attempts/48/episodes/000000000000/000000000001/",
+    "s3://pp-artifacts-uk-south2/users/39a56be9e0ffe77e/submissions/4b33d190d79c381c/attempts/23/episodes/000000000000/000000000014/",
+    "s3://pp-artifacts-uk-south2/users/39a56be9e0ffe77e/submissions/4b33d190d79c381c/attempts/22/episodes/000000000000/000000000022/",
+    "s3://pp-artifacts-uk-south2/users/39a56be9e0ffe77e/submissions/4b33d190d79c381c/attempts/38/episodes/000000000000/000000000115/",
+    "s3://pp-artifacts-uk-south2/users/39a56be9e0ffe77e/submissions/4b33d190d79c381c/attempts/37/episodes/000000000000/000000000021/",
+    "s3://pp-artifacts-uk-south2/users/39a56be9e0ffe77e/submissions/4b33d190d79c381c/attempts/52/episodes/000000000000/000000000006/",
+    "s3://pp-artifacts-uk-south2/users/39a56be9e0ffe77e/submissions/4b33d190d79c381c/attempts/44/episodes/000000000000/000000000018/",
+    "s3://pp-artifacts-uk-south2/users/39a56be9e0ffe77e/submissions/4b33d190d79c381c/attempts/15/episodes/000000000000/000000000019/",
+    "s3://pp-artifacts-uk-south2/users/39a56be9e0ffe77e/submissions/4b33d190d79c381c/attempts/50/episodes/000000000000/000000000102/",
+    "s3://pp-artifacts-uk-south2/users/39a56be9e0ffe77e/submissions/4b33d190d79c381c/attempts/1/episodes/000000000000/000000000011/",
+    "s3://pp-artifacts-uk-south2/users/39a56be9e0ffe77e/submissions/4b33d190d79c381c/attempts/3/episodes/000000000000/000000000014/",
+    "s3://pp-artifacts-uk-south2/users/39a56be9e0ffe77e/submissions/4b33d190d79c381c/attempts/7/episodes/000000000000/000000000014/",
+    "s3://pp-artifacts-uk-south2/users/39a56be9e0ffe77e/submissions/4b33d190d79c381c/attempts/8/episodes/000000000000/000000000011/",
+    "s3://pp-artifacts-uk-south2/users/39a56be9e0ffe77e/submissions/4b33d190d79c381c/attempts/10/episodes/000000000000/000000000011/",
+    "s3://pp-artifacts-uk-south2/users/39a56be9e0ffe77e/submissions/4b33d190d79c381c/attempts/35/episodes/000000000000/000000000018/",
+    "s3://pp-artifacts-uk-south2/users/39a56be9e0ffe77e/submissions/4b33d190d79c381c/attempts/32/episodes/000000000000/000000000025/",
+    "s3://pp-artifacts-uk-south2/users/39a56be9e0ffe77e/submissions/4b33d190d79c381c/attempts/34/episodes/000000000000/000000000015/",
+    "s3://pp-artifacts-uk-south2/users/39a56be9e0ffe77e/submissions/4b33d190d79c381c/attempts/31/episodes/000000000000/000000000105/",
+    "s3://pp-artifacts-uk-south2/users/39a56be9e0ffe77e/submissions/4b33d190d79c381c/attempts/26/episodes/000000000000/000000000018/",
+    "s3://pp-artifacts-uk-south2/users/39a56be9e0ffe77e/submissions/4b33d190d79c381c/attempts/28/episodes/000000000000/000000000129/",
+    "s3://pp-artifacts-uk-south2/users/39a56be9e0ffe77e/submissions/4b33d190d79c381c/attempts/25/episodes/000000000000/000000000117/",
+    "s3://pp-artifacts-uk-south2/users/39a56be9e0ffe77e/submissions/4b33d190d79c381c/attempts/14/episodes/000000000000/000000000012/",
+    "s3://pp-artifacts-uk-south2/users/39a56be9e0ffe77e/submissions/4b33d190d79c381c/attempts/51/episodes/000000000000/000000000117/",
+    "s3://pp-artifacts-uk-south2/users/39a56be9e0ffe77e/submissions/4b33d190d79c381c/attempts/43/episodes/000000000000/000000000107/"
+  ],
+  "error": null,
+  "reason_code": null,
+  "run_id": "d84c84f6abbd3a2",
+  "scores": {
+    "episodes": 50,
+    "per_task": {
+      "BBQSauceInBinTask": {
+        "mean_subtask_score": 1.0,
+        "success_rate": 1.0,
+        "successes": 1,
+        "trials": 1
+      },
+      "BananaOnPlateTask": {
+        "mean_subtask_score": 1.0,
+        "success_rate": 1.0,
+        "successes": 1,
+        "trials": 1
+      },
+      "BananaThenRubiksCubeTask": {
+        "mean_subtask_score": 0.5,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "BananasInBinOneMoreTask": {
+        "mean_subtask_score": 1.0,
+        "success_rate": 1.0,
+        "successes": 1,
+        "trials": 1
+      },
+      "BlockStackingOrderAgnosticTask": {
+        "mean_subtask_score": 0.33000001311302185,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "BowlInBinTask": {
+        "mean_subtask_score": 1.0,
+        "success_rate": 1.0,
+        "successes": 1,
+        "trials": 1
+      },
+      "BowlStackingLeftOnRightTask": {
+        "mean_subtask_score": 1.0,
+        "success_rate": 1.0,
+        "successes": 1,
+        "trials": 1
+      },
+      "CannedFoodInBinTask": {
+        "mean_subtask_score": 1.0,
+        "success_rate": 1.0,
+        "successes": 1,
+        "trials": 1
+      },
+      "CondimentsInBinTask": {
+        "mean_subtask_score": 1.0,
+        "success_rate": 1.0,
+        "successes": 1,
+        "trials": 1
+      },
+      "CubesAndBlocksInBinTask": {
+        "mean_subtask_score": 0.875,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "ElectronicsInBinTask": {
+        "mean_subtask_score": 0.25,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "FoodPacking2BoxesTask": {
+        "mean_subtask_score": 0.5,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "FoodPacking2CansTask": {
+        "mean_subtask_score": 1.0,
+        "success_rate": 1.0,
+        "successes": 1,
+        "trials": 1
+      },
+      "FoodPacking3CansTask": {
+        "mean_subtask_score": 0.6666666865348816,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "FruitsGreenLimesOnPlateTask": {
+        "mean_subtask_score": 1.0,
+        "success_rate": 1.0,
+        "successes": 1,
+        "trials": 1
+      },
+      "FruitsMovingOrangeOrLimeTask": {
+        "mean_subtask_score": 0.0,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "FruitsOnPlate3Task": {
+        "mean_subtask_score": 1.0,
+        "success_rate": 1.0,
+        "successes": 1,
+        "trials": 1
+      },
+      "GrabAFruitTask": {
+        "mean_subtask_score": 1.0,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "KeyboardOutOfBinTask": {
+        "mean_subtask_score": 1.0,
+        "success_rate": 1.0,
+        "successes": 1,
+        "trials": 1
+      },
+      "MarkerInMugTask": {
+        "mean_subtask_score": 0.0,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "MouseOnKeyboardTask": {
+        "mean_subtask_score": 0.0,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "MoveBananaToBagelPlateTask": {
+        "mean_subtask_score": 0.5,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "OneBottleInSquarePailTask": {
+        "mean_subtask_score": 1.0,
+        "success_rate": 1.0,
+        "successes": 1,
+        "trials": 1
+      },
+      "PhoneOrRemoteInBinTask": {
+        "mean_subtask_score": 0.0,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "PickOrangeObjectTask": {
+        "mean_subtask_score": 0.0,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "PlasticBottlesInSquarePailTask": {
+        "mean_subtask_score": 0.6666666865348816,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "PutTwoMugsOnShelfTask": {
+        "mean_subtask_score": 0.0,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "RecycleCartonTask": {
+        "mean_subtask_score": 0.5,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "RedDishesInBinTask": {
+        "mean_subtask_score": 0.0,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "RedItemsInBinTask": {
+        "mean_subtask_score": 0.5,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "ReorientJugTask": {
+        "mean_subtask_score": 0.0,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "ReorientRedMugTask": {
+        "mean_subtask_score": 1.0,
+        "success_rate": 1.0,
+        "successes": 1,
+        "trials": 1
+      },
+      "RubiksCubeBehindBowlTask": {
+        "mean_subtask_score": 0.6666666865348816,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "RubiksCubeInFrontOfBowlTask": {
+        "mean_subtask_score": 0.6666666865348816,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "RubiksCubeLeftOfBowlTask": {
+        "mean_subtask_score": 1.0,
+        "success_rate": 1.0,
+        "successes": 1,
+        "trials": 1
+      },
+      "RubiksCubeOrBananaTask": {
+        "mean_subtask_score": 1.0,
+        "success_rate": 1.0,
+        "successes": 1,
+        "trials": 1
+      },
+      "RubiksCubeTask": {
+        "mean_subtask_score": 1.0,
+        "success_rate": 1.0,
+        "successes": 1,
+        "trials": 1
+      },
+      "RubiksCubeThenBananaTask": {
+        "mean_subtask_score": 1.0,
+        "success_rate": 1.0,
+        "successes": 1,
+        "trials": 1
+      },
+      "SauceBottlesCrateTask": {
+        "mean_subtask_score": 1.0,
+        "success_rate": 1.0,
+        "successes": 1,
+        "trials": 1
+      },
+      "SpoonInMugTask": {
+        "mean_subtask_score": 0.0,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "Stack3RubiksCubeTask": {
+        "mean_subtask_score": 0.5,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "StackYellowOnRedTask": {
+        "mean_subtask_score": 1.0,
+        "success_rate": 1.0,
+        "successes": 1,
+        "trials": 1
+      },
+      "ThrowAwaySnacksTask": {
+        "mean_subtask_score": 0.0,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "ToolsPickingAllHammersTask": {
+        "mean_subtask_score": 0.0,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "ToyInBinTask": {
+        "mean_subtask_score": 1.0,
+        "success_rate": 1.0,
+        "successes": 1,
+        "trials": 1
+      },
+      "UnstackRubiksCubeTask": {
+        "mean_subtask_score": 1.0,
+        "success_rate": 1.0,
+        "successes": 1,
+        "trials": 1
+      },
+      "UtensilsInMugTask": {
+        "mean_subtask_score": 0.0,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "WhiteMugInCenterOfTableTask": {
+        "mean_subtask_score": 1.0,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "WoodSpatulaToBowlTask": {
+        "mean_subtask_score": 0.0,
+        "success_rate": 0.0,
+        "successes": 0,
+        "trials": 1
+      },
+      "YellowAndWhiteObjectsInBinTask": {
+        "mean_subtask_score": 1.0,
+        "success_rate": 1.0,
+        "successes": 1,
+        "trials": 1
+      }
+    },
+    "primary": 0.622433335185051,
+    "sim_time": [
+      {
+        "limit_s": 250.0,
+        "sim_s": 240.0000012,
+        "task": "CubesAndBlocksInBinTask"
+      },
+      {
+        "limit_s": 210.0,
+        "sim_s": 34.600000173,
+        "task": "FruitsOnPlate3Task"
+      },
+      {
+        "limit_s": 190.0,
+        "sim_s": 180.0000009,
+        "task": "PlasticBottlesInSquarePailTask"
+      },
+      {
+        "limit_s": 100.0,
+        "sim_s": 54.00000027,
+        "task": "BBQSauceInBinTask"
+      },
+      {
+        "limit_s": 100.0,
+        "sim_s": 90.00000045,
+        "task": "BlockStackingOrderAgnosticTask"
+      },
+      {
+        "limit_s": 100.0,
+        "sim_s": 90.00000045,
+        "task": "RecycleCartonTask"
+      },
+      {
+        "limit_s": 70.0,
+        "sim_s": 60.0000003,
+        "task": "BananaThenRubiksCubeTask"
+      },
+      {
+        "limit_s": 70.0,
+        "sim_s": 11.266666723,
+        "task": "BowlInBinTask"
+      },
+      {
+        "limit_s": 70.0,
+        "sim_s": 52.466666929,
+        "task": "KeyboardOutOfBinTask"
+      },
+      {
+        "limit_s": 70.0,
+        "sim_s": 60.0000003,
+        "task": "PhoneOrRemoteInBinTask"
+      },
+      {
+        "limit_s": 70.0,
+        "sim_s": 60.0000003,
+        "task": "RedItemsInBinTask"
+      },
+      {
+        "limit_s": 70.0,
+        "sim_s": 19.066666762,
+        "task": "RubiksCubeThenBananaTask"
+      },
+      {
+        "limit_s": 70.0,
+        "sim_s": 18.600000093,
+        "task": "StackYellowOnRedTask"
+      },
+      {
+        "limit_s": 70.0,
+        "sim_s": 47.33333357,
+        "task": "YellowAndWhiteObjectsInBinTask"
+      },
+      {
+        "limit_s": 40.0,
+        "sim_s": 30.00000015,
+        "task": "GrabAFruitTask"
+      },
+      {
+        "limit_s": 40.0,
+        "sim_s": 30.00000015,
+        "task": "RubiksCubeInFrontOfBowlTask"
+      },
+      {
+        "limit_s": 40.0,
+        "sim_s": 30.00000015,
+        "task": "WhiteMugInCenterOfTableTask"
+      },
+      {
+        "limit_s": 250.0,
+        "sim_s": 240.0000012,
+        "task": "FoodPacking3CansTask"
+      },
+      {
+        "limit_s": 190.0,
+        "sim_s": 160.466667469,
+        "task": "CondimentsInBinTask"
+      },
+      {
+        "limit_s": 190.0,
+        "sim_s": 180.0000009,
+        "task": "FoodPacking2BoxesTask"
+      },
+      {
+        "limit_s": 190.0,
+        "sim_s": 180.0000009,
+        "task": "PutTwoMugsOnShelfTask"
+      },
+      {
+        "limit_s": 100.0,
+        "sim_s": 90.00000045,
+        "task": "MoveBananaToBagelPlateTask"
+      },
+      {
+        "limit_s": 100.0,
+        "sim_s": 90.00000045,
+        "task": "UtensilsInMugTask"
+      },
+      {
+        "limit_s": 70.0,
+        "sim_s": 40.533333536,
+        "task": "CannedFoodInBinTask"
+      },
+      {
+        "limit_s": 70.0,
+        "sim_s": 60.0000003,
+        "task": "MouseOnKeyboardTask"
+      },
+      {
+        "limit_s": 70.0,
+        "sim_s": 60.0000003,
+        "task": "PickOrangeObjectTask"
+      },
+      {
+        "limit_s": 70.0,
+        "sim_s": 60.0000003,
+        "task": "ReorientJugTask"
+      },
+      {
+        "limit_s": 70.0,
+        "sim_s": 60.0000003,
+        "task": "SpoonInMugTask"
+      },
+      {
+        "limit_s": 70.0,
+        "sim_s": 22.333333445,
+        "task": "ToyInBinTask"
+      },
+      {
+        "limit_s": 50.0,
+        "sim_s": 11.866666726,
+        "task": "BananaOnPlateTask"
+      },
+      {
+        "limit_s": 50.0,
+        "sim_s": 10.066666717,
+        "task": "RubiksCubeTask"
+      },
+      {
+        "limit_s": 40.0,
+        "sim_s": 30.00000015,
+        "task": "RubiksCubeBehindBowlTask"
+      },
+      {
+        "limit_s": 40.0,
+        "sim_s": 9.600000048,
+        "task": "RubiksCubeOrBananaTask"
+      },
+      {
+        "limit_s": 30.0,
+        "sim_s": 11.266666723,
+        "task": "BowlStackingLeftOnRightTask"
+      },
+      {
+        "limit_s": 250.0,
+        "sim_s": 240.0000012,
+        "task": "ToolsPickingAllHammersTask"
+      },
+      {
+        "limit_s": 190.0,
+        "sim_s": 180.0000009,
+        "task": "ElectronicsInBinTask"
+      },
+      {
+        "limit_s": 190.0,
+        "sim_s": 150.200000751,
+        "task": "FoodPacking2CansTask"
+      },
+      {
+        "limit_s": 130.0,
+        "sim_s": 120.0000006,
+        "task": "ThrowAwaySnacksTask"
+      },
+      {
+        "limit_s": 100.0,
+        "sim_s": 54.866666941,
+        "task": "FruitsGreenLimesOnPlateTask"
+      },
+      {
+        "limit_s": 100.0,
+        "sim_s": 28.466666809,
+        "task": "UnstackRubiksCubeTask"
+      },
+      {
+        "limit_s": 70.0,
+        "sim_s": 10.133333384,
+        "task": "BananasInBinOneMoreTask"
+      },
+      {
+        "limit_s": 70.0,
+        "sim_s": 60.0000003,
+        "task": "FruitsMovingOrangeOrLimeTask"
+      },
+      {
+        "limit_s": 70.0,
+        "sim_s": 11.866666726,
+        "task": "OneBottleInSquarePailTask"
+      },
+      {
+        "limit_s": 70.0,
+        "sim_s": 60.0000003,
+        "task": "RedDishesInBinTask"
+      },
+      {
+        "limit_s": 70.0,
+        "sim_s": 9.33333338,
+        "task": "ReorientRedMugTask"
+      },
+      {
+        "limit_s": 70.0,
+        "sim_s": 60.0000003,
+        "task": "Stack3RubiksCubeTask"
+      },
+      {
+        "limit_s": 70.0,
+        "sim_s": 60.0000003,
+        "task": "WoodSpatulaToBowlTask"
+      },
+      {
+        "limit_s": 50.0,
+        "sim_s": 40.0000002,
+        "task": "MarkerInMugTask"
+      },
+      {
+        "limit_s": 50.0,
+        "sim_s": 10.133333384,
+        "task": "SauceBottlesCrateTask"
+      },
+      {
+        "limit_s": 40.0,
+        "sim_s": 10.66666672,
+        "task": "RubiksCubeLeftOfBowlTask"
+      }
+    ],
+    "success_rate": 0.44,
+    "unscored": 0
+  },
+  "started_at": "2026-12-07T09:33:53.215885Z",
+  "state": "succeeded"
+}

@@ -1840,3 +1840,16 @@ longest FLUX model call ~1.0 s. Smoke prediction (>= 0.6, 0 errors): **hit**. Ga
 
 ### v14-r2-v6 board run (automatic, 2026-12-06 03:30 UTC)
 `4924f777de625ed7` (v14-r2-v6): finished: molmo.stage_2=0.540 molmo.lab_v5=0.436 robolab.stage_2=0.677 robolab.lab_v5=0.545 | MolmoSpaces 0.486 RoboLab 0.608 Total 0.547
+
+### 7 Dec — v14 verdict (gripper snap with hysteresis is our best); v14 r3 running
+| run | molmo.stage_2 | molmo.lab | RoboLab pooled | FLUX-part | Total |
+|---|---|---|---|---|---|
+| 8 earlier runs, no snap (mean) | — | 0.407 | 0.533 (sd 0.031) | 78.4 | 0.493 |
+| v14 r1 `4f409e2bd01c509b` | 0.60 | 0.382 | 0.554 | 79.2 | 0.520 |
+| v14 r2 `4924f777de625ed7` | 0.54 | 0.436 | 0.608 | 87.8 | **0.547** (our best) |
+| v14b `a7a0ff3a10eed9b` | 0.54 | 0.309 | 0.575 | 77.3 | 0.497 |
+Predictions (FLUX-part 76-94, Total 0.49-0.57): **hit** on all three. All three snap runs beat the no-snap RoboLab mean
+(0.581 / 0.575 vs 0.533, ~2 sd of the run mean); molmo.lab flat for v14 (0.409), down for v14b (0.309: the plain 0.5 cut
+chatters; hysteresis matters). v14 two-run FLUX-part 83.5, just under the 84 bar; Total mean 0.533 vs 0.493. v14 is the
+lead candidate for the final entry. 7 Dec slot 1: v14 r3 `76c2696fb8caadd2` (08:04 UTC, same digest, size as checked).
+Downloading v14 lab episodes to see what the snap changed before building a variant.

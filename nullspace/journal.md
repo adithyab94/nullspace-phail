@@ -1863,3 +1863,6 @@ by > 6 episodes.
 
 ### v14-r3-v7 board run (automatic, 2026-12-07 09:05 UTC)
 `76c2696fb8caadd2` (v14-r3-v7): finished: molmo.stage_2=0.560 molmo.lab_v5=0.382 robolab.stage_2=0.627 robolab.lab_v5=0.473 | MolmoSpaces 0.467 RoboLab 0.546 Total 0.507
+
+### v15-r1-v7 board run (automatic, 2026-12-07 10:45 UTC)
+`31fb3a7bdcc27293` (v15-r1-v7): finished: molmo.stage_2=0.500 molmo.lab_v5=0.473 robolab.stage_2=0.702 robolab.lab_v5=0.418 | MolmoSpaces 0.486 RoboLab 0.553 Total 0.519

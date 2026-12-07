@@ -1958,3 +1958,13 @@ One checkpoint alone is within about 1-2 standard errors (~9 successes), but thr
 down every time, say the action-expert fine-tune on 2+2 train shards at lr 1e-5 does not add MolmoBot skill and costs
 a little. Prediction (within +-3 of base): miss on all three. **Fine-tune dropped; v16 never goes to the board.**
 Private tests settled; Positronic credits 24.73 available, 0 reserved.
+
+### 7 Dec evening — real-robot check approved (user: all Positronic credits, 24.73)
+Plan `~/nullspace-work/robot/plan-template.yaml` (validated locally with `read_plan`, not filed): private_eval,
+rig franka, tasks marker-in-mug (thin object: does v17's >= 0.88 empty rule misfire on a held marker?),
+sponge-in-bowl (soft object under the full snap squeeze), banana-on-left-plate; 2 episodes each, 90 s cap,
+`policy_preset: production`, image pulled with the read-only credential via `password_file`. Max cost about 21
+credits (2x2 is at most 14). Routing check: none of the three instructions match `MOLMOBOT_TASK_V2`, so all run on
+FLUX (as 0/10 robot-check instructions did). File it on 8 Dec after v17 r1-r2, with the leading image's digest;
+4-6 episodes are a breakage and behaviour check, not a score. Spend any credits left on a second run of the final
+image.

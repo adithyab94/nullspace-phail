@@ -435,6 +435,24 @@ COMMANDS = {
         ),
         pipeline=flux_pipeline,
     ),
+    # v15: v14 with a wider band: opens only at <= 0.15. v14b (no band) lost lab episodes to chatter (0.309 vs 0.409).
+    'molmobot_flux_lab_flow3_sd_tasktype2_grip50h15': serve.override(
+        model=routed_flux_model.override(
+            molmobot_prefix='',
+            molmobot_instruction=MOLMOBOT_TASK_V2,
+            molmobot=molmobot_model.override(num_flow_steps=3, frame_lag=0, skip_steps=LEAD_STEPS),
+            flux=flux3_action_model.override(
+                checkpoint=FLUX_CHECKPOINT,
+                revision=FLUX_REVISION,
+                subfolder='variants/sd-fp8r',
+                flux_python=FLUX_PYTHON,
+                cpu_text_encoder=True,
+            ),
+            flux_grip_threshold=0.5,
+            flux_grip_open_below=0.15,
+        ),
+        pipeline=flux_pipeline,
+    ),
     # A test on MolmoSpaces' pick tasks: objects whose name starts with "s" to MolmoBot, the rest to FLUX, so one run
     # serves both routes at once, as the v5 set's MolmoSpaces part does.
     'molmobot_flux_split_test': serve.override(
@@ -465,6 +483,7 @@ FLUX_COMMANDS = (
     'molmobot_flux_lab_flow3_sd_tasktype2_fade14',
     'molmobot_flux_lab_flow3_sd_tasktype2_grip50',
     'molmobot_flux_lab_flow3_sd_tasktype2_grip50h30',
+    'molmobot_flux_lab_flow3_sd_tasktype2_grip50h15',
     'molmobot_flux_split_test',
     'flux_only',
 )

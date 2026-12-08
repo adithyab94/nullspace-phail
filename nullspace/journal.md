@@ -2021,3 +2021,9 @@ v18 in-image check: 50,335,762,388 bytes by docker (~50.74e9 platform, limit 55e
 anonymous manifest 401, `ROUTER_COMMAND=..._grip50h05`, FLUX_COMMANDS yes, V2 routing, grip 0.5/0.05, all else as v15;
 snap on [0.1 .6 .45 .35 .29 .4 .87 .55 .2] -> [0 1 1 1 1 1 1 1 1] (stays closed through 0.2). `state/v18-check-ok`
 written: 9 Dec slots armed.
+
+### 8 Dec 15:39 UTC — real-robot run 2 (v15): 1 of 2
+`29b2c6da694b5582`: close-the-drawer 1/1, bottle-in-the-bowl 0/1 (never got past "moving free": no reach, no
+contact; ended as a failure, not a timeout). Median episode 16 s, latency 260 ms, 0.5 robot-minutes, charged 4.67
+credits. Real robot total for v15: **6 of 8** (marker 1/2, sponge 2/2, banana 2/2, drawer 1/1, bottle 0/1).
+Credits: 34.39 available (voucher 30 included), on hold per user.

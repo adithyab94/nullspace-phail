@@ -2027,3 +2027,11 @@ written: 9 Dec slots armed.
 contact; ended as a failure, not a timeout). Median episode 16 s, latency 260 ms, 0.5 robot-minutes, charged 4.67
 credits. Real robot total for v15: **6 of 8** (marker 1/2, sponge 2/2, banana 2/2, drawer 1/1, bottle 0/1).
 Credits: 34.39 available (voucher 30 included), on hold per user.
+
+### 8 Dec evening — credits plan (34.39 available)
+Sim credits cannot settle v18 vs v15: molmo.competition_v2 is mostly MolmoBot routes, robolab.full_120 holds 45.8
+(> balance), robolab.subset_12 x ~11 is about one board run's worth against 9 free board slots. Spend on the robot,
+for v18 only: v18 holds the grip until the raw command is <= 0.05; if FLUX on the real arm does not go that low when
+it means to place, every place fails, and the finale's robot round runs the final image. **Rule addition:** v18 is
+the final entry only if it passes the sim rule AND a real-robot run (sponge, banana, marker x2, <= 21 credits) shows
+no stuck grips and successes comparable to v15's 5/6. File it on 9 Dec only if v18's sim runs are level or ahead.

@@ -480,6 +480,26 @@ COMMANDS = {
         ),
         pipeline=flux_pipeline,
     ),
+    # v18: v15 with the band widened again: opens only at <= 0.05. On the pre-snap RoboLab run (v7t2), the raw command
+    # after a held release bottoms out in 0.05-0.15 for 14% of releases in failed episodes but 3% in successful ones
+    # (0.15-0.30, the step v14 -> v15 closed: 13% vs 8%); 68% of releases in successful episodes go below 0.05.
+    'molmobot_flux_lab_flow3_sd_tasktype2_grip50h05': serve.override(
+        model=routed_flux_model.override(
+            molmobot_prefix='',
+            molmobot_instruction=MOLMOBOT_TASK_V2,
+            molmobot=molmobot_model.override(num_flow_steps=3, frame_lag=0, skip_steps=LEAD_STEPS),
+            flux=flux3_action_model.override(
+                checkpoint=FLUX_CHECKPOINT,
+                revision=FLUX_REVISION,
+                subfolder='variants/sd-fp8r',
+                flux_python=FLUX_PYTHON,
+                cpu_text_encoder=True,
+            ),
+            flux_grip_threshold=0.5,
+            flux_grip_open_below=0.05,
+        ),
+        pipeline=flux_pipeline,
+    ),
     # v16: v15 with MolmoBot's action expert from the pick fine-tune v2 (MolmoBot-Data train shards, lr 1e-5), baked in
     # at `FINETUNE_ACTION_EXPERT` by docker/Dockerfile.patch-molmobot-flux-ft.
     'molmobot_flux_lab_flow3_sd_tasktype2_grip50h15_mbft': serve.override(
@@ -534,6 +554,7 @@ FLUX_COMMANDS = (
     'molmobot_flux_lab_flow3_sd_tasktype2_grip50h15',
     'molmobot_flux_lab_flow3_sd_tasktype2_grip50h15_mbft',
     'molmobot_flux_lab_flow3_sd_tasktype2_grip50h15e88',
+    'molmobot_flux_lab_flow3_sd_tasktype2_grip50h05',
     'molmobot_flux_split_test',
     'flux_only',
 )

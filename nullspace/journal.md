@@ -2004,3 +2004,16 @@ no breakage held. Report and replay links expire 15 Dec (`~/nullspace-work/robot
 Balance 39.06 posted, 7 held for `29b2c6da694b5582` (close-the-drawer, bottle-in-the-bowl, 1 episode each, v15),
 32.06 available. User: hold the 30 until the drawer/bottle run is back, then decide (robot vs private sim checks).
 Blog: "Then a real arm" section with the banana clip is live (site commit 6594cb0).
+
+### 8 Dec afternoon — drop check; v18 (reopen at <= 0.05)
+Question: is there headroom past v15's reopen point (0.15)? `ana/drops.py`, `ana/open_depth.py` (RoboLab gripper
+contact, releases = end of a >= 10-step hold). Pre-snap v7t2 (raw FLUX command): the lowest raw command in 30 steps
+after a release is in 0.05-0.15 for 14% of releases in failed episodes vs 3% in successful ones (the 0.15-0.30 band
+v14 -> v15 closed: 13% vs 8%); 68% of releases in successful episodes reach < 0.05, so a 0.05 reopen point rarely
+holds back a wanted place. v14 r2 (snapped): 184 of 312 releases in failed episodes happen with the command still
+closed (slips/knocks, no threshold can help). v15's own traces could not be fetched (per-eval ids are not
+downloadable). Verdict: some headroom, and more selective than the step that gave v15 +3.6.
+**v18** `..._grip50h05` (router 586d1876, patch over v7-sd-slim): `sha256:eb8ab8c9…229e3e`. In-image check running.
+9 Dec: `v18-r1-v9` (gate `state/v18-check-ok`) -> r2 -> r3 (each gated on the previous DONE).
+**Prediction v18:** FLUX-part 80-94, central 87 (v15 84.7); molmo.stage_2 unchanged (MolmoBot route).
+**Rule:** v18 becomes the final entry only if its 3-run FLUX-part mean >= 87.7 (v15 mean + 3); otherwise v15.

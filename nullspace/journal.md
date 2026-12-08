@@ -1992,3 +1992,10 @@ manifest 401; 75 layers, 33.76e9 compressed; 50.34e9 by docker, ~50.74e9 platfor
 banana-on-left-plate x2, 90 s cap. Quote (tariff a0c35b45, 1 credit = 60e9 units): 2 credits per episode + 1 per
 minute (10 s rounding), so at most 3.5 per 90 s episode; 6 episodes hold 21 credits, 3.73 left available. Prediction: 2-4 of 6 succeed (FLUX was 6/10 on the robot check); no breakage (grip snap behaves on the
 sponge and marker).
+
+### 8 Dec 12:37 UTC — real-robot run finished: v15 5 of 6
+`38ff386df68a609d`: marker-in-mug 1/2, sponge-in-bowl 2/2, banana-on-left-plate 2/2. Median episode 17 s, successes by
+about 12-14 s; the one miss (marker) ran the full 90 s reaching and touching without getting it in, no safety stop,
+no failure stop. Policy latency 266 ms, arm waiting 10%, 9 chunks per episode, gripper closed 21 times in 6 episodes.
+3.3 robot-minutes; charged 15.67 credits (posted 24.73 -> 9.06). Prediction (2-4 of 6, no breakage): **miss, better**;
+no breakage held. Report and replay links expire 15 Dec (`~/nullspace-work/robot/report-v15-r1.html` saved).

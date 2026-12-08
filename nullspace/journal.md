@@ -1989,7 +1989,6 @@ v15 (`sha256:b68df452…40660`) is the final-entry candidate and goes to the rea
 ### 8 Dec ~08:50 UTC — real-robot run filed (v15)
 `38ff386df68a609d`: plan `~/nullspace-work/robot/plan-v15-r1.yaml`, v15 `sha256:b68df452…40660` (private: anonymous
 manifest 401; 75 layers, 33.76e9 compressed; 50.34e9 by docker, ~50.74e9 platform). marker-in-mug, sponge-in-bowl,
-banana-on-left-plate x2, 90 s cap. Quote (tariff a0c35b45): 1.2 credits per episode + 0.6 per minute (10 s
-rounding), so at most 2.1 per 90 s episode; 6 episodes held 12.6 credits (earlier estimate of 3.5 per episode was
-too high). Prediction: 2-4 of 6 succeed (FLUX was 6/10 on the robot check); no breakage (grip snap behaves on the
+banana-on-left-plate x2, 90 s cap. Quote (tariff a0c35b45, 1 credit = 60e9 units): 2 credits per episode + 1 per
+minute (10 s rounding), so at most 3.5 per 90 s episode; 6 episodes hold 21 credits, 3.73 left available. Prediction: 2-4 of 6 succeed (FLUX was 6/10 on the robot check); no breakage (grip snap behaves on the
 sponge and marker).

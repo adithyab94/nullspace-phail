@@ -1999,3 +1999,8 @@ about 12-14 s; the one miss (marker) ran the full 90 s reaching and touching wit
 no failure stop. Policy latency 266 ms, arm waiting 10%, 9 chunks per episode, gripper closed 21 times in 6 episodes.
 3.3 robot-minutes; charged 15.67 credits (posted 24.73 -> 9.06). Prediction (2-4 of 6, no breakage): **miss, better**;
 no breakage held. Report and replay links expire 15 Dec (`~/nullspace-work/robot/report-v15-r1.html` saved).
+
+### 8 Dec ~14:00 UTC — stage-2 voucher redeemed (+30 credits, expires 13 Dec)
+Balance 39.06 posted, 7 held for `29b2c6da694b5582` (close-the-drawer, bottle-in-the-bowl, 1 episode each, v15),
+32.06 available. User: hold the 30 until the drawer/bottle run is back, then decide (robot vs private sim checks).
+Blog: "Then a real arm" section with the banana clip is live (site commit 6594cb0).

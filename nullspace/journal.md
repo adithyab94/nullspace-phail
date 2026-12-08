@@ -1971,3 +1971,6 @@ image.
 
 ### v15-r2-v8 board run (automatic, 2026-12-08 01:56 UTC)
 `70202cd417995567` (v15-r2-v8): finished: molmo.stage_2=0.460 molmo.lab_v5=0.364 robolab.stage_2=0.685 robolab.lab_v5=0.564 | MolmoSpaces 0.410 RoboLab 0.621 Total 0.515
+
+### v17-r1-v8 board run (automatic, 2026-12-08 04:01 UTC)
+`320644bdf830ec80` (v17-r1-v8): finished: molmo.stage_2=0.500 molmo.lab_v5=0.327 robolab.stage_2=0.612 robolab.lab_v5=0.545 | MolmoSpaces 0.410 RoboLab 0.577 Total 0.493

@@ -1977,3 +1977,11 @@ image.
 
 ### v17-r2-v8 board run (automatic, 2026-12-08 05:21 UTC)
 `730c8da34f29059a` (v17-r2-v8): finished: molmo.stage_2=0.420 molmo.lab_v5=0.364 robolab.stage_2=0.657 robolab.lab_v5=0.473 | MolmoSpaces 0.390 RoboLab 0.560 Total 0.475
+
+### 8 Dec morning — v17 verdict; v15 leads
+FLUX-part (molmo.lab x55 + RoboLab pooled x105, of 160): v15 r2 **85.2** (r1 84.1, mean 84.7); v17 r1 78.6, r2 78.8
+(mean 78.7); v14 mean 81.1 (4 runs). Totals: v15 0.519/0.515 (mean 0.517), v17 0.493/0.475 (0.484), v14 mean 0.512.
+Prediction v17 (FLUX-part 80-94, central 86): **miss**, both runs below the range. Rule (v17 must beat the v14+v15 pooled
+mean 82.3 by 3+): fails by -3.6. **v17 dropped.** Dropping hysteresis when the gripper reads empty likely re-opens
+on real near-misses where the fingers squeeze past 0.88 on a thin grasp, so the "retry" costs held grasps.
+v15 (`sha256:b68df452…40660`) is the final-entry candidate and goes to the real robot. Timers for 8 Dec disabled.

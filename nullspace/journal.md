@@ -1968,3 +1968,6 @@ credits (2x2 is at most 14). Routing check: none of the three instructions match
 FLUX (as 0/10 robot-check instructions did). File it on 8 Dec after v17 r1-r2, with the leading image's digest;
 4-6 episodes are a breakage and behaviour check, not a score. Spend any credits left on a second run of the final
 image.
+
+### v15-r2-v8 board run (automatic, 2026-12-08 01:56 UTC)
+`70202cd417995567` (v15-r2-v8): finished: molmo.stage_2=0.460 molmo.lab_v5=0.364 robolab.stage_2=0.685 robolab.lab_v5=0.564 | MolmoSpaces 0.410 RoboLab 0.621 Total 0.515

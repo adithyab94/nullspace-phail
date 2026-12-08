@@ -2017,3 +2017,7 @@ downloadable). Verdict: some headroom, and more selective than the step that gav
 9 Dec: `v18-r1-v9` (gate `state/v18-check-ok`) -> r2 -> r3 (each gated on the previous DONE).
 **Prediction v18:** FLUX-part 80-94, central 87 (v15 84.7); molmo.stage_2 unchanged (MolmoBot route).
 **Rule:** v18 becomes the final entry only if its 3-run FLUX-part mean >= 87.7 (v15 mean + 3); otherwise v15.
+v18 in-image check: 50,335,762,388 bytes by docker (~50.74e9 platform, limit 55e9), 75 layers 33.76e9 compressed,
+anonymous manifest 401, `ROUTER_COMMAND=..._grip50h05`, FLUX_COMMANDS yes, V2 routing, grip 0.5/0.05, all else as v15;
+snap on [0.1 .6 .45 .35 .29 .4 .87 .55 .2] -> [0 1 1 1 1 1 1 1 1] (stays closed through 0.2). `state/v18-check-ok`
+written: 9 Dec slots armed.

@@ -2041,3 +2041,13 @@ no stuck grips and successes comparable to v15's 5/6. File it on 9 Dec only if v
 
 ### v18-r2-v9 board run (automatic, 2026-12-09 05:01 UTC)
 `28f962c07b3677a` (v18-r2-v9): finished: molmo.stage_2=0.500 molmo.lab_v5=0.345 robolab.stage_2=0.684 robolab.lab_v5=0.455 | MolmoSpaces 0.419 RoboLab 0.564 Total 0.491
+
+### 9 Dec 06:13 UTC — v18 verdict (r3 still running)
+FLUX-part: v18 r1 **76.9** (molmo.lab 0.345, RoboLab 0.552), r2 **78.2** (0.345, 0.564); r3 partial molmo.lab 0.309.
+Mean 77.6 vs v15 84.7 (2 runs), v14 81.1 (4), v17 78.7 (2). Prediction (80-94, central 87): **miss**, both below.
+Rule (3-run mean >= 87.7): fails whatever r3 does (r3 would need ~108). **v18 dropped; no robot check for it.**
+Reading: holding the grip until 0.05 costs wanted places more than it saves drops; the sim analysis on pre-snap data
+(3% of good releases in 0.05-0.15) understated it, likely because under the snap FLUX sees the fingers still closed
+and its command behaves differently than without it. Both changes on top of v15 (v17, v18) landed ~78; v15's
+84.7 rests on 2 runs, so part of its lead over v14 may be luck. Final-entry candidates stay v15 vs v14.
+Timers r1, r2 disabled; r3 left to finish.

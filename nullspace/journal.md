@@ -2035,3 +2035,6 @@ for v18 only: v18 holds the grip until the raw command is <= 0.05; if FLUX on th
 it means to place, every place fails, and the finale's robot round runs the final image. **Rule addition:** v18 is
 the final entry only if it passes the sim rule AND a real-robot run (sponge, banana, marker x2, <= 21 credits) shows
 no stuck grips and successes comparable to v15's 5/6. File it on 9 Dec only if v18's sim runs are level or ahead.
+
+### v18-r1-v9 board run (automatic, 2026-12-09 02:57 UTC)
+`4142d061a344b54b` (v18-r1-v9): finished: molmo.stage_2=0.480 molmo.lab_v5=0.345 robolab.stage_2=0.618 robolab.lab_v5=0.491 | MolmoSpaces 0.410 RoboLab 0.552 Total 0.481

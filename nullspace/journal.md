@@ -2069,3 +2069,13 @@ pen-out-of-mug, spoon-in-bowl, cup-in-the-drawer, towel-onto-the-bowl, open-the-
 place-marker-into-bowl (the only one routed to MolmoBot: 2 of 265 single-item DROID-view rig tasks match
 `MOLMOBOT_TASK_V2`; MolmoBot's first real-robot episode). Image as checked today. Leftover credits go to a follow-up run.
 **Prediction:** 4-6 of 9 (v15 6/8 so far on easier pick-and-place; drawer insert, lid, turn and towel are harder).
+
+## 2026-12-09 — robot run 3 result (v15, 351cdcb9dd9c9e3b)
+6 of 9. move-cup-left 1, pen-out-of-mug 1, spoon-in-bowl 1, towel-onto-the-bowl 1, open-the-drawer 1, lid-on-the-pan 1;
+cup-in-the-drawer 0, turn-the-spoon 0, place-marker-into-bowl 0 (MolmoBot's first real episode: miss).
+Prediction 4-6: HIT (top edge). Charged 23.66 credits; balance 10.73. Real-robot total v15: 12 of 17.
+Report saved ~/nullspace-work/robot/report-v15-r3.html.
+
+## 2026-12-09 — robot run 4 filed (v15, 2e5350f2b8bd2d28), last credits
+put-cube-in-bowl, put-fork-on-plate, close-the-box; 1 episode each, 90 s cap, hold 10.5 of 10.73.
+Prediction: 1-2 of 3 (fork flat on table = hard grasp; box lid = two-object placement).

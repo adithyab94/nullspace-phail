@@ -2062,3 +2062,10 @@ v18 r3 `60b53de3b25efdda` finished: molmo.lab 0.309, RoboLab 0.567 -> FLUX-part 
 Rechecked today: anonymous manifest 401, 75 layers 33.76e9 compressed; unpacked 50.34e9 by docker (~50.74e9
 platform, 8 Dec check, same digest). No other timers armed; nothing to be submitted after it. 10-11 Dec slots unused
 unless the user decides otherwise. Credits 34.39 on hold.
+
+### 9 Dec — user: spend all credits on v15 robot runs; v15 is the final submission
+`351cdcb9dd9c9e3b` (plan `robot/plan-v15-r3.yaml`): 9 tasks x 1 episode, 90 s cap, holds 31.5 credits: move-cup-left,
+pen-out-of-mug, spoon-in-bowl, cup-in-the-drawer, towel-onto-the-bowl, open-the-drawer, lid-on-the-pan, turn-the-spoon,
+place-marker-into-bowl (the only one routed to MolmoBot: 2 of 265 single-item DROID-view rig tasks match
+`MOLMOBOT_TASK_V2`; MolmoBot's first real-robot episode). Image as checked today. Leftover credits go to a follow-up run.
+**Prediction:** 4-6 of 9 (v15 6/8 so far on easier pick-and-place; drawer insert, lid, turn and towel are harder).

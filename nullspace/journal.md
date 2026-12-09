@@ -2056,3 +2056,9 @@ Timers r1, r2 disabled; r3 left to finish.
 `60b53de3b25efdda` (v18-r3-v9): finished: molmo.stage_2=0.340 molmo.lab_v5=0.309 robolab.stage_2=0.672 robolab.lab_v5=0.473 | MolmoSpaces 0.324 RoboLab 0.567 Total 0.446
 v18 r3 `60b53de3b25efdda` finished: molmo.lab 0.309, RoboLab 0.567 -> FLUX-part **76.5**; Total 0.446 (molmo.stage_2
 0.34, MolmoBot route, unchanged code: noise). v18 3-run FLUX-part mean **77.2** (v15 84.7). Verdict stands. No timers armed.
+
+### 9 Dec — final entry armed (user approved)
+`v15-final-v12`: v15 `sha256:b68df452…40660`, KEY nullspace-v15-20261212-final, NOT_BEFORE 2026-12-12 12:00:00 UTC.
+Rechecked today: anonymous manifest 401, 75 layers 33.76e9 compressed; unpacked 50.34e9 by docker (~50.74e9
+platform, 8 Dec check, same digest). No other timers armed; nothing to be submitted after it. 10-11 Dec slots unused
+unless the user decides otherwise. Credits 34.39 on hold.

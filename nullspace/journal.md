@@ -2051,3 +2051,6 @@ Reading: holding the grip until 0.05 costs wanted places more than it saves drop
 and its command behaves differently than without it. Both changes on top of v15 (v17, v18) landed ~78; v15's
 84.7 rests on 2 runs, so part of its lead over v14 may be luck. Final-entry candidates stay v15 vs v14.
 Timers r1, r2 disabled; r3 left to finish.
+
+### v18-r3-v9 board run (automatic, 2026-12-09 06:31 UTC)
+`60b53de3b25efdda` (v18-r3-v9): finished: molmo.stage_2=0.340 molmo.lab_v5=0.309 robolab.stage_2=0.672 robolab.lab_v5=0.473 | MolmoSpaces 0.324 RoboLab 0.567 Total 0.446

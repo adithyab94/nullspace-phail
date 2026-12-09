@@ -2092,3 +2092,6 @@ Real-robot v15 total: 14 of 20 over 17 tasks. Blog updated (website 7bb5b36).
 
 ## 2026-12-09 — final entry submitted
 `751f859e8fa316fd` v15 (12:00 UTC, 4th slot), size check passed (compressed 33.76e9, anonymous 401). Backup v15-final-b armed for 10 Dec 00:00:30, only if this run fails.
+
+### v15-final-v12 board run (automatic, 2026-12-09 13:36 UTC)
+`751f859e8fa316fd` (v15-final-v12): finished: molmo.stage_2=0.520 molmo.lab_v5=0.364 robolab.stage_2=0.640 robolab.lab_v5=0.455 | MolmoSpaces 0.438 RoboLab 0.543 Total 0.490

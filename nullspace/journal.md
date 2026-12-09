@@ -2082,3 +2082,4 @@ Prediction: 1-2 of 3 (fork flat on table = hard grasp; box lid = two-object plac
 
 ### 9 Dec — final entry moved earlier (user: may be without laptop)
 `v15-final-v12` NOT_BEFORE now 2026-12-10 00:00:30 UTC (9 Dec slots 3/3 used: v18 r1-r3). Same digest/key. Runs on the workstation timer (linger=yes), no laptop needed. 11-12 Dec slots left as retry room if the run fails; nothing else armed.
+- Backup `v15-final-b`: same digest, KEY nullspace-v15-20261211-final-b, NOT_BEFORE 2026-12-11 00:00:30 UTC, GATE state/v15-final-v12/FAILED. submit_durable.sh now writes FAILED when a run ends not finished, so the backup fires only if the 10 Dec entry fails.

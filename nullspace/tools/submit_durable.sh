@@ -87,5 +87,6 @@ cd $R && printf '\n### %s board run (automatic, %s)\n`%s` (%s): %s\n' "$LABEL" "
   && git add nullspace/journal.md "nullspace/results/$id-$LABEL" && git commit -q -m "$LABEL board run result ($id)
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>" && git push -q && echo "committed and pushed"
+case "$st" in finished*) ;; *) touch $STATE/FAILED;; esac   # a backup job can gate on FAILED
 touch $DONE
 echo "$(date -u '+%F %T') all done"

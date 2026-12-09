@@ -2085,3 +2085,10 @@ Prediction: 1-2 of 3 (fork flat on table = hard grasp; box lid = two-object plac
 - Backup `v15-final-b`: same digest, KEY nullspace-v15-20261211-final-b, NOT_BEFORE 2026-12-11 00:00:30 UTC, GATE state/v15-final-v12/FAILED. submit_durable.sh now writes FAILED when a run ends not finished, so the backup fires only if the 10 Dec entry fails.
 - Organizer update (8 Dec): limit 4/day from 8 Dec 12:12 UTC; failed submission does not replace final entry; board shows each team's final entry; platform keeps an image copy. 30-credit grant = the voucher redeemed 8 Dec (expires at close).
 - So final v15 goes today (4th slot): transient unit `nullspace-release-v15` waits for robot run 2e5350f2b8bd2d28 (same digest) to end, then sets v15-final-v12 NOT_BEFORE to now (log state/v15-final-v12/release.log). Fallback if it dies: 10 Dec 00:00:30. Backup v15-final-b moved to 10 Dec 00:00:30 (still gated on FAILED).
+
+## 2026-12-09 — robot run 4 result (v15, 2e5350f2b8bd2d28)
+2 of 3: put-cube-in-bowl 1, put-fork-on-plate 1, close-the-box 0. Prediction 1-2: HIT. Charged 7.33; balance 3.39.
+Real-robot v15 total: 14 of 20 over 17 tasks. Blog updated (website 7bb5b36).
+
+## 2026-12-09 — final entry submitted
+`751f859e8fa316fd` v15 (12:00 UTC, 4th slot), size check passed (compressed 33.76e9, anonymous 401). Backup v15-final-b armed for 10 Dec 00:00:30, only if this run fails.

@@ -2038,3 +2038,6 @@ no stuck grips and successes comparable to v15's 5/6. File it on 9 Dec only if v
 
 ### v18-r1-v9 board run (automatic, 2026-12-09 02:57 UTC)
 `4142d061a344b54b` (v18-r1-v9): finished: molmo.stage_2=0.480 molmo.lab_v5=0.345 robolab.stage_2=0.618 robolab.lab_v5=0.491 | MolmoSpaces 0.410 RoboLab 0.552 Total 0.481
+
+### v18-r2-v9 board run (automatic, 2026-12-09 05:01 UTC)
+`28f962c07b3677a` (v18-r2-v9): finished: molmo.stage_2=0.500 molmo.lab_v5=0.345 robolab.stage_2=0.684 robolab.lab_v5=0.455 | MolmoSpaces 0.419 RoboLab 0.564 Total 0.491

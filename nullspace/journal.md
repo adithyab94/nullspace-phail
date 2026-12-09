@@ -2054,3 +2054,5 @@ Timers r1, r2 disabled; r3 left to finish.
 
 ### v18-r3-v9 board run (automatic, 2026-12-09 06:31 UTC)
 `60b53de3b25efdda` (v18-r3-v9): finished: molmo.stage_2=0.340 molmo.lab_v5=0.309 robolab.stage_2=0.672 robolab.lab_v5=0.473 | MolmoSpaces 0.324 RoboLab 0.567 Total 0.446
+v18 r3 `60b53de3b25efdda` finished: molmo.lab 0.309, RoboLab 0.567 -> FLUX-part **76.5**; Total 0.446 (molmo.stage_2
+0.34, MolmoBot route, unchanged code: noise). v18 3-run FLUX-part mean **77.2** (v15 84.7). Verdict stands. No timers armed.

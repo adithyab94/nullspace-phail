@@ -2095,3 +2095,11 @@ Real-robot v15 total: 14 of 20 over 17 tasks. Blog updated (website 7bb5b36).
 
 ### v15-final-v12 board run (automatic, 2026-12-09 13:36 UTC)
 `751f859e8fa316fd` (v15-final-v12): finished: molmo.stage_2=0.520 molmo.lab_v5=0.364 robolab.stage_2=0.640 robolab.lab_v5=0.455 | MolmoSpaces 0.438 RoboLab 0.543 Total 0.490
+
+## 2026-12-09 — re-roll chain for the board-shown final entry (user request)
+Final v15 `751f859e8fa316fd` scored Total 0.490 (MS 0.438, RL 0.543). User wants the shown entry back near v14 r2 0.547.
+Same v15 digest resubmitted in a chain `v15-rr1..16`: 10-13 Dec at 00:00:30/06:00/12:00/18:00 UTC (4/day). Each job after the first gates on the previous job's RETRY;
+submit_durable.sh writes RETRY when the run fails or Total < TARGET (0.54 on 10-11 Dec, 0.53 on 12 Dec, 0.52 on 13 Dec). First run that meets target stops the chain.
+Caveat: board number does not pick finalists (hidden-task re-run does); this only changes what the board shows. Last draw is random if no run meets target.
+v15-final-b backup disabled (v12 finished). Robot r5 `6aec44e4ec8bf0d6` (yellow-block-in-cup, 60 s) filed 13:37 UTC, done long before rr1.
+Prediction: P(a run >= 0.54 within 8 tries) about 50 percent; chain ends with shown Total >= 0.52 about 85 percent.

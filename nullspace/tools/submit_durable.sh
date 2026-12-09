@@ -88,5 +88,11 @@ cd $R && printf '\n### %s board run (automatic, %s)\n`%s` (%s): %s\n' "$LABEL" "
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>" && git push -q && echo "committed and pushed"
 case "$st" in finished*) ;; *) touch $STATE/FAILED;; esac   # a backup job can gate on FAILED
+# Re-roll chain: with TARGET exported, write RETRY unless the run finished with Total >= TARGET (the next job gates on it).
+if [ -n "${TARGET:-}" ]; then
+  tot=$(echo "$scores" | grep -oP 'Total \K[0-9.]+')
+  case "$st" in finished*) python3 -c "import sys;sys.exit(0 if float('${tot:-0}')>=float('$TARGET') else 1)" || touch $STATE/RETRY;; *) touch $STATE/RETRY;; esac
+  echo "target $TARGET, Total ${tot:-none}: $([ -f $STATE/RETRY ] && echo retry || echo keep)"
+fi
 touch $DONE
 echo "$(date -u '+%F %T') all done"

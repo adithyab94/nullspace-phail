@@ -2119,3 +2119,6 @@ Robot r5 `6aec44e4ec8bf0d6` yellow-block-in-cup: 0/1. Real-robot v15 total 14 of
 
 ## 2026-12-10 — chain back-to-back
 rr3 `2e16fd48c9644eef` 0.501 (board 16th). rr4 fired at 15:39 UTC (4th slot today): `2edfa15b32e76073`. rr5-16 now start as soon as the previous one sets RETRY, 4 per UTC day (NOT_BEFORE = day 00:00:30), none after 13 Dec 19:00 UTC (new NOT_AFTER in submit_durable.sh). Goal: shown entry in top 15.
+
+### v15-rr4 board run (automatic, 2026-12-10 18:10 UTC)
+`2edfa15b32e76073` (v15-rr4): finished: molmo.stage_2=0.460 molmo.lab_v5=0.382 robolab.stage_2=0.649 robolab.lab_v5=0.473 | MolmoSpaces 0.419 RoboLab 0.557 Total 0.488

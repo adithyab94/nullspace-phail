@@ -2109,3 +2109,7 @@ Prediction: P(a run >= 0.54 within 8 tries) about 50 percent; chain ends with sh
 
 ### v15-rr2 board run (automatic, 2026-12-10 07:41 UTC)
 `4d7049f73153d2e1` (v15-rr2): finished: molmo.stage_2=0.520 molmo.lab_v5=0.345 robolab.stage_2=0.606 robolab.lab_v5=0.527 | MolmoSpaces 0.429 RoboLab 0.565 Total 0.497
+
+## 2026-12-10 — re-roll so far, targets lowered
+rr1 0.456, rr2 0.497 (both retry). v15 board runs now 0.519, 0.515, 0.490, 0.456, 0.497: mean 0.495, sd about 0.026. 0.54 is about 2 sd up, so rr3-16 targets lowered: 0.52 on 10-11 Dec, 0.51 on 12-13 Dec. Runs now take 1.7-4.3 h.
+Robot r5 `6aec44e4ec8bf0d6` yellow-block-in-cup: 0/1. Real-robot v15 total 14 of 21; blog updated (eb24060).

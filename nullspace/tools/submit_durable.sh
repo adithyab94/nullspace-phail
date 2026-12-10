@@ -26,6 +26,7 @@ EVAL=competition.sim_stage_2_v5
 exec 9>$STATE/lock; flock -n 9 || exit 0   # one instance per label (timer start vs a running one)
 [ $(date -u +%s) -lt $(date -u -d "$NOT_BEFORE" +%s) ] && exit 0
 [ -n "${GATE:-}" ] && [ ! -f "$GATE" ] && exit 0   # optional: wait for a file (smoke passed, an earlier run DONE)
+[ -n "${NOT_AFTER:-}" ] && [ $(date -u +%s) -gt $(date -u -d "$NOT_AFTER" +%s) ] && exit 0   # optional: too late to score before the close
 echo "$(date -u '+%F %T') start (pid $$)"
 
 check() {  # $1 digest: anonymous fetch refused, manifest resolves, compressed < 50e9

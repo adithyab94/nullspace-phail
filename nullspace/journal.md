@@ -2106,3 +2106,6 @@ Prediction: P(a run >= 0.54 within 8 tries) about 50 percent; chain ends with sh
 
 ### v15-rr1 board run (automatic, 2026-12-10 04:22 UTC)
 `535b2730563d134e` (v15-rr1): finished: molmo.stage_2=0.520 molmo.lab_v5=0.309 robolab.stage_2=0.617 robolab.lab_v5=0.400 | MolmoSpaces 0.410 RoboLab 0.503 Total 0.456
+
+### v15-rr2 board run (automatic, 2026-12-10 07:41 UTC)
+`4d7049f73153d2e1` (v15-rr2): finished: molmo.stage_2=0.520 molmo.lab_v5=0.345 robolab.stage_2=0.606 robolab.lab_v5=0.527 | MolmoSpaces 0.429 RoboLab 0.565 Total 0.497

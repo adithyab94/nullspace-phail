@@ -2131,3 +2131,6 @@ rr3 `2e16fd48c9644eef` 0.501 (board 16th). rr4 fired at 15:39 UTC (4th slot toda
 
 ### v15-rr7 board run (automatic, 2026-12-11 04:11 UTC)
 `4f342bf4ca309735` (v15-rr7): finished: molmo.stage_2=0.500 molmo.lab_v5=0.491 robolab.stage_2=0.640 robolab.lab_v5=0.509 | MolmoSpaces 0.495 RoboLab 0.571 Total 0.533
+
+## 2026-12-11 — chain stopped: final entry rr7 0.533
+rr4 0.488, rr5 0.484, rr6 0.512, rr7 `4f342bf4ca309735` **0.533** (MS 0.495, RL 0.571) met target 0.52, chain stopped. Board 12th (user). All rr timers disabled; nothing else armed. v15 board runs: mean 0.501 over 10.

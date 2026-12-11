@@ -2134,3 +2134,6 @@ rr3 `2e16fd48c9644eef` 0.501 (board 16th). rr4 fired at 15:39 UTC (4th slot toda
 
 ## 2026-12-11 — chain stopped: final entry rr7 0.533
 rr4 0.488, rr5 0.484, rr6 0.512, rr7 `4f342bf4ca309735` **0.533** (MS 0.495, RL 0.571) met target 0.52, chain stopped. Board 12th (user). All rr timers disabled; nothing else armed. v15 board runs: mean 0.501 over 10.
+
+## 2026-12-11 — history rewrite (work email removed)
+7 commits of 25-26 Nov carried the work address (global git config; repo-local config came later). Branch molmobot-droid rewritten from 712cada9 (157 commits, trees identical) and force-pushed: old tip 114ef5f0, new tip ac804007. SHAs quoted above this entry from 712cada9 on are old ones: map in ~/nullspace-work/backup/sha-map-20261211.txt; pre-rewrite bundle ~/nullspace-work/backup/positronic-pre-rewrite-20261211.bundle. Global git config now includes ~/.gitconfig-personal for ~/nullspace-work/ and ~/projects/adithya/.

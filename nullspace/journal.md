@@ -2122,3 +2122,6 @@ rr3 `2e16fd48c9644eef` 0.501 (board 16th). rr4 fired at 15:39 UTC (4th slot toda
 
 ### v15-rr4 board run (automatic, 2026-12-10 18:10 UTC)
 `2edfa15b32e76073` (v15-rr4): finished: molmo.stage_2=0.460 molmo.lab_v5=0.382 robolab.stage_2=0.649 robolab.lab_v5=0.473 | MolmoSpaces 0.419 RoboLab 0.557 Total 0.488
+
+### v15-rr5 board run (automatic, 2026-12-11 01:41 UTC)
+`920ee1c35bc385d` (v15-rr5): finished: molmo.stage_2=0.520 molmo.lab_v5=0.309 robolab.stage_2=0.672 robolab.lab_v5=0.455 | MolmoSpaces 0.410 RoboLab 0.558 Total 0.484

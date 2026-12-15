@@ -36,10 +36,10 @@ image](#build-the-image) and [Run and score it](#run-and-score-it).
 
 | | Submitted image | Rebuilt from this repository |
 |---|---|---|
-| Submission | `4f342bf4ca309735` (final entry, "v15" in the notebook) | `70952911f30688a7` |
+| Submission | `4f342bf4ca309735` (final entry, "v15" in the notebook) | None with a score yet |
 | Image digest | `sha256:b68df452ff35fe3979e74d910beaa3a351dc7e0e1bcdaeeaa792658389b40660` | `sha256:39b0adc2b38cf8f48ecf4e11f95101b30daed961cf85a648aed9b6632e9750a9` |
 | Source | tag [`final-entry`](https://github.com/adithyab94/nullspace-phail/tree/final-entry) | fresh clone at [`e5cf72a9`](https://github.com/adithyab94/nullspace-phail/tree/e5cf72a9), empty cache |
-| Total | **0.533** (MolmoSpaces 0.495, RoboLab 0.571). Mean of 10 runs: **0.499** | No score yet. The first run started on 15 December, and four more follow it. The mean of all finished runs goes here |
+| Total | **0.533** (MolmoSpaces 0.495, RoboLab 0.571). Mean of 10 runs: **0.499** | Not scored on the platform yet |
 | Result files | [`4f342bf4ca309735`](nullspace/results/4f342bf4ca309735-v15-rr7) | |
 
 These four files have the same SHA-256 in both images:

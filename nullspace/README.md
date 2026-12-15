@@ -1,65 +1,284 @@
-# Null Space: a robot policy without fine-tuning
+# Null Space: two public robot models, one router, no fine-tuning
 
-Team **Null Space** in the Nebius × Positronic Physical AI Competition (PhAIL, Oct to Dec 2026).
-
-The entry is a router over two public models, with no trained weights of our own:
-
-- **MolmoBot-DROID** (AllenAI) takes the MolmoSpaces pick tasks whose instruction it was trained on.
-- **FLUX 3 Action DROID** (Black Forest Labs, one-step distilled, FP8) takes everything else: the MolmoSpaces lab
-  tasks, RoboLab and the real robot.
-- A gripper snap on FLUX's output: close fully at a command of 0.5 or above, reopen only at 0.15 or below.
-
-Write-up: [WRITEUP.md](WRITEUP.md), also at
-[adithya.de](https://adithya.de/blog/how-far-a-robot-policy-gets-without-fine-tuning/).
-
-## Results
+Our entry for the Nebius × Positronic Physical AI Competition (PhAIL, October to December 2026). One Docker image holds
+two public robot policies and a small router. It drives a simulated or a real Franka arm from three camera images and a
+sentence such as "put the banana on the plate". We trained neither policy.
 
 | | |
 |---|---|
-| Stage-2 board, final entry | Total 0.533 (MolmoSpaces 0.495, RoboLab 0.571) |
-| Same image, 10 board runs | mean Total 0.50, range 0.456 to 0.533 |
-| Best board run (previous version, v14) | 0.547 |
-| Real Franka, 18 tasks | 14 of 21 episodes, no safety stops |
-| MolmoBot fine-tune (negative result) | 195 of 320 for the base, 180 to 188 for three checkpoints |
+| Final entry | `sha256:b68df452ff35fe3979e74d910beaa3a351dc7e0e1bcdaeeaa792658389b40660` ("v15" in the notebook) |
+| Score of that entry | Total **0.533** (MolmoSpaces 0.495, RoboLab 0.571) |
+| Same image, 10 runs | mean Total **0.499**, from 0.456 to 0.533 |
+| Real Franka arm | 14 of 21 episodes over 18 tasks, no safety stops |
+| Build it yourself | `nullspace/build_final.sh <tag>`, see [Build the image](#build-the-image) |
 
-Single runs are noisy: one run of 210 pass/fail episodes moves the Total by about ±0.03 by chance. The journal records
-a prediction before every run and the verdict after it.
+This page says what is in the image, why each part is there, and how to build and run it. The story behind it is in
+[WRITEUP.md](WRITEUP.md), also [on the web](https://adithya.de/blog/how-far-a-robot-policy-gets-without-fine-tuning/).
+Every run, prediction and mistake is in the lab notebook, [journal.md](journal.md).
 
-## Where things are
+**Contents:** [The problem](#the-problem) · [What is in the image](#what-is-in-the-image) ·
+[How one request is served](#how-one-request-is-served) · [Why each part is there](#why-each-part-is-there) ·
+[Build the image](#build-the-image) · [Run and score it](#run-and-score-it) · [Results](#results) ·
+[What did not work](#what-did-not-work) · [Use parts of this](#use-parts-of-this) · [Files](#files) ·
+[Licence](#licence)
+
+## The problem
+
+The competition runs a policy image against two simulators, MolmoSpaces and RoboLab, with 105 pass-or-fail episodes in
+each. The Total is the mean of the two scores. Three limits shaped the design:
+
+- **Time is real.** The episode clock runs while the model thinks. A slow answer leaves the arm standing still.
+- **The image gets a 24 GB share of one GPU**, no network, and up to 12 episodes at once.
+- **The image may not know where it is.** From December, nothing in the request named the simulator, as on the real
+  robot. Only the instruction tells the tasks apart.
+
+## What is in the image
+
+| Part | Version | Job |
+|---|---|---|
+| [MolmoBot-DROID](https://huggingface.co/allenai/MolmoBot-DROID) (AllenAI) | `cbe6ec35`, BF16, 3 flow steps | Pick, pick-and-place, open and close tasks, in MolmoSpaces' wording |
+| [FLUX 3 Action DROID](https://huggingface.co/black-forest-labs/flux-3-action-droid) (Black Forest Labs) | `3d0887bd`, `variants/sd-fp8r`: one sampling step, FP8 | Everything else: lab tasks, RoboLab, the real robot |
+| Router | this repository, tag `final-entry` | Picks the model for each episode, and cleans up FLUX's gripper command |
+| Left/right camera classifier | `positronic/vendors/molmobot/shoulder_side.npz` | Finds the left shoulder camera for MolmoBot |
+| Positronic's policy server | this repository | Speaks the competition's protocol on port 8000 |
+
+The classifier is the only thing in the image that we trained: one linear layer on ImageNet ResNet-18 features.
+
+## How one request is served
+
+```text
+ 3 camera images + arm state + instruction
+                  │
+                  ▼
+   does the instruction match MOLMOBOT_TASK_V2 ?      (decided once per episode)
+          │ yes                        │ no
+          ▼                            ▼
+  find the left shoulder camera   FLUX 3 Action, all 3 cameras
+  MolmoBot, 3 flow steps          1 sampling step
+  16 actions                      32 actions
+          │                            │
+          │                       snap the gripper:
+          │                       close at ≥ 0.5, reopen at ≤ 0.15
+          ▼                            ▼
+   drop the first 4 actions: the arm already moved through them
+                  │
+                  ▼
+      joint positions at 15 Hz; the next request leaves
+      4 steps (0.27 s) before this chunk ends
+```
+
+Each model has its own queue, so a MolmoBot call never waits in line behind FLUX calls.
+
+The router is short. Read it in this order:
+[`instructions.py`](../positronic/vendors/router/instructions.py) (the pattern),
+[`model.py`](../positronic/vendors/router/model.py) (routing, queues, gripper snap),
+[`server.py`](../positronic/vendors/router/server.py) (one named command per version; the final entry is
+`molmobot_flux_lab_flow3_sd_tasktype2_grip50h15`).
+
+## Why each part is there
+
+"Lab tasks" are the 55 tasks in each simulator that copy the organisers' real lab. "Standard tasks" are the other 50.
+
+### Why two models
+
+Each model wins where its training data came from. MolmoBot was trained on 1.8 million trajectories from the
+MolmoSpaces simulator, FLUX 3 Action DROID on real DROID robot data. On the same stage-2 tasks:
+
+| Success rate | MolmoBot | FLUX 3 Action |
+|---|---|---|
+| MolmoSpaces, standard tasks | **0.600** | 0.140 |
+| MolmoSpaces, lab tasks | 0.145 | **0.455** |
+
+On the RoboLab lab tasks FLUX scored 0.473, and pi0.5, our first partner for MolmoBot, 0.400. No single model was good
+at all of it.
+
+### Why route on the instruction
+
+It is the only signal that is always there. MolmoSpaces' generator writes "pick up the X" and "pick up the X and
+**place** it ..."; people write "**put** the X in the Y". One regular expression separates them. It matches 13,109 of
+13,123 public MolmoSpaces pick instructions, 3 of the 110 RoboLab instructions we have seen, and none of the 55
+MolmoSpaces lab instructions.
+
+### Why the one-step FLUX
+
+Speed was worth more than careful sampling here. Black Forest Labs publishes a distilled package that samples in one
+step instead of four. A call on the competition GPU went from 1.19 s to 0.34 s, and RoboLab from a mean of 0.474 to
+0.541 and 0.566 in two runs. Two steps with the same package scored lower (0.489, one run).
+
+### Why FP8, and the text encoder on the CPU
+
+To fit two models in 24 GB. FLUX in FP8 alone peaks at 19.5 GB with its 8.9 GB text encoder on the GPU. The instruction
+does not change inside an episode, so the encoder runs on the CPU in float32, takes about 2 s per new instruction, and
+its answer is cached. It runs on its own thread, because otherwise one new instruction stalls every other episode.
+
+### Why three flow steps for MolmoBot
+
+Three steps scored the same as five on 320 episodes (0.594 and 0.597) and save 55 ms per call. That also leaves more of
+the GPU to FLUX.
+
+### Why ask early and drop four actions
+
+A request sent when the arm has run out of actions costs a pause every time. We ask 4 steps early, so the old chunk
+covers the first 0.27 s of thinking. The new chunk was planned from the moment of the request, so its first 4 actions
+are stale, and the server drops them.
+
+### Why the camera classifier
+
+MolmoBot uses the left shoulder camera only. The competition sends both shoulder cameras, in a random order for each
+episode, and does not say which is which. The right view looks like a mirrored left view, so the wrong camera gives
+MolmoBot a mirrored world. The classifier keeps a 3×5 grid of features, because global pooling throws away left and
+right. It was right on 99.8% of held-out houses.
+
+### Why the gripper snap
+
+FLUX's grip command sags while it carries an object. In 325 moments where a held object was lost, the command had slid
+from about 0.82 to 0.60. Fingers closed on an object sit between 0.65 and 0.89, so a smaller command opens them.
+So we send only 0 or 1: close at 0.5 or above, then stay closed until the command falls to 0.15 or below.
+
+Two thresholds matter. With one cut at 0.5 the gripper flickers, and the one run we gave it scored 0.309 on the
+MolmoSpaces lab tasks, against about 0.40. With two, RoboLab went from a mean of 0.533 (8 runs without the snap) to
+0.563 (v14, 4 runs) and 0.560 (v15, 10 runs).
+
+### Why this image and not v14
+
+v14 reopens at 0.3 and v15 at 0.15. Nothing else differs. After two runs v15 looked better on the tasks that FLUX serves
+(84.7 of 160 against 81.1), so it became the final entry and went to the real robot. After ten runs that lead was gone
+(79.9). **We cannot tell v14 and v15 apart.** v14 has our best single run, 0.547, and a mean of 0.512 over 4 runs.
+
+## Build the image
+
+### What you need
+
+- Linux on amd64 with Docker 23 or later, git, and about 120 GB of free disk. The build needs no GPU.
+- A Hugging Face account with access to
+  [flux-3-action-droid](https://huggingface.co/black-forest-labs/flux-3-action-droid) and
+  [flux-3-action-base](https://huggingface.co/black-forest-labs/flux-3-action-base). Accept the licence on both pages;
+  access is automatic. Then run `hf auth login`.
+
+### Build
+
+```bash
+git clone https://github.com/adithyab94/nullspace-phail   # git, not the zip file: the build needs the tag final-entry
+cd nullspace-phail
+nullspace/build_final.sh docker.io/<you>/<private repository>:nullspace-v15
+```
+
+From a fresh clone with an empty cache this took us 25 minutes on a 280 Mbit/s line, and made an image of 47.1 GB
+unpacked. The competition limit was 55 GB.
+
+The script runs the three steps that made the submitted image:
+
+| Step | Dockerfile | What it adds |
+|---|---|---|
+| 1 | [`serve-flux3-action`](../docker/Dockerfile.serve-flux3-action) with `FLUX_POLICY_SUBFOLDER=variants/sd-fp8r` | Black Forest Labs' serving code and the FLUX weights |
+| 2 | [`serve-molmobot-flux`](../docker/Dockerfile.serve-molmobot-flux) on step 1 | MolmoBot, the classifier's backbone, and one server for both models |
+| 3 | [`patch-molmobot-flux`](../docker/Dockerfile.patch-molmobot-flux) on step 2 | The three router files from the tag `final-entry`, and the name of the command to run |
+
+**Why three steps:** the weights are large and the router is small. With the router in the last step, testing a new idea
+meant pushing about 10 kB, not 34 GB. Every router version from v8 on is a new step 3 on the same step 2.
+
+The models, Black Forest Labs' and AllenAI's code and the Python base image are pinned by commit or digest. The Hugging
+Face token is passed as a build secret and ends up in no layer.
+
+**What is the same as the submitted image, and what is not.** We compared this repository with the layers of the
+submitted image. The router files from the tag are the same bytes, and so is the rest of Positronic's source that the
+server runs. This `nullspace/` folder stays out of the build, because the server does not read it. The digest will
+differ, because a Docker digest also covers file dates. `main` has three later router options (v16 to v18) that the
+final entry does not use.
+
+### Keep it private
+
+The image contains the FLUX weights, under a licence for non-commercial use only. Push it to a private repository. This
+is also why we publish the recipe and not our own image.
+
+## Run and score it
+
+The server needs an NVIDIA GPU with 24 GB, no network and no arguments, and answers on port 8000:
+
+```bash
+docker run --rm --network none --gpus all <image>           # loads both models and warms up
+bash docker/test_policy_image.sh --gpu <image>              # the organisers' own check, after a push
+```
+
+To get a score, [register with Positronic](../docs/nebius-competition.md#register) and submit the image by digest:
+
+```bash
+docker push docker.io/<you>/<private repository>:nullspace-v15
+positronic eval run --policy-image=docker.io/<you>/<private repository>@sha256:<digest> \
+    --eval=competition.sim_stage_2_v5 --transaction-key="<a name for this attempt>" \
+    --registry-username=<you> --registry-password-file=<a file with a read-only token>
+positronic eval status --id=<submission id>
+```
+
+Expect a Total between about 0.45 and 0.55. One run is 210 pass-or-fail episodes, so chance alone moves it by about
+±0.03.
+
+## Results
+
+Means over all stage-2 board runs of each version:
+
+| Version | Change | Runs | MolmoSpaces | RoboLab | Total |
+|---|---|---|---|---|---|
+| v7t2 | The router without the snap | 1 | 0.486 | 0.544 | 0.515 |
+| v14 | Snap, reopen at 0.3 | 4 | 0.460 | 0.563 | 0.512 |
+| **v15** | **Snap, reopen at 0.15 (final entry)** | **10** | **0.439** | **0.560** | **0.499** |
+
+The snap helps RoboLab, but it does not show in the Total. MolmoBot's 50 standard tasks, which the snap never touches,
+swing from 20 to 30 successes between runs and drown it. That is why we judged FLUX changes on FLUX's tasks alone.
+
+On the real robot, the final image did 14 of 21 episodes over 18 tasks, with most successes in about 15 s. Our stage-1
+image, tuned for speed in one simulator, had done 1 of 30 there.
+
+## What did not work
+
+In stage 2 each idea was one change, with a prediction and a keep-or-drop rule written down before the run. "Of 160"
+counts successes on the 160 board tasks that FLUX serves. Without the snap that was 78.4 on average over 8 runs.
+
+| Idea | Result | What we took from it |
+|---|---|---|
+| Twice the denoising steps, or replanning twice as often (stage 1) | 0.322 and 0.203, from 0.431 | The clock charges for every call |
+| Replan FLUX every 16 steps instead of 28 (v8) | 59.8 and 63.4 of 160 | FLUX needs its long chunks |
+| Two FLUX sampling steps instead of one (v9t2) | 70.3 of 160 | The extra step did not pay for its time |
+| Blend each new chunk into the last command (v11) | 85.3, then 75.0 of 160 | The first run was luck. Run it twice |
+| Let a gripper that closed on nothing reopen early (v17) | 78.6 and 78.8 of 160 | It probably also lets go of thin objects |
+| Reopen only at 0.05 (v18) | 77.2 of 160, 3 runs | Waiting too long costs good placements |
+| Fine-tune MolmoBot's action expert | 180, 188 and 180 of 320, from 195 | A little more data from the same simulator added no skill |
+
+## Use parts of this
+
+- **The gripper snap** may help any policy with a continuous grip command. Plot your command against the measured finger
+  position first: if it sags while an object is held, try two thresholds. It is `_snap_grip` in
+  [`model.py`](../positronic/vendors/router/model.py).
+- **The router** takes any two models that speak the same action format. Give each its own queue (`inference_lane`).
+- **The camera classifier** can be refitted with
+  [`shoulder_side_fit.py`](../positronic/vendors/molmobot/shoulder_side_fit.py).
+- **The method:** run the same image several times before testing any idea. Our same-image spread was wider than the
+  effect of most of our ideas.
+
+## Files
 
 | Path | What |
 |---|---|
-| `positronic/vendors/router/` | The router: which model takes a session, the per-version commands, the gripper snap |
-| `positronic/vendors/flux3_action/` | FLUX 3 Action backend: text encoder on the CPU, captions encoded off the event loop |
-| `positronic/vendors/molmobot/` | MolmoBot-DROID wrapper: shoulder-camera classifier, flow steps, early chunk requests |
-| `docker/Dockerfile.serve-flux3-action` | FLUX 3 Action image (weights from the gated Hugging Face repositories) |
-| `docker/Dockerfile.serve-molmobot-flux` | MolmoBot added to a FLUX image, one server for both |
-| `docker/Dockerfile.patch-molmobot-flux` | Swaps the router code and command on a built image, no rebuild |
-| `nullspace/journal.md` | The full lab notebook: every run, prediction, verdict, cost and mistake |
-| `nullspace/results/` | Per-run status and result files of our own evaluations |
-| `nullspace/tools/` | Submission, timing and episode-statistics scripts |
-| `nullspace/finetune/`, `nullspace/datagen/` | The MolmoBot fine-tune and its demo generation (did not help) |
+| [`nullspace/build_final.sh`](build_final.sh) | Builds the final entry |
+| [`nullspace/WRITEUP.md`](WRITEUP.md) | The write-up |
+| [`nullspace/journal.md`](journal.md) | The lab notebook: every run, prediction, verdict, cost and mistake |
+| [`nullspace/results/`](results) | Status and result files of our runs |
+| [`nullspace/tools/`](tools) | Submission, timing and episode-statistics scripts |
+| [`nullspace/finetune/`](finetune), [`nullspace/datagen/`](datagen) | The fine-tunes that did not help |
+| [`positronic/vendors/router/`](../positronic/vendors/router) | The router |
+| [`positronic/vendors/flux3_action/`](../positronic/vendors/flux3_action) | FLUX 3 Action backend |
+| [`positronic/vendors/molmobot/`](../positronic/vendors/molmobot) | MolmoBot wrapper and camera classifier |
 
-## Rebuilding the final image
-
-Each Dockerfile's header has its full usage. In order:
-
-1. `docker/Dockerfile.serve-flux3-action` with `FLUX_POLICY_SUBFOLDER=variants/sd-fp8r`. Needs a Hugging Face token
-   with access to the gated FLUX 3 Action repositories, passed as a BuildKit secret. The token goes into no layer.
-2. `docker/Dockerfile.serve-molmobot-flux` with `FLUX_IMAGE` set to the image from step 1.
-3. `docker/Dockerfile.patch-molmobot-flux` with `BASE` set to the image from step 2 and
-   `COMMAND=molmobot_flux_lab_flow3_sd_tasktype2_grip50h15` (the final entry, v15).
-
-The image holds the FLUX weights. The FLUX Kommunity License allows non-commercial use only, so push it to a private
-registry. The result is about 50 GB unpacked; the competition limit was 55 GB as the platform counts.
+The notebook is a working log: it names private images and paths on our machines that you cannot reach. You do not need
+them to build the final entry.
 
 ## Licence
 
-Code and write-up: Apache License 2.0 ([LICENSE](../LICENSE)). This repository is a fork of
+Code and write-up: Apache License 2.0 ([LICENSE](../LICENSE)). This is a fork of
 [Positronic-Robotics/positronic](https://github.com/Positronic-Robotics/positronic), under the same licence.
 
-No model weights are included. The images download them at build time, each under its own licence: FLUX 3 Action
-under the FLUX Kommunity License v1.0 (see `positronic/vendors/flux3_action/NOTICE`), MolmoBot-DROID and its
-tokenizer under the licences on their Hugging Face pages.
+This repository holds no policy weights. The build downloads them, each under its own licence: FLUX 3 Action under the
+FLUX Kommunity License v1.0, non-commercial (see the [notice](../positronic/vendors/flux3_action/NOTICE)), and
+MolmoBot-DROID under Apache 2.0.
 
 The robot evaluations in this work ran on the Positronic Robotics platform (<https://positronic.ro/>).

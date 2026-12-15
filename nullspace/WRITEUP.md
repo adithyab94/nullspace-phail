@@ -102,7 +102,7 @@ FLUX's grip command sags. In 325 moments where a held object was lost, the comma
 
 *Chart: Left: what FLUX asks for. Right: what we send after snapping. Objects fall in the middle.* (interactive on [the blog post](https://adithya.de/blog/how-far-a-robot-policy-gets-without-fine-tuning/))
 
-The fix was three lines: snap to fully closed at 0.5 or above, and only reopen at 0.3 or below.
+The fix was three lines: snap to fully closed at 0.5 or above, and only reopen at 0.3 or below (0.15 in the final version).
 
 *Chart: RoboLab before and after the snap. All six snapped runs beat the old mean.* (interactive on [the blog post](https://adithya.de/blog/how-far-a-robot-policy-gets-without-fine-tuning/))
 
@@ -135,6 +135,19 @@ I'd been running private sim checks the same way all of stage two. Going from si
 14 of 21. It did the everyday pick-and-place: sponge, spoon and cube into a bowl, banana and fork onto a plate, towel over a bowl, lid on the pan, pen out of a mug. It opened a drawer, closed one and slid a cup to the left. It missed the fiddly ones: turning a spoon, closing a box with its lid, a block into a cup, a cup into a drawer, a bottle it never reached, and two markers, one pushed around for the full 90 s. The successes took about 15 seconds. No safety stops.
 
 Twenty-one episodes isn't a score. But the stage-one container got 1 of 30 on this arm, and this one didn't break.
+
+## The recipe
+
+Everything above, as one image:
+
+- **Two models in 24 GB.** MolmoBot-DROID with 3 flow steps, and FLUX 3 Action DROID in its one-step FP8 package (`sd-fp8r`), with FLUX's text encoder moved to the CPU.
+- **One regex picks the model, once per episode.** “Pick up the X”, with or without “and place it…”, goes to MolmoBot, and so does “open/close the X.” as the simulator writes it. Everything else goes to FLUX.
+- **A queue per model,** so a fast call never waits behind a slow one.
+- **Ask early.** Request the next chunk 4 steps (0.27 s) before this one runs out, then drop the first 4 actions of the answer, because the arm has already moved past them.
+- **A left/right classifier** in front of MolmoBot, for the shuffled cameras.
+- **The gripper snap** behind FLUX: close at 0.5, reopen at 0.15.
+
+One script builds it from the public weights. The [README](README.md) has the steps, the reason for each part, and the score to expect.
 
 ## What I'm keeping
 

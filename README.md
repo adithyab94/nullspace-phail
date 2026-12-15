@@ -1,5 +1,7 @@
 # Null Space: two public robot models, one router, no fine-tuning
 
+**[Read the full story, with interactive charts and videos, on my blog →](https://adithya.de/blog/how-far-a-robot-policy-gets-without-fine-tuning/)**
+
 **Run the same image ten times before you believe any improvement.** We ran our final image ten times. Nothing changed
 between the runs, and the score went from 0.456 to 0.533. Our most convincing idea, a fix for a gripper that let go of
 objects, looked like +0.03 on RoboLab after six runs. After fourteen runs the gain was gone.

@@ -12,6 +12,9 @@ _PACKAGE_ROOT = Path(__file__).resolve().parent.parent
 _REPO_ROOT = _PACKAGE_ROOT.parent
 _VENDORS_ROOT = _PACKAGE_ROOT / 'vendors'
 _VENDORS_PACKAGE = 'positronic.vendors'
+# Null Space's router serves several vendors' models from one process, so importing them is its job. It is the one
+# exception to the cross-vendor rule.
+_COMPOSING_VENDORS = {'router'}
 # First-party trees held to the boundary. The vendors tree itself is walked separately, against the
 # cross-vendor rule.
 _CORE_ROOTS = (_PACKAGE_ROOT, _REPO_ROOT / 'pimm', _REPO_ROOT / 'utilities')
@@ -74,6 +77,8 @@ def test_no_vendor_imports_another_vendor():
         rel = path.relative_to(_VENDORS_ROOT)
         # Files at the vendors root belong to no vendor, so for them every vendor is foreign.
         vendor = rel.parts[0] if len(rel.parts) > 1 else None
+        if vendor in _COMPOSING_VENDORS:
+            continue
         for name, lineno in _vendor_imports(path):
             # A bare `positronic.vendors` import names the shared parent, which no vendor owns — allowed.
             suffix = name.removeprefix(_VENDORS_PACKAGE + '.')

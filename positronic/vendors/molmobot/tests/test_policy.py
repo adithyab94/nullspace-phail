@@ -4,6 +4,9 @@ import types
 import numpy as np
 import pytest
 
+# The shoulder-camera classifier runs on torch, which the core test environment does not install.
+pytest.importorskip('torch')
+
 from positronic.policy.codecs import ACTION
 from positronic.vendors import molmobot
 from positronic.vendors.molmobot import policy

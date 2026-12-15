@@ -301,6 +301,9 @@ counts successes on the 160 board tasks that FLUX serves. One-step FLUX without 
 - **The router** takes any two models that speak the same action format. Give each its own queue (`inference_lane`).
 - **The camera classifier** can be refitted with
   [`shoulder_side_fit.py`](positronic/vendors/molmobot/shoulder_side_fit.py).
+- **A baseline without training:** this image scores 0.499 on average over 10 runs. If you fine-tune a policy for these
+  tasks, compare the mean of several runs with that number. One run of 0.55 is not enough: an image of ours with a mean
+  of 0.512 also reached 0.547 once.
 - **The method:** run the same image several times before testing any idea. Our same-image spread was wider than the
   effect of most of our ideas.
 

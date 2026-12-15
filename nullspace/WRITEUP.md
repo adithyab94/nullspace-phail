@@ -180,6 +180,10 @@ nullspace/build_final.sh docker.io/<you>/<private-repo>:nullspace-v15
 
 **Expect a Total of about 0.50, usually between 0.45 and 0.55.** Our final entry, submission `4f342bf4ca309735`, scored 0.533. That was the best of ten runs of the same image; the mean is 0.499.
 
+Its image digest is `sha256:b68df452ff35fe3979e74d910beaa3a351dc7e0e1bcdaeeaa792658389b40660`. The image itself stays private because it contains the FLUX weights, so the repository lists checksums you can compare with your own build.
+
+If you do fine-tune, use this as the baseline: run it a few times, run yours a few times, and compare the means. A single 0.55 doesn't beat it. We got one of those too.
+
 The [front page of this repository](../README.md) has the reason for each part, the image digests, the file checksums, and every stage-two run.
 
 ## What I'm keeping

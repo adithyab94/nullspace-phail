@@ -1,0 +1,53 @@
+<svg class="chart" viewBox="-20 -20 720 232" width="720" height="232" role="img" aria-label="Dot chart of RoboLab scores with the same one-step FLUX. Four runs without the gripper snap: 0.541 to 0.577, mean 0.557. Fourteen runs with it: 0.503 to 0.622, mean 0.561. The two groups overlap." xmlns="http://www.w3.org/2000/svg">
+<style>
+.chart text { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "DejaVu Sans Mono", monospace; font-size: 11.5px; fill: #66655d; }
+.chart .t-ink { fill: #232220; }
+.chart .t-title { font-family: system-ui, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 13.5px; fill: #232220; }
+.grid { stroke: rgba(35, 34, 32, 0.09); stroke-width: 1; }
+.axis { stroke: #232220; stroke-width: 1; }
+.ref { stroke: #66655d; stroke-width: 1.2; stroke-dasharray: 4 4; }
+.m-a { fill: #3e6fb0; }
+.m-b { fill: #c4673f; }
+.m-ctx { fill: #b3b5a8; }
+.ring { stroke: #f2f6ea; stroke-width: 1.5; }
+.hit { fill: none; }
+</style>
+<rect x="-20" y="-20" width="720" height="232" rx="8" fill="#f2f6ea"/>
+<text x="0.0" y="14.0" text-anchor="start" class="t-title">RoboLab score per board run (105 episodes each)</text>
+<line class="grid" x1="170.0" x2="170.0" y1="34" y2="158"/>
+<text x="170.0" y="176.0" text-anchor="middle">0.48</text>
+<line class="grid" x1="292.5" x2="292.5" y1="34" y2="158"/>
+<text x="292.5" y="176.0" text-anchor="middle">0.52</text>
+<line class="grid" x1="415.0" x2="415.0" y1="34" y2="158"/>
+<text x="415.0" y="176.0" text-anchor="middle">0.56</text>
+<line class="grid" x1="537.5" x2="537.5" y1="34" y2="158"/>
+<text x="537.5" y="176.0" text-anchor="middle">0.60</text>
+<line class="grid" x1="660.0" x2="660.0" y1="34" y2="158"/>
+<text x="660.0" y="176.0" text-anchor="middle">0.64</text>
+<text x="0.0" y="72.0" text-anchor="start" class="t-ink">without the snap</text>
+<text x="0.0" y="88.0" text-anchor="start">4 runs</text>
+<line class="axis" x1="405.8" x2="405.8" y1="59.0" y2="89.0"/>
+<g class="mark"><title>without the snap: 0.541</title><circle class="m-ctx ring" cx="356.8" cy="74.0" r="6.5"/><rect class="hit" x="348.8" y="66.0" width="16.0" height="16.0"/></g>
+<g class="mark"><title>without the snap: 0.544</title><circle class="m-ctx ring" cx="366.0" cy="83.0" r="6.5"/><rect class="hit" x="358.0" y="75.0" width="16.0" height="16.0"/></g>
+<g class="mark"><title>without the snap: 0.566</title><circle class="m-ctx ring" cx="433.4" cy="74.0" r="6.5"/><rect class="hit" x="425.4" y="66.0" width="16.0" height="16.0"/></g>
+<g class="mark"><title>without the snap: 0.577</title><circle class="m-ctx ring" cx="467.1" cy="74.0" r="6.5"/><rect class="hit" x="459.1" y="66.0" width="16.0" height="16.0"/></g>
+<text x="405.8" y="53.0" text-anchor="middle" class="t-ink">mean 0.557</text>
+<text x="0.0" y="134.0" text-anchor="start" class="t-ink">with the snap</text>
+<text x="0.0" y="150.0" text-anchor="start">14 runs</text>
+<line class="axis" x1="418.3" x2="418.3" y1="121.0" y2="151.0"/>
+<g class="mark"><title>with the snap: 0.503</title><circle class="m-b ring" cx="240.4" cy="136.0" r="6.5"/><rect class="hit" x="232.4" y="128.0" width="16.0" height="16.0"/></g>
+<g class="mark"><title>with the snap: 0.543</title><circle class="m-b ring" cx="362.9" cy="136.0" r="6.5"/><rect class="hit" x="354.9" y="128.0" width="16.0" height="16.0"/></g>
+<g class="mark"><title>with the snap: 0.544</title><circle class="m-b ring" cx="366.0" cy="145.0" r="6.5"/><rect class="hit" x="358.0" y="137.0" width="16.0" height="16.0"/></g>
+<g class="mark"><title>with the snap: 0.546</title><circle class="m-b ring" cx="372.1" cy="136.0" r="6.5"/><rect class="hit" x="364.1" y="128.0" width="16.0" height="16.0"/></g>
+<g class="mark"><title>with the snap: 0.553</title><circle class="m-b ring" cx="393.6" cy="136.0" r="6.5"/><rect class="hit" x="385.6" y="128.0" width="16.0" height="16.0"/></g>
+<g class="mark"><title>with the snap: 0.554</title><circle class="m-b ring" cx="396.6" cy="145.0" r="6.5"/><rect class="hit" x="388.6" y="137.0" width="16.0" height="16.0"/></g>
+<g class="mark"><title>with the snap: 0.557</title><circle class="m-b ring" cx="405.8" cy="136.0" r="6.5"/><rect class="hit" x="397.8" y="128.0" width="16.0" height="16.0"/></g>
+<g class="mark"><title>with the snap: 0.558</title><circle class="m-b ring" cx="408.9" cy="145.0" r="6.5"/><rect class="hit" x="400.9" y="137.0" width="16.0" height="16.0"/></g>
+<g class="mark"><title>with the snap: 0.558</title><circle class="m-b ring" cx="408.9" cy="136.0" r="6.5"/><rect class="hit" x="400.9" y="128.0" width="16.0" height="16.0"/></g>
+<g class="mark"><title>with the snap: 0.565</title><circle class="m-b ring" cx="430.3" cy="136.0" r="6.5"/><rect class="hit" x="422.3" y="128.0" width="16.0" height="16.0"/></g>
+<g class="mark"><title>with the snap: 0.571</title><circle class="m-b ring" cx="448.7" cy="136.0" r="6.5"/><rect class="hit" x="440.7" y="128.0" width="16.0" height="16.0"/></g>
+<g class="mark"><title>with the snap: 0.573</title><circle class="m-b ring" cx="454.8" cy="145.0" r="6.5"/><rect class="hit" x="446.8" y="137.0" width="16.0" height="16.0"/></g>
+<g class="mark"><title>with the snap: 0.608</title><circle class="m-b ring" cx="562.0" cy="136.0" r="6.5"/><rect class="hit" x="554.0" y="128.0" width="16.0" height="16.0"/></g>
+<g class="mark"><title>with the snap: 0.622</title><circle class="m-b ring" cx="604.9" cy="136.0" r="6.5"/><rect class="hit" x="596.9" y="128.0" width="16.0" height="16.0"/></g>
+<text x="418.3" y="115.0" text-anchor="middle" class="t-ink">mean 0.561</text>
+</svg>

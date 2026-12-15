@@ -4,7 +4,6 @@
 
 Originally published at <https://adithya.de/blog/how-far-a-robot-policy-gets-without-fine-tuning/>. Licensed under the Apache License 2.0, like the rest of this repository.
 
-
 Six weeks. One robot policy. A submission a day, and one number back each time.
 
 Most of what I learned had nothing to do with that number.
@@ -22,11 +21,19 @@ The [Nebius × Positronic competition](https://competition.phail.ai) scores a Do
 
 The catch: a quarter of a GPU, no network, 12 episodes at once, and the clock keeps running while the model thinks.
 
-*Left: MolmoSpaces (MuJoCo): “pick up the shaker”. Right: RoboLab (Isaac Lab): “put the Rubik’s cube to the left of the bowl”, done in 11.6 s.* ([video](https://adithya.de/assets/blog/phail-null-space/molmospaces.mp4), [video 2](https://adithya.de/assets/blog/phail-null-space/robolab.mp4))
+| | |
+|---|---|
+| [![A simulated Franka arm picking up a salt shaker on a kitchen counter in MolmoSpaces.](media/molmospaces-poster.jpg)](https://adithya.de/assets/blog/phail-null-space/molmospaces.mp4) | [![A simulated Franka arm placing a Rubik's cube to the left of a red bowl in RoboLab.](media/robolab-poster.jpg)](https://adithya.de/assets/blog/phail-null-space/robolab.mp4) |
+
+*Left: MolmoSpaces (MuJoCo): “pick up the shaker”. Right: RoboLab (Isaac Lab): “put the Rubik’s cube to the left of the bowl”, done in 11.6 s. Click a picture to play the clip.*
 
 Every episode is a pass or a fail. Here's one from the organisers' highlight reel: same task, the public pi0.5 baseline and us.
 
-*“Put the bowl in the grey bin”. Left: pi0.5, failed. Right: Null Space, completed. Clips from Positronic Robotics’ competition reel.* ([video](https://adithya.de/assets/blog/phail-null-space/reel-pi05.mp4), [video 2](https://adithya.de/assets/blog/phail-null-space/reel-nullspace.mp4))
+| | |
+|---|---|
+| [![pi0.5 fails to put a bowl in a grey bin in simulation.](media/reel-pi05.jpg)](https://adithya.de/assets/blog/phail-null-space/reel-pi05.mp4) | [![Null Space puts the red bowl in the grey bin in simulation.](media/reel-nullspace.jpg)](https://adithya.de/assets/blog/phail-null-space/reel-nullspace.mp4) |
+
+*“Put the bowl in the grey bin”. Left: pi0.5, failed. Right: Null Space, completed. Clips from Positronic Robotics’ competition reel. Click a picture to play the clip.*
 
 ## Pick the model that lives in the simulator
 
@@ -68,7 +75,9 @@ A one-step distilled FLUX cut each call from 1.19 s to 0.34 s, and RoboLab jumpe
 
 The chart I wish I'd made on day one:
 
-*Chart: Same model, same settings, same 50 tasks. Anywhere from 20 to 30 succeed.* (interactive on [the blog post](https://adithya.de/blog/how-far-a-robot-policy-gets-without-fine-tuning/))
+![Dot plot of MolmoBot&#x27;s successes on the same 50 tasks across 18 runs with identical settings: from 20 to 30, mean 25.3.](media/molmobot.svg)
+
+*Same model, same settings, same 50 tasks. Anywhere from 20 to 30 succeed.*
 
 That swing moves the Total by ±0.025, which is more than most of my ideas were worth.
 
@@ -84,13 +93,17 @@ So I started writing down a prediction *before* every run, plus a rule for what 
 
 Run 1 of the smoothing was our best number yet. Run 2 wasn't. Without the rule I'd have shipped it.
 
-*Chart: All 25 stage-two runs. The spread within an idea is as wide as the spread between ideas.* (interactive on [the blog post](https://adithya.de/blog/how-far-a-robot-policy-gets-without-fine-tuning/))
+![Dot chart of the Total score of 39 board runs from 25 November to 11 December. The 19 runs before the gripper snap score 0.39 to 0.52; the 20 runs with it 0.45 to 0.55.](media/runs.svg)
+
+*All 39 stage-two runs. The spread within an idea is as wide as the spread between ideas.*
 
 ## The arm that stepped backwards
 
 FLUX plans 1.9 s of motion at a time. At every new chunk the arm jumped five times further than usual, and backwards: a median cosine of −0.45 against its last motion.
 
-*Chart: Smooth inside a chunk. A big jump at every boundary.* (interactive on [the blog post](https://adithya.de/blog/how-far-a-robot-policy-gets-without-fine-tuning/))
+![Bar chart. Between steps inside a FLUX action chunk the commanded arm moves 0.024 radians (median). On the first step of each new chunk it jumps 0.126 radians (median), and more than 0.275 in one boundary in ten.](media/boundary.svg)
+
+*Smooth inside a chunk. A big jump at every boundary.*
 
 I smoothed the seam. Physically that's better. Score: 80.2 against 80.4 without it. The jump is real; it just wasn't what limited us.
 
@@ -100,11 +113,15 @@ The biggest lab failure was "picked it up, never put it down". So I read the gri
 
 FLUX's grip command sags. In 325 moments where a held object was lost, the command had slid from about 0.82 to 0.60. Fingers closed on an object sit between 0.65 and 0.89, so asking for less opens them, and the object falls.
 
-*Chart: Left: what FLUX asks for. Right: what we send after snapping. Objects fall in the middle.* (interactive on [the blog post](https://adithya.de/blog/how-far-a-robot-policy-gets-without-fine-tuning/))
+![Two histograms. Before: of FLUX&#x27;s gripper commands on 55 lab episodes, 17% are below 0.1 (open), 32% above 0.9 (closed) and 51% sit in between. After snapping: 23% open, 77% closed, nothing in between.](media/grip.svg)
+
+*Left: what FLUX asks for. Right: what we send after snapping. Objects fall in the middle.*
 
 The fix was three lines: snap to fully closed at 0.5 or above, and only reopen at 0.3 or below (0.15 in the final version).
 
-*Chart: RoboLab before and after the snap. The first six snapped runs all beat the old mean. It didn't last.* (interactive on [the blog post](https://adithya.de/blog/how-far-a-robot-policy-gets-without-fine-tuning/))
+![Dot chart of RoboLab scores with the same one-step FLUX. Four runs without the gripper snap: 0.541 to 0.577, mean 0.557. Fourteen runs with it: 0.503 to 0.622, mean 0.561. The two groups overlap.](media/robolab.svg)
+
+*The same FLUX without and with the snap. No real difference.*
 
 In the first six runs it looked like +0.03 on RoboLab, and one of them was our best board run, 0.547. I wrote it down as the one gain that held up.
 
@@ -132,7 +149,9 @@ What surprised me was that it felt like the simulator. Same container, a short Y
 
 I'd been running private sim checks the same way all of stage two. Going from sim to a real arm was a different task list, not a different setup.
 
-*Real Franka, real time: “put the banana on the plate on the left”, 17 s.* ([video](https://adithya.de/assets/blog/phail-null-space/real-robot.mp4))
+![A real Franka arm picking up a banana and putting it on a red plate on the left of a cluttered table.](media/real-robot.gif)
+
+*Real Franka, real time: “put the banana on the plate on the left”, 17 s.*
 
 14 of 21. It did the everyday pick-and-place: sponge, spoon and cube into a bowl, banana and fork onto a plate, towel over a bowl, lid on the pan, pen out of a mug. It opened a drawer, closed one and slid a cup to the left. It missed the fiddly ones: turning a spoon, closing a box with its lid, a block into a cup, a cup into a drawer, a bottle it never reached, and two markers, one pushed around for the full 90 s. The successes took about 15 seconds. No safety stops.
 
@@ -149,7 +168,19 @@ Everything above, as one image:
 - **A left/right classifier** in front of MolmoBot, for the shuffled cameras.
 - **The gripper snap** behind FLUX: close at 0.5, reopen at 0.15.
 
-One script builds it from the public weights. The [README](README.md) has the steps, the reason for each part, and the score to expect.
+## Reproduce it
+
+One script builds the image from the public weights. You need Docker, about 120 GB of disk, and Hugging Face access to the FLUX weights.
+
+```bash
+git clone https://github.com/adithyab94/nullspace-phail
+cd nullspace-phail
+nullspace/build_final.sh docker.io/<you>/<private-repo>:nullspace-v15
+```
+
+**Expect a Total of about 0.50, usually between 0.45 and 0.55.** Our final entry, submission `4f342bf4ca309735`, scored 0.533. That was the best of ten runs of the same image; the mean is 0.499.
+
+The [front page of this repository](../README.md) has the reason for each part, the image digests, the file checksums, and every stage-two run.
 
 ## What I'm keeping
 
@@ -160,5 +191,7 @@ One script builds it from the public weights. The [README](README.md) has the st
 - **Wrappers have a ceiling.** The right pretrained model gets you far. The rest takes training.
 
 Next time I'd build a local eval bench in week one, put the policy on a real arm in week two instead of week six, measure the noise before the first idea, and spend the compute on data early.
+
+*Code and write-up are under the [Apache License 2.0](../LICENSE). The model weights keep their own licences; FLUX 3 Action is for non-commercial use only.*
 
 *The robot evaluations in this work ran on the Positronic Robotics platform (<https://positronic.ro/>).*

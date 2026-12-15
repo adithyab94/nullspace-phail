@@ -1,384 +1,350 @@
-> **This is Null Space's fork for the Nebius × Positronic Physical AI Competition (2026).** Our entry, results,
-> lab notebook and write-up are in [`nullspace/`](nullspace/). Everything else is upstream
-> [Positronic](https://github.com/Positronic-Robotics/positronic).
+# Null Space: two public robot models, one router, no fine-tuning
 
-# Positronic — Python-native stack for real-life ML robotics
+**Run the same image ten times before you believe any improvement.** We ran our final image ten times. Nothing changed
+between the runs, and the score went from 0.456 to 0.533. Our most convincing idea, a fix for a gripper that let go of
+objects, looked like +0.03 on RoboLab after six runs. After fourteen runs the gain was gone.
 
-[![Python](https://img.shields.io/badge/Python-3.11+-blue.svg)](https://www.python.org/downloads/)
-[![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
-[![Tests](https://github.com/Positronic-Robotics/positronic/actions/workflows/unit-test.yaml/badge.svg)](https://github.com/Positronic-Robotics/positronic/actions/workflows/unit-test.yaml)
-[![PyPI](https://img.shields.io/pypi/v/positronic)](https://pypi.org/project/positronic/)
-[![Discord](https://img.shields.io/badge/Discord-Positronic%20Robotics-5865F2?logo=discord&logoColor=white)](https://discord.gg/PXvBy4NBgv)
+![Total score per run for four versions. The final image, run ten times, covers 0.456 to 0.533, about the same range as the versions before it.](nullspace/media/noise.svg)
 
-<p align="center">
-  <img src="docs/phail-demo.gif" alt="Robot bin-to-bin picking evaluation on PhAIL" width="640">
-  <br>
-  <em>GR00T model evaluated on bin-to-bin order picking — <a href="https://phail.ai">PhAIL benchmark</a></em>
-</p>
+This is our entry for the Nebius × Positronic Physical AI Competition (PhAIL, October to December 2026): one Docker image
+with two public robot policies and a small router. It drives a simulated or a real Franka arm from three camera images
+and a sentence such as "put the banana on the plate". We trained neither policy.
 
-Positronic is the open stack behind **[PhAIL](https://phail.ai)** — independent evaluation of VLA models on real robots and in simulation, through one API. It's the full engine underneath: bring robots online, capture and curate data, run inference across model vendors, and **evaluate policies** in sim and on real hardware.
+![A real Franka arm picks up a banana and puts it on a red plate.](nullspace/media/real-robot.gif)
 
-**→ Evaluating a model? Start here: [docs/evaluation.md](docs/evaluation.md).** Submitting one to
-the platform? [docs/submit-a-policy-image.md](docs/submit-a-policy-image.md) lists five example images
-to start from. Entering the Physical AI Competition? [docs/nebius-competition.md](docs/nebius-competition.md).
+*The final image on Positronic's real Franka, in real time: "put the banana on the plate on the left". It did 14 of 21
+episodes over 18 tasks, with no safety stops.*
 
-## The Problem
-
-AI promises to transform robotics: teach robots through demonstrations instead of code. ML-driven approaches can unlock capabilities traditional analytical control can't reach.
-
-The field is early. The ecosystem lacks dedicated instruments to make development simple, repeatable, and accessible:
-
-1. **Data collection is expensive**: Hardware integration, teleoperation setup, dataset curation all require specialized expertise
-2. **Data is messy**: Multi-rate sensors, format fragmentation, re-recording for each framework, datasets thrown away when you try different state/action representations
-3. **Deployment is complex**: Vendor-specific APIs, hardware compatibility issues, monitoring infrastructure from scratch
-
-Positronic solves these operational challenges so teams building manipulation systems can focus on what their robots should do, not how to make the infrastructure work.
-
-## What is Positronic
-
-Positronic is an end-to-end toolkit for building ML-driven robotics systems.
-
-It covers the full lifecycle: bring new hardware online, capture and curate datasets, train and evaluate policies, deploy inference, monitor performance, and iterate when behaviour drifts.
-
-Every subsystem is implemented in plain Python. No ROS required. Compatible with LeRobot training and foundation models like OpenPI and GR00T.
-
-**Our goal is to make professional-grade ML robotics approachable. Join the conversation on the [Positronic Discord](https://discord.gg/PXvBy4NBgv) to share feedback, showcase projects, and get help from the community.**
-
-> **Positronic is under heavy development and in alpha stage. APIs, interfaces, and workflows may change significantly between releases.**
-
-## Why Positronic
-
-### Standing on Giants' Shoulders
-
-Positronic builds on the robotics ML ecosystem:
-- [LeRobot/HuggingFace](https://github.com/huggingface/lerobot) for training scripts and workflows
-- [MuJoCo](https://mujoco.org) for physics simulation
-- [Rerun.io](https://rerun.io) for visualization
-- Foundation model builders: [Physical Intelligence](https://www.physicalintelligence.company/) and [NVIDIA](https://developer.nvidia.com/isaac/groot)
-
-We focus on what's missing: the plumbing, hardware integration, and operational lifecycle that production systems need.
-
-**The ecosystem provides**: Training frameworks, foundation models, simulation engines, model research
-**Positronic adds**: Data ops, hardware drivers, unified inference API, iteration workflows, deployment infrastructure
-
-### Store Once, Use Everywhere: Dataset Library
-
-**Problem solved**: Stop re-recording datasets for each framework AND stop throwing away datasets when you want different state/action formats.
-
-The [Positronic dataset library](positronic/dataset/README.md) provides raw data storage and a unified API for plumbing, preprocessing, and backward compatibility. Codecs apply lazy transforms to convert one dataset into LeRobot, GR00T, or OpenPI format without re-recording.
-
-Try different state representations (joint space vs end-effector space), action formats (absolute vs delta), observation encodings, all from the same raw data. Immutable storage, composable transforms, infinite uses.
-
-### Connect ANY Hardware to ANY Model: Unified Inference API
-
-**Problem solved**: Vendor lock-in and API fragmentation.
-
-The [offboard inference system](positronic/offboard/README.md) provides one session protocol (v1) across all vendors, over a WebSocket or a gRPC wire. The `RemotePolicy` client works interchangeably with LeRobot, GR00T, and OpenPI servers.
-
-Built-in status streaming handles long model loads (120-300s) gracefully. Swap models without changing hardware code.
-
-### Immediate-Mode Runtime (Pimm)
-
-[`pimm`](pimm/README.md) wires sensors, controllers, inference, and GUIs without ROS launch files or bespoke DSLs. Control loops stay testable and readable. See the [Pimm README](pimm/README.md) for details.
-
-## Foundation Models — Choose by Capability
-
-Positronic supports state-of-the-art foundation models with first-class workflows:
-
-| Model | Capability | Training | Inference | Best For |
-|-------|-----------|----------|-----------|----------|
-| **[OpenPI (π₀.₅)](positronic/vendors/openpi/README.md)** | Most capable, generalist | Capable GPU (~78GB, LoRA) | Capable GPU (~62GB) | Complex multi-task manipulation |
-| **[GR00T N1.7 DROID](positronic/vendors/gr00t/README.md)** | DROID robot policy | CUDA GPU | CUDA GPU | Joint control with 2 or 3 camera views |
-| **[LeRobot SmolVLA](positronic/vendors/lerobot/README.md)** | VLM-based, multi-task | Consumer GPU | Consumer GPU | Multi-task manipulation with language |
-| **[LeRobot ACT](positronic/vendors/lerobot_0_3_3/README.md)** | Single-task, efficient | Consumer GPU | Consumer GPU | Specific manipulation tasks |
-
-**Recommendation**: Start with ACT if you want something quick and low-cost. Progress to GR00T or OpenPI if you need more capable models. Positronic makes switching easy.
-
-### Two LeRobot Versions
-
-Positronic ships two LeRobot integrations because the ecosystem straddles a format transition:
-
-- **LeRobot 0.4.x** (`lerobot-train`, `lerobot-server`, `lerobot-convert`) — latest version with SmolVLA, Diffusion, and ACT support. Uses its own dataset format.
-- **LeRobot 0.3.3** (`lerobot-0_3_3-train`, `lerobot-0_3_3-server`, `lerobot-0_3_3-convert`) — stable ACT training. Also provides dataset conversion for **all other vendors** (GR00T, OpenPI) since their training scripts expect the 0.3.3 LeRobot dataset format.
-
-Use `lerobot-convert` for 0.4.x training, `lerobot-0_3_3-convert` for everything else (0.3.3, GR00T, OpenPI).
-
-### Why Multiple Vendors?
-
-Our goal is to **democratize ML/AI in robotics**. You shouldn't be locked to a single vendor or architecture.
-
-Positronic's plug-and-play structure means:
-- **Same dataset format** — Record once, train on any model
-- **Same inference API** — Swap models without changing hardware code
-- **Easy experimentation** — Try all models with your data, pick what works best
-- **Future-proof** — We'll keep adding foundation models as they emerge
-
-See [Model Selection Guide](docs/model-selection.md) for detailed comparison and decision criteria.
-
-## Installation
-
-Clone the repository and set up a local `uv` environment.
-
-### Local Installation via uv
-
-Prerequisites: Python 3.11, [uv](https://docs.astral.sh/uv/), `libturbojpeg`, and FFmpeg
-```
-sudo apt install libturbojpeg ffmpeg portaudio19-dev  # Linux
-brew install jpeg-turbo ffmpeg                        # macOS
-```
+## Reproduce
 
 ```bash
-git clone git@github.com:Positronic-Robotics/positronic.git
-cd positronic
-
-uv venv -p 3.11               # optional but keeps the interpreter isolated
-source .venv/bin/activate     # activate the venv if you created one
-uv sync --locked              # core + dev tooling; dev is a default group, so no flag is needed
+git clone https://github.com/adithyab94/nullspace-phail   # git, not the zip file: the build needs the tag final-entry
+cd nullspace-phail
+nullspace/build_final.sh docker.io/<you>/<private-repo>:nullspace-v15
 ```
 
-Install hardware extras only when you need physical robot drivers (Linux only):
+> **What to expect:** a Total of about **0.50**, usually between 0.45 and 0.55. Our entry's 0.533 was the best of ten
+> runs of that image, so one run of yours will probably score lower.
+
+You need Docker, about 120 GB of disk and a Hugging Face account with access to the FLUX weights. The build takes about
+25 minutes on a fast line and needs no GPU. Details: [Build the image](#build-the-image) and
+[Run and score it](#run-and-score-it).
+
+## Proof
+
+| | Submitted image | Rebuilt from this repository |
+|---|---|---|
+| Submission | `4f342bf4ca309735` (final entry, "v15" in the notebook) | `70952911f30688a7` |
+| Image digest | `sha256:b68df452ff35fe3979e74d910beaa3a351dc7e0e1bcdaeeaa792658389b40660` | `sha256:39b0adc2b38cf8f48ecf4e11f95101b30daed961cf85a648aed9b6632e9750a9` |
+| Source | tag [`final-entry`](https://github.com/adithyab94/nullspace-phail/tree/final-entry) | fresh clone at [`e5cf72a9`](https://github.com/adithyab94/nullspace-phail/tree/e5cf72a9), empty cache |
+| Total | **0.533** (MolmoSpaces 0.495, RoboLab 0.571). Mean of 10 runs: **0.499** | Run started on 15 December, no score yet |
+| Result files | [`4f342bf4ca309735`](nullspace/results/4f342bf4ca309735-v15-rr7) | |
+
+These four files have the same SHA-256 in both images:
+
+| File | SHA-256 |
+|---|---|
+| `router/instructions.py` | `7d1ba14a327a399907830cf6a4a62c52359519e6faeb7c44caaa5379c3535e04` |
+| `router/model.py` | `706e6a79a4fc49148064e642c91d1b0c50237d2b1ccf35997a45e388884a6e27` |
+| `router/server.py` | `c9605bcc31d27f8bca765a94a53186d3505cf82b772936b79e5e8849fdeec5e9` |
+| MolmoBot weights, `model.pt` | `674fd8fb27624fa7b8eecb69d5e4466a1bbc6409fbb8c129af122f31c0f9fb10` |
+
+Check your own build against them:
 
 ```bash
-uv sync --locked --extra hardware
+docker run --rm --entrypoint sha256sum <image> \
+    /positronic/positronic/vendors/router/{instructions,model,server}.py /opt/molmobot-droid/model.pt
 ```
 
-Two arms carry their vendor package in an extra of their own, because each one needs more than a `pip`
-install: `franka` builds against a libfranka that the machine must already carry, and `yam` installs the i2rt
-package from git. Name the extra of the arm the station has:
+The installed Python packages also have the same versions. The digests differ because a Docker digest covers file dates
+too. We did not hash the FLUX weights in the two images; both builds download the same pinned commit.
+
+## Read more
+
+The story is in [WRITEUP.md](nullspace/WRITEUP.md), also
+[on the web](https://adithya.de/blog/how-far-a-robot-policy-gets-without-fine-tuning/). The experiments, predictions and
+mistakes are in the lab notebook, [journal.md](nullspace/journal.md). This repository is a fork of Positronic; its own
+README is now [README.positronic.md](README.positronic.md).
+
+**Contents:** [The problem](#the-problem) · [What is in the image](#what-is-in-the-image) ·
+[How one request is served](#how-one-request-is-served) · [Why each part is there](#why-each-part-is-there) ·
+[Build the image](#build-the-image) · [Run and score it](#run-and-score-it) · [Results](#results) ·
+[What did not work](#what-did-not-work) · [Use parts of this](#use-parts-of-this) ·
+[What we changed in Positronic](#what-we-changed-in-positronic) · [Files](#files) ·
+[Licence](#licence)
+
+## The problem
+
+The competition runs a policy image against two simulators, MolmoSpaces and RoboLab, with 105 pass-or-fail episodes in
+each. The Total is the mean of the two scores. Three limits shaped the design:
+
+- **Time is real.** The episode clock runs while the model thinks. A slow answer leaves the arm standing still.
+- **The image gets a 24 GB share of one GPU**, no network, and up to 12 episodes at once.
+- **The image may not know where it is.** From December, nothing in the request named the simulator, as on the real
+  robot. Only the instruction tells the tasks apart.
+
+## What is in the image
+
+| Part | Version | Job |
+|---|---|---|
+| [MolmoBot-DROID](https://huggingface.co/allenai/MolmoBot-DROID) (AllenAI) | `cbe6ec35`, BF16, 3 flow steps | Pick, pick-and-place, open and close tasks, in MolmoSpaces' wording |
+| [FLUX 3 Action DROID](https://huggingface.co/black-forest-labs/flux-3-action-droid) (Black Forest Labs) | `3d0887bd`, `variants/sd-fp8r`: one sampling step, FP8 | Everything else: lab tasks, RoboLab, the real robot |
+| Router | this repository, tag `final-entry` | Picks the model for each episode, and cleans up FLUX's gripper command |
+| Left/right camera classifier | `positronic/vendors/molmobot/shoulder_side.npz` | Finds the left shoulder camera for MolmoBot |
+| Positronic's policy server | this repository | Speaks the competition's protocol on port 8000 |
+
+The classifier is the only thing in the image that we trained: one linear layer on ImageNet ResNet-18 features.
+
+## How one request is served
+
+```text
+ 3 camera images + arm state + instruction
+                  │
+                  ▼
+   does the instruction match MOLMOBOT_TASK_V2 ?      (decided once per episode)
+          │ yes                        │ no
+          ▼                            ▼
+  find the left shoulder camera   FLUX 3 Action, all 3 cameras
+  MolmoBot, 3 flow steps          1 sampling step
+  16 actions                      32 actions
+          │                            │
+          │                       snap the gripper:
+          │                       close at ≥ 0.5, reopen at ≤ 0.15
+          ▼                            ▼
+   drop the first 4 actions: the arm already moved through them
+                  │
+                  ▼
+      joint positions at 15 Hz; the next request leaves
+      4 steps (0.27 s) before this chunk ends
+```
+
+Each model has its own queue, so a MolmoBot call never waits in line behind FLUX calls.
+
+The router is short. Read it in this order:
+[`instructions.py`](positronic/vendors/router/instructions.py) (the pattern),
+[`model.py`](positronic/vendors/router/model.py) (routing, queues, gripper snap),
+[`server.py`](positronic/vendors/router/server.py) (one named command per version; the final entry is
+`molmobot_flux_lab_flow3_sd_tasktype2_grip50h15`).
+
+## Why each part is there
+
+"Lab tasks" are the 55 tasks in each simulator that copy the organisers' real lab. "Standard tasks" are the other 50.
+
+### Why two models
+
+Each model wins where its training data came from. MolmoBot was trained on 1.8 million trajectories from the
+MolmoSpaces simulator, FLUX 3 Action DROID on real DROID robot data. On the same stage-2 tasks:
+
+| Success rate | MolmoBot | FLUX 3 Action |
+|---|---|---|
+| MolmoSpaces, standard tasks | **0.600** | 0.140 |
+| MolmoSpaces, lab tasks | 0.145 | **0.455** |
+
+On the RoboLab lab tasks FLUX scored 0.473, and pi0.5, our first partner for MolmoBot, 0.400. No single model was good
+at all of it.
+
+### Why route on the instruction
+
+It is the only signal that is always there. MolmoSpaces' generator writes "pick up the X" and "pick up the X and
+**place** it ..."; people write "**put** the X in the Y". One regular expression separates them. It matches 13,109 of
+13,123 public MolmoSpaces pick instructions, 3 of the 110 RoboLab instructions we have seen, and none of the 55
+MolmoSpaces lab instructions.
+
+### Why the one-step FLUX
+
+Speed was worth more than careful sampling here. Black Forest Labs publishes a distilled package that samples in one
+step instead of four. A call on the competition GPU went from 1.19 s to 0.34 s, and RoboLab from a mean of 0.474 (3 runs)
+to 0.557 (4 runs). Two steps with the same package scored lower (0.489, one run).
+
+### Why FP8, and the text encoder on the CPU
+
+To fit two models in 24 GB. FLUX in FP8 alone peaks at 19.5 GB with its 8.9 GB text encoder on the GPU. The instruction
+does not change inside an episode, so the encoder runs on the CPU in float32, takes about 2 s per new instruction, and
+its answer is cached. It runs on its own thread, because otherwise one new instruction stalls every other episode.
+
+### Why three flow steps for MolmoBot
+
+Three steps scored the same as five on 320 episodes (0.594 and 0.597) and save 55 ms per call. That also leaves more of
+the GPU to FLUX.
+
+### Why ask early and drop four actions
+
+A request sent when the arm has run out of actions costs a pause every time. We ask 4 steps early, so the old chunk
+covers the first 0.27 s of thinking. The new chunk was planned from the moment of the request, so its first 4 actions
+are stale, and the server drops them.
+
+### Why the camera classifier
+
+MolmoBot uses the left shoulder camera only. The competition sends both shoulder cameras, in a random order for each
+episode, and does not say which is which. The right view looks like a mirrored left view, so the wrong camera gives
+MolmoBot a mirrored world. The classifier keeps a 3×5 grid of features, because global pooling throws away left and
+right. It was right on 99.8% of held-out houses.
+
+### Why the gripper snap
+
+FLUX's grip command sags while it carries an object. In 325 moments where a held object was lost, the command had slid
+from about 0.82 to 0.60. Fingers closed on an object sit between 0.65 and 0.89, so a smaller command opens them.
+So we send only 0 or 1: close at 0.5 or above, then stay closed until the command falls to 0.15 or below.
+
+Two thresholds, because with one cut at 0.5 the gripper flickers: the one run we gave it scored 0.309 on the MolmoSpaces
+lab tasks, against about 0.39.
+
+**The snap does not measurably raise the score.** Early runs suggested +0.03 on RoboLab. Over 14 runs the mean is 0.561,
+against 0.557 for the same image without it (4 runs). We kept it because the traces are clean, it cost nothing we could
+measure, and it had passed the real-robot check.
+
+### Why this image and not v14
+
+v14 reopens at 0.3 and v15 at 0.15. Nothing else differs. After two runs v15 looked better on the tasks that FLUX serves
+(84.7 of 160 against 81.1), so it became the final entry and went to the real robot. After ten runs that lead was gone
+(79.9). **We cannot tell v14 and v15 apart.** v14 has our best single run, 0.547, and a mean of 0.512 over 4 runs.
+
+## Build the image
+
+### What you need
+
+- Linux on amd64 with Docker 23 or later, git, and about 120 GB of free disk. The build needs no GPU.
+- A Hugging Face account with access to
+  [flux-3-action-droid](https://huggingface.co/black-forest-labs/flux-3-action-droid) and
+  [flux-3-action-base](https://huggingface.co/black-forest-labs/flux-3-action-base). Accept the licence on both pages;
+  access is automatic. Then run `hf auth login`.
+
+### Build
+
+Run the three commands under [Reproduce](#reproduce). From a fresh clone with an empty cache this took us 25 minutes on a
+280 Mbit/s line, and made an image of 47.1 GB unpacked. The competition limit was 55 GB.
+
+The script runs the three steps that made the submitted image:
+
+| Step | Dockerfile | What it adds |
+|---|---|---|
+| 1 | [`serve-flux3-action`](docker/Dockerfile.serve-flux3-action) with `FLUX_POLICY_SUBFOLDER=variants/sd-fp8r` | Black Forest Labs' serving code and the FLUX weights |
+| 2 | [`serve-molmobot-flux`](docker/Dockerfile.serve-molmobot-flux) on step 1 | MolmoBot, the classifier's backbone, and one server for both models |
+| 3 | [`patch-molmobot-flux`](docker/Dockerfile.patch-molmobot-flux) on step 2 | The three router files from the tag `final-entry`, and the name of the command to run |
+
+**Why three steps:** the weights are large and the router is small. With the router in the last step, testing a new idea
+meant pushing about 10 kB, not 34 GB. Every router version from v8 on is a new step 3 on the same step 2.
+
+The models, Black Forest Labs' and AllenAI's code and the Python base image are pinned by commit or digest. The Hugging
+Face token is passed as a build secret and ends up in no layer.
+
+**Compared with the submitted image:** the [checksums](#proof) match, and so does the rest of Positronic's source that
+the server runs. The `nullspace/` folder stays out of the build, because the server does not read it. `main` has three
+later router options (v16 to v18) that the final entry does not use.
+
+### Keep it private
+
+The image contains the FLUX weights, under a licence for non-commercial use only. Push it to a private repository. This
+is also why we publish the recipe and not our own image.
+
+## Run and score it
+
+The server needs an NVIDIA GPU with 24 GB, no network and no arguments, and answers on port 8000:
 
 ```bash
-uv sync --locked --extra hardware --extra franka   # a Franka station
-uv sync --locked --extra hardware --extra yam      # a YAM station
+docker run --rm --network none --gpus all <image>           # loads both models and warms up
+bash docker/test_policy_image.sh --gpu <image>              # the organisers' own check, after a push
 ```
 
-After installation, the following command-line scripts will be available:
-- `positronic-data-collection`: Collect demonstrations in simulation or on hardware
-- `positronic-server`: Browse and inspect datasets
-- `lerobot-0_3_3-convert`: Convert datasets to model format
-- `positronic`: Run evals in simulation or on hardware, and read back the ones sent to the platform
-- `positronic-inference`: Run an attended session on hardware, from the keyboard or from a browser console
-
-All commands work both inside an activated virtual environment and with `uv run --locked` prefix (e.g., `uv run --locked positronic-server`). Use `--locked` so the installed environment matches the committed `uv.lock` — uv errors loudly if you edited `pyproject.toml` without re-running `uv lock`.
-
-On Linux x86_64, the extras that pull torch (`molmoact2`, `lerobot`, `lerobot_0_3_3`) install its CUDA 12.8 build. That build needs NVIDIA driver 570 or newer.
-
-For training and inference servers, use vendor-specific Docker services (see [Training Workflow](docs/training-workflow.md)).
-
-## Quick Start — 30 Seconds to Data Collection
+To get a score, [register with Positronic](docs/nebius-competition.md#register) and submit the image by digest:
 
 ```bash
-uv run --locked positronic-data-collection sim \
-    --output_dir=~/datasets/stack_cubes_raw \
-    --sound=None --webxr=.iphone
+docker push docker.io/<you>/<private-repo>:nullspace-v15
+positronic eval run --policy-image=docker.io/<you>/<private-repo>@sha256:<digest> \
+    --eval=competition.sim_stage_2_v5 --transaction-key="<a name for this attempt>" \
+    --registry-username=<you> --registry-password-file=<a file with a read-only token>
+positronic eval status --id=<submission id>
 ```
 
-Opens MuJoCo simulation with phone-based teleoperation. Record demonstrations by moving your phone to control the robot arm and using the on-screen controls to open/close the gripper and start/stop recording.
+Expect a Total between about 0.45 and 0.55. One run is 210 pass-or-fail episodes, so chance alone moves it by about
+±0.03.
 
-Then browse your episodes:
+## Results
 
-```bash
-uv run --locked positronic-server --dataset.path=~/datasets/stack_cubes_raw --port=5001
-```
+Means over all stage-2 board runs of each version:
 
-Visit `http://localhost:5001` to view episodes. Continue to full workflow below.
+| Version | Change | Runs | MolmoSpaces | RoboLab | Total |
+|---|---|---|---|---|---|
+| v6 | Four-step FLUX, no snap | 3 | 0.448 | 0.474 | 0.461 |
+| v7, v7t, v7t2 | One-step FLUX, no snap | 4 | 0.457 | 0.557 | 0.507 |
+| v14 | Snap, reopen at 0.3 | 4 | 0.460 | 0.563 | 0.512 |
+| **v15** | **Snap, reopen at 0.15 (final entry)** | **10** | **0.439** | **0.560** | **0.499** |
 
-## End-to-End Workflow
+The one-step FLUX is the last change that clearly helped. The last three rows are the same within noise. MolmoBot's 50
+standard tasks alone swing from 20 to 30 successes between runs of the same image, which is why we judged FLUX changes on
+FLUX's tasks. All 39 runs are in the [notebook](nullspace/journal.md#all-stage-2-runs).
 
-The usual loop is: collect demonstrations → review and curate → train → validate and iterate.
+On the real robot, the final image did 14 of 21 episodes over 18 tasks, with most successes in about 15 s. Our stage-1
+image, tuned for speed in one simulator, had done 1 of 30 there.
 
-### 1. Collect Demonstrations
+## What did not work
 
-Use the [data collection script](positronic/data_collection.py) for both simulation and hardware captures.
+In stage 2 each idea was one change, with a prediction and a keep-or-drop rule written down before the run. "Of 160"
+counts successes on the 160 board tasks that FLUX serves. One-step FLUX without any of these changes: 79.2 (4 runs).
 
-**Quick start in simulation:**
+| Idea | Result | What we took from it |
+|---|---|---|
+| Twice the denoising steps, or replanning twice as often (stage 1) | 0.322 and 0.203, from 0.431 | The clock charges for every call |
+| Replan FLUX every 16 steps instead of 28 (v8) | 59.8 and 63.4 of 160 | FLUX needs its long chunks |
+| Two FLUX sampling steps instead of one (v9t2) | 70.4 of 160 | The extra step did not pay for its time |
+| Blend each new chunk into the last command (v11) | 85.3, then 75.0 of 160 | The first run was luck. Run it twice |
+| Let a gripper that closed on nothing reopen early (v17) | 78.6 and 78.8 of 160 | It probably also lets go of thin objects |
+| Reopen only at 0.05 (v18) | 77.2 of 160, 3 runs | Waiting too long costs good placements |
+| Snap the gripper (v14, v15) | 80.3 of 160, 14 runs | A real flaw in the traces need not be what limits the score |
+| Fine-tune MolmoBot's action expert | 180, 188 and 180 of 320, from 195 | A little more data from the same simulator added no skill |
 
-```bash
-uv run --locked positronic-data-collection sim \
-    --output_dir=~/datasets/stack_cubes_raw \
-    --sound=None --webxr=.iphone --operator_position=.BACK
-```
+## Use parts of this
 
-Loads the MuJoCo scene, starts the DearPyGui UI, and records episodes into the local dataset.
+- **The gripper snap** is cheap to try on a policy with a continuous grip command. Plot your command against the measured
+  finger position first, and compare several runs with and without it. It is `_snap_grip` in
+  [`model.py`](positronic/vendors/router/model.py).
+- **The router** takes any two models that speak the same action format. Give each its own queue (`inference_lane`).
+- **The camera classifier** can be refitted with
+  [`shoulder_side_fit.py`](positronic/vendors/molmobot/shoulder_side_fit.py).
+- **The method:** run the same image several times before testing any idea. Our same-image spread was wider than the
+  effect of most of our ideas.
 
-**Teleoperation:**
-- Phone (iPhone/Android) or VR headset (Oculus) control the robot in 6-DOF
-- Browser shows AR interface with Track, Record, Reset buttons
-- See [Data Collection Guide](docs/data-collection.md) for complete setup
+## What we changed in Positronic
 
-**Physical robots:**
+This repository is a fork, not a wrapper around Positronic, because two changes go into its own server code. Everything
+else is in new folders. The [full diff](https://github.com/adithyab94/nullspace-phail/compare/824d8b8292...main) against the
+upstream commit we started from shows all of it.
 
-```bash
-uv run --locked positronic-data-collection real  --output_dir=~/datasets/franka_kitchen
-uv run --locked positronic-data-collection so101 --output_dir=~/datasets/so101_runs
-uv run --locked positronic-data-collection droid --output_dir=~/datasets/droid_runs
-```
+| Where | Change | Why |
+|---|---|---|
+| `positronic/offboard/server.py`, `spec.py` | One queue per model instead of one for the whole server; a log line with each session's waiting and model time | One lock made MolmoBot wait behind FLUX, and cost it half its score |
+| `positronic/vendors/flux3_action/` | Text encoder on the CPU, on its own thread; timing logs; a setting for the number of sampling steps | To fit beside MolmoBot in 24 GB |
+| `positronic/vendors/router/` | New | The router and the gripper snap |
+| `positronic/vendors/molmobot/` | New | MolmoBot's wrapper and the camera classifier |
+| `docker/Dockerfile.serve-molmobot-*`, `docker/Dockerfile.patch-*` | New | Our images |
+| `README.md` | Replaced by this page; upstream's is [`README.positronic.md`](README.positronic.md) | So that our entry comes first |
+| `docker/Dockerfile.serve-flux3-action`, `.dockerignore` | Base image pinned by digest; `nullspace/` left out of the image | The same build every time |
 
-### 2. Review and Curate
+## Files
 
-Browse datasets with the [positronic-server](positronic/server/positronic_server.py):
+| Path | What |
+|---|---|
+| [`nullspace/build_final.sh`](nullspace/build_final.sh) | Builds the final entry |
+| [`nullspace/WRITEUP.md`](nullspace/WRITEUP.md) | The write-up |
+| [`nullspace/journal.md`](nullspace/journal.md) | The lab notebook: experiments, predictions, all stage-2 runs, mistakes |
+| [`nullspace/media/`](nullspace/media) | Charts and clips for this page and the write-up |
+| [`nullspace/results/`](nullspace/results) | Status and result files of our runs |
+| [`nullspace/tools/`](nullspace/tools) | Scripts to download results and reduce them to timing and episode statistics |
+| [`nullspace/finetune/`](nullspace/finetune), [`nullspace/datagen/`](nullspace/datagen) | The fine-tunes that did not help |
+| [`positronic/vendors/router/`](positronic/vendors/router) | The router |
+| [`positronic/vendors/flux3_action/`](positronic/vendors/flux3_action) | FLUX 3 Action backend |
+| [`positronic/vendors/molmobot/`](positronic/vendors/molmobot) | MolmoBot wrapper and camera classifier |
 
-```bash
-uv run --locked positronic-server \
-    --dataset.path=~/datasets/stack_cubes_raw \
-    --port=5001
-```
+The `docker/Dockerfile.patch-*` files other than `patch-molmobot-flux` are from earlier experiments. Their default base
+images are private to us, and you do not need them to build the final entry.
 
-Visit `http://localhost:5001` to view episodes. The viewer is read-only for now: mark low-quality runs while watching, then rename or remove the corresponding episode directories manually.
+## Licence
 
-To preview exactly what the training will see, pass the same codec configuration you'll use for conversion:
+Code and write-up: Apache License 2.0 ([LICENSE](LICENSE)). This is a fork of
+[Positronic-Robotics/positronic](https://github.com/Positronic-Robotics/positronic), under the same licence.
 
-```bash
-uv run --locked positronic-server \
-    --dataset=@positronic.cfg.ds.local_all \
-    --dataset.path=~/datasets/stack_cubes_raw \
-    --dataset.codec=@positronic.vendors.openpi.codecs.ee \
-    --port=5001
-```
+This repository holds no policy weights. The build downloads them, each under its own licence: FLUX 3 Action under the
+FLUX Kommunity License v1.0, non-commercial (see the [notice](positronic/vendors/flux3_action/NOTICE)), and
+MolmoBot-DROID under Apache 2.0.
 
-### 3. Prepare Data for Training
-
-Convert curated runs using a codec:
-
-```bash
-cd docker && docker compose run --rm lerobot-0_3_3-convert convert \
-    --dataset.dataset=.local \
-    --dataset.dataset.path=~/datasets/stack_cubes_raw \
-    --dataset.codec=@positronic.vendors.lerobot.codecs.ee \
-    --output_dir=~/datasets/lerobot/stack_cubes \
-    --task="pick up the green cube and place it on the red cube"
-```
-
-**Train using vendor-specific workflows:**
-
-Training is handled through Docker services. Example with ACT (fastest baseline):
-
-```bash
-cd docker && docker compose run --rm lerobot-train expert_only \
-    --input_path=~/datasets/lerobot/stack_cubes \
-    --exp_name=stack_cubes_act \
-    --output_dir=~/checkpoints/lerobot/
-```
-
-Progress to OpenPI or GR00T when you need more capable models. See:
-- [Training Workflow Guide](docs/training-workflow.md)
-- [Model Selection Guide](docs/model-selection.md)
-- [Codec Selection Guide](positronic/policy/codecs/README.md)
-
-### 4. Run Inference and Iterate
-
-Run a model server on the same machine or a GPU host, then connect it to the
-[eval runner](positronic/cli/eval/run.py).
-
-**Remote inference** (run policy on a different machine):
-
-```bash
-# On inference server (the subcommand selects the codec pipeline; must match training):
-cd docker && docker compose run --rm --service-ports lerobot-server ee \
-    --model.checkpoints_dir=~/checkpoints/lerobot/<run_id> \
-    --pipeline.ee_frame=@positronic.cfg.codecs.gripper_frame
-
-# On the simulator machine:
-uv run --locked positronic eval run --eval=.sim.positronic.stack_cubes \
-    --policy=.remote \
-    --policy.address.host=<server-ip> --policy.address.port=8000
-```
-
-Monitor performance, collect edge cases, and iterate. See [Inference Guide](docs/inference.md) for details.
-
-## Documentation
-
-**Core Concepts:**
-- [Dataset Library](positronic/dataset/README.md) — Storage, codecs, transforms
-- [Pimm Runtime](pimm/README.md) — Immediate-mode control systems
-- [Offboard Inference](positronic/offboard/README.md) — Unified protocol
-
-**Model Workflows:**
-- [OpenPI (π₀.₅)](positronic/vendors/openpi/README.md) — Recommended for most tasks
-- [GR00T](positronic/vendors/gr00t/README.md) — NVIDIA's generalist policy
-- [SmolVLA / LeRobot 0.4.x](positronic/vendors/lerobot/README.md) — Vision-language-action
-- [LeRobot ACT](positronic/vendors/lerobot_0_3_3/README.md) — Single-task transformer
-
-**Guides:**
-- [Architecture](ARCHITECTURE.md) — the goals and principles behind the design, who owns the control loop, and how foreign components plug in
-- [Model Selection](docs/model-selection.md) | [Codecs](positronic/policy/codecs/README.md) | [Training](docs/training-workflow.md)
-- [Data Collection](docs/data-collection.md) | [Inference](docs/inference.md) | [Teleoperation](positronic/teleop/README.md)
-
-**Hardware:**
-- [Drivers](positronic/drivers/) — Robot arms, cameras, grippers
-- [Hardware Configs](positronic/cfg/hardware/) — Franka, Kinova, SO101, DROID
-
-## Development workflow
-
-Install development dependencies first:
-```bash
-uv sync --locked              # core + dev tooling; dev is a default group, so no flag is needed
-```
-
-### Initial Setup
-
-Install pre-commit hooks. `pre-commit` is a uv tool rather than a project dependency, so that a later
-`uv sync` cannot remove the interpreter the git hook execs:
-
-```bash
-uv tool install pre-commit
-pre-commit install --hook-type pre-commit --hook-type commit-msg --hook-type post-commit
-```
-
-Run both in an existing checkout as well as a fresh one. A hook generated against the project venv
-execs an interpreter that no longer carries `pre-commit`, so committing fails outright — reinstalling
-repoints it at the tool.
-
-### Daily Development
-
-Run tests and linters from the root directory:
-
-```bash
-uv run --locked pytest
-uv run --locked ruff check .
-uv run --locked ruff format .
-```
-
-To modify dependencies: edit `pyproject.toml` (or `uv add` / `uv remove`), run `uv lock`, and commit `pyproject.toml` and `uv.lock` together in one reviewed change. Don't let `uv.lock` drift implicitly — CI and Docker pass `--locked`, so any divergence between `pyproject.toml` and `uv.lock` fails the build.
-
-### Contributing
-
-We welcome contributions from the community! Before submitting a pull request, please:
-
-1. Read our [Contributing guide](docs/CONTRIBUTING.md) for detailed guidelines
-2. Sign your commits cryptographically (SSH or GPG signing)
-3. Install and use pre-commit hooks for automated checks
-4. Follow our code style guidelines (enforced by Ruff)
-
-For questions or to discuss ideas before sending a PR, hop into the [Discord server](https://discord.gg/PXvBy4NBgv).
-
-## How Positronic differs from LeRobot
-
-If you want to explore ML robotics, prototype policies, or learn the basics, use [LeRobot](https://github.com/huggingface/lerobot). It shines for teaching and fast experiments with imitation/reinforcement learning and public datasets.
-
-If you need to build and operate real applications, use Positronic. Beyond training, it provides the runtime, data tooling, teleoperation, and hardware integrations required to put policies on robots, monitor them, and iterate safely.
-
-- **LeRobot**: Training-centric; quick demos and learning on reference robots and open datasets
-- **Positronic**: Lifecycle-centric; immediate-mode middleware ([Pimm](pimm/README.md)), first-class data ops ([Dataset Library](positronic/dataset/README.md)), and hardware-first operations ([Drivers](positronic/drivers), [WebXR](positronic/cfg/webxr.py), [inference](positronic/inference.py))
-
-We use LeRobot's training infrastructure and build on their excellent work. Positronic adds the operational layer that production systems need.
-
-## Roadmap
-
-Our plans evolve with your feedback. Highlights for the next milestones:
-
-- **Delivered**
-  - **Policy presets for π₀.₅ and GR00T.** Full support for both architectures.
-  - **Remote inference primitives.** Run policies on different machines over one session protocol, on a WebSocket or a gRPC wire.
-- **Short term**
-  - **Richer Positronic Server.** Surface metadata fields, annotation, and filtering flows for rapid triage.
-  - **Direct Positronic Dataset integration.** Native adapter for training scripts to stream tensors directly from Positronic datasets.
-- **Medium term**
-  - **SO101 leader support.** Promote SO101 from follower mode to first-class leader arm.
-  - **New operator inputs.** Keyboard and gamepad controllers for quick teleop.
-  - **Streaming datasets.** Cloud-ready dataset backend for long-running collection jobs.
-  - **Community hardware.** Continue adding camera, gripper, and arm drivers requested by adopters.
-- **Long term**
-  - **Distributed scheduling.** Cross-machine orchestration on `pimm` for coordinating collectors, trainers, and inference nodes.
-  - **Hybrid cloud workflows.** Episode ingestion into object storage with local curation and optional cloud inference.
-
-Let us know what you need on our [Discord server](https://discord.gg/PXvBy4NBgv), drop us a line at hi@positronic.ro or [open a feature request](https://github.com/Positronic-Robotics/positronic/issues/new) at GitHub.
+The robot evaluations in this work ran on the Positronic Robotics platform (<https://positronic.ro/>).

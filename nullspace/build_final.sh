@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Build Null Space's final competition entry (v15) from this repository, in the three steps that made the submitted
-# image. nullspace/README.md says what each step is for and what you need first.
+# image. The README at the root says what each step is for and what you need first.
 #
 # Usage, from any directory:  nullspace/build_final.sh <image tag>
 #   HF_TOKEN_FILE   the file with your Hugging Face token (default: where `hf auth login` writes it)

@@ -32,7 +32,7 @@ serverless alternative is in the [Appendix](#appendix-nebius-serverless).)
 ## Zero-shot inference (wan2.1 DROID checkpoint)
 
 To try the pretrained DROID model with no training. `positronic` comes from `uv sync` (see
-[Installation](../../../README.md#installation)). Replace `<user>` with your username on the H100 box —
+[Installation](../../../README.positronic.md#installation)). Replace `<user>` with your username on the H100 box —
 `CACHE_ROOT` is that box's home, where the mounted `~/.cache` and `~/.aws` live (more in
 [Prerequisites](#full-pipeline-fine-tune-your-own-checkpoint) below).
 

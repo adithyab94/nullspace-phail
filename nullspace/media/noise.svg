@@ -1,0 +1,62 @@
+<svg class="chart" viewBox="-20 -20 720 356" width="720" height="356" role="img" aria-label="Dot chart of the Total score per run for four versions. Four-step FLUX: 0.429 to 0.484, mean 0.461. One-step FLUX: 0.488 to 0.517, mean 0.507. Gripper snap reopening at 0.3: 0.472 to 0.547, mean 0.512. The final image, run ten times without any change: 0.456 to 0.533, mean 0.499." xmlns="http://www.w3.org/2000/svg">
+<style>
+.chart text { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "DejaVu Sans Mono", monospace; font-size: 11.5px; fill: #66655d; }
+.chart .t-ink { fill: #232220; }
+.chart .t-title { font-family: system-ui, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 13.5px; fill: #232220; }
+.grid { stroke: rgba(35, 34, 32, 0.09); stroke-width: 1; }
+.axis { stroke: #232220; stroke-width: 1; }
+.ref { stroke: #66655d; stroke-width: 1.2; stroke-dasharray: 4 4; }
+.m-a { fill: #3e6fb0; }
+.m-b { fill: #c4673f; }
+.m-ctx { fill: #b3b5a8; }
+.ring { stroke: #f2f6ea; stroke-width: 1.5; }
+.hit { fill: none; }
+</style>
+<rect x="-20" y="-20" width="720" height="356" rx="8" fill="#f2f6ea"/>
+<text x="0.0" y="14.0" text-anchor="start" class="t-title">Total score of each board run (210 episodes each)</text>
+<line class="grid" x1="170.0" x2="170.0" y1="34" y2="282"/>
+<text x="170.0" y="300.0" text-anchor="middle">0.42</text>
+<line class="grid" x1="310.0" x2="310.0" y1="34" y2="282"/>
+<text x="310.0" y="300.0" text-anchor="middle">0.46</text>
+<line class="grid" x1="450.0" x2="450.0" y1="34" y2="282"/>
+<text x="450.0" y="300.0" text-anchor="middle">0.50</text>
+<line class="grid" x1="590.0" x2="590.0" y1="34" y2="282"/>
+<text x="590.0" y="300.0" text-anchor="middle">0.54</text>
+<text x="0.0" y="72.0" text-anchor="start" class="t-ink">four-step FLUX</text>
+<text x="0.0" y="88.0" text-anchor="start">v6, 3 runs</text>
+<line class="axis" x1="312.3" x2="312.3" y1="59.0" y2="89.0"/>
+<g class="mark"><title>four-step FLUX: 0.429</title><circle class="m-ctx ring" cx="201.5" cy="74.0" r="6.5"/><rect class="hit" x="193.5" y="66.0" width="16.0" height="16.0"/></g>
+<g class="mark"><title>four-step FLUX: 0.469</title><circle class="m-ctx ring" cx="341.5" cy="74.0" r="6.5"/><rect class="hit" x="333.5" y="66.0" width="16.0" height="16.0"/></g>
+<g class="mark"><title>four-step FLUX: 0.484</title><circle class="m-ctx ring" cx="394.0" cy="74.0" r="6.5"/><rect class="hit" x="386.0" y="66.0" width="16.0" height="16.0"/></g>
+<text x="312.3" y="53.0" text-anchor="middle" class="t-ink">mean 0.461</text>
+<text x="0.0" y="134.0" text-anchor="start" class="t-ink">one-step FLUX</text>
+<text x="0.0" y="150.0" text-anchor="start">v7, 4 runs</text>
+<line class="axis" x1="475.4" x2="475.4" y1="121.0" y2="151.0"/>
+<g class="mark"><title>one-step FLUX: 0.488</title><circle class="m-ctx ring" cx="408.0" cy="136.0" r="6.5"/><rect class="hit" x="400.0" y="128.0" width="16.0" height="16.0"/></g>
+<g class="mark"><title>one-step FLUX: 0.509</title><circle class="m-ctx ring" cx="481.5" cy="136.0" r="6.5"/><rect class="hit" x="473.5" y="128.0" width="16.0" height="16.0"/></g>
+<g class="mark"><title>one-step FLUX: 0.515</title><circle class="m-ctx ring" cx="502.5" cy="136.0" r="6.5"/><rect class="hit" x="494.5" y="128.0" width="16.0" height="16.0"/></g>
+<g class="mark"><title>one-step FLUX: 0.517</title><circle class="m-ctx ring" cx="509.5" cy="145.0" r="6.5"/><rect class="hit" x="501.5" y="137.0" width="16.0" height="16.0"/></g>
+<text x="475.4" y="115.0" text-anchor="middle" class="t-ink">mean 0.507</text>
+<text x="0.0" y="196.0" text-anchor="start" class="t-ink">snap, reopen 0.3</text>
+<text x="0.0" y="212.0" text-anchor="start">v14, 4 runs</text>
+<line class="axis" x1="490.3" x2="490.3" y1="183.0" y2="213.0"/>
+<g class="mark"><title>snap, reopen 0.3: 0.472</title><circle class="m-ctx ring" cx="352.0" cy="198.0" r="6.5"/><rect class="hit" x="344.0" y="190.0" width="16.0" height="16.0"/></g>
+<g class="mark"><title>snap, reopen 0.3: 0.507</title><circle class="m-ctx ring" cx="474.5" cy="198.0" r="6.5"/><rect class="hit" x="466.5" y="190.0" width="16.0" height="16.0"/></g>
+<g class="mark"><title>snap, reopen 0.3: 0.520</title><circle class="m-ctx ring" cx="520.0" cy="198.0" r="6.5"/><rect class="hit" x="512.0" y="190.0" width="16.0" height="16.0"/></g>
+<g class="mark"><title>snap, reopen 0.3: 0.547</title><circle class="m-ctx ring" cx="614.5" cy="198.0" r="6.5"/><rect class="hit" x="606.5" y="190.0" width="16.0" height="16.0"/></g>
+<text x="490.3" y="177.0" text-anchor="middle" class="t-ink">mean 0.512</text>
+<text x="0.0" y="258.0" text-anchor="start" class="t-ink">final image</text>
+<text x="0.0" y="274.0" text-anchor="start">v15, 10 runs</text>
+<line class="axis" x1="448.2" x2="448.2" y1="245.0" y2="275.0"/>
+<g class="mark"><title>final image: 0.456</title><circle class="m-b ring" cx="296.0" cy="260.0" r="6.5"/><rect class="hit" x="288.0" y="252.0" width="16.0" height="16.0"/></g>
+<g class="mark"><title>final image: 0.484</title><circle class="m-b ring" cx="394.0" cy="260.0" r="6.5"/><rect class="hit" x="386.0" y="252.0" width="16.0" height="16.0"/></g>
+<g class="mark"><title>final image: 0.488</title><circle class="m-b ring" cx="408.0" cy="260.0" r="6.5"/><rect class="hit" x="400.0" y="252.0" width="16.0" height="16.0"/></g>
+<g class="mark"><title>final image: 0.490</title><circle class="m-b ring" cx="415.0" cy="269.0" r="6.5"/><rect class="hit" x="407.0" y="261.0" width="16.0" height="16.0"/></g>
+<g class="mark"><title>final image: 0.497</title><circle class="m-b ring" cx="439.5" cy="260.0" r="6.5"/><rect class="hit" x="431.5" y="252.0" width="16.0" height="16.0"/></g>
+<g class="mark"><title>final image: 0.501</title><circle class="m-b ring" cx="453.5" cy="260.0" r="6.5"/><rect class="hit" x="445.5" y="252.0" width="16.0" height="16.0"/></g>
+<g class="mark"><title>final image: 0.512</title><circle class="m-b ring" cx="492.0" cy="260.0" r="6.5"/><rect class="hit" x="484.0" y="252.0" width="16.0" height="16.0"/></g>
+<g class="mark"><title>final image: 0.515</title><circle class="m-b ring" cx="502.5" cy="269.0" r="6.5"/><rect class="hit" x="494.5" y="261.0" width="16.0" height="16.0"/></g>
+<g class="mark"><title>final image: 0.519</title><circle class="m-b ring" cx="516.5" cy="260.0" r="6.5"/><rect class="hit" x="508.5" y="252.0" width="16.0" height="16.0"/></g>
+<g class="mark"><title>final image: 0.533</title><circle class="m-b ring" cx="565.5" cy="260.0" r="6.5"/><rect class="hit" x="557.5" y="252.0" width="16.0" height="16.0"/></g>
+<text x="448.2" y="239.0" text-anchor="middle" class="t-ink">mean 0.499</text>
+</svg>

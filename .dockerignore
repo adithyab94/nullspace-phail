@@ -49,3 +49,6 @@ datasets/
 *.log
 *.local.md
 .DS_Store
+
+# The notebook, the results and the write-up: the server does not read them
+nullspace/

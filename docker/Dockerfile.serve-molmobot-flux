@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1.7
 # A policy image the platform can run: MolmoBot-DROID for MolmoSpaces sessions with a generated instruction, FLUX 3
-# Action DROID (gd-fp8r, three cameras) for every other session (MolmoSpaces lab tasks, RoboLab, the real robot), in
+# Action DROID (three cameras) for every other session (MolmoSpaces lab tasks, RoboLab, the real robot), in
 # one server. `positronic/vendors/router` says how a
 # session is routed.
 #
@@ -9,14 +9,16 @@
 #       -f docker/Dockerfile.serve-molmobot-flux -t docker.io/<you>/<private repo>:molmobot-flux-v4 --push .
 #   docker run --rm --network none docker.io/<you>/<private repo>:molmobot-flux-v4     # the offline pre-flight
 #
-# The base is a built FLUX 3 Action image (`docker/Dockerfile.serve-flux3-action`, `variants/gd-fp8r`): BFL's code and
+# The base is a built FLUX 3 Action image (`docker/Dockerfile.serve-flux3-action`, `variants/sd-fp8r`): BFL's code and
 # venv in /opt/flux-action, the FLUX weights in /opt/hf-home, the licence and notice in /opt/flux3_action. That image
 # carries the FLUX weights, which the FLUX Kommunity License v1.0 allows for non-commercial use only, so this image
 # goes to a private repository. The server's own venv is rebuilt here for MolmoBot (Python 3.11, the `molmoact2`
 # extra); FLUX runs in BFL's interpreter as before. FLUX keeps its 8.9 GB text encoder on the CPU, so MolmoBot fits
 # beside it on one 24 GB slice.
 
-ARG FLUX_IMAGE=docker.io/adibrao/nullspace-flux@sha256:d0f73914669971b28b5d1b339ab8e9d11bd7be460baf11b05628771c27e13689
+# Your own build of docker/Dockerfile.serve-flux3-action. The final entry has `variants/sd-fp8r` in it, and
+# nullspace/build_final.sh builds both.
+ARG FLUX_IMAGE=nullspace/flux3-sd-fp8r:local
 ARG MODEL=allenai/MolmoBot-DROID
 ARG MODEL_REVISION=cbe6ec358958d07ddfb20d3aa54e560e9e1b18c9
 ARG TOKENIZER=Qwen/Qwen3-4B-Instruct-2507
@@ -130,5 +132,5 @@ ENTRYPOINT ["/bin/sh", "-c", \
   "exec /positronic/.venv/bin/python -m positronic.vendors.router.server \"$ROUTER_COMMAND\" \"$@\"", "--"]
 
 LABEL org.opencontainers.image.title="molmobot-flux" \
-    org.opencontainers.image.description="MolmoBot-DROID for MolmoSpaces, FLUX 3 Action DROID (gd-fp8r) elsewhere. The FLUX weights are under the FLUX Kommunity License v1.0, non-commercial use only: see /opt/flux3_action/NOTICE." \
+    org.opencontainers.image.description="MolmoBot-DROID for MolmoSpaces, FLUX 3 Action DROID elsewhere. The FLUX weights are under the FLUX Kommunity License v1.0, non-commercial use only: see /opt/flux3_action/NOTICE." \
     org.opencontainers.image.licenses="LicenseRef-FLUX-Kommunity-1.0 AND Apache-2.0"

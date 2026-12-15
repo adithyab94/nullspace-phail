@@ -10,8 +10,8 @@
 #
 # A change of a dependency, of the weights or of other source files needs docker/Dockerfile.serve-molmobot-flux.
 
-# molmobot-flux-v7-sd-slim
-ARG BASE=docker.io/adibrao/nullspace-flux@sha256:37269b64fbe80f38fee3c89f3f5adbb38ae2e9ba493cc8ca3b511bc1766ab88a
+# Your own build of docker/Dockerfile.serve-molmobot-flux. nullspace/build_final.sh builds it.
+ARG BASE=nullspace/molmobot-flux:local
 FROM ${BASE}
 
 COPY --link positronic/vendors/router/server.py /positronic/positronic/vendors/router/server.py

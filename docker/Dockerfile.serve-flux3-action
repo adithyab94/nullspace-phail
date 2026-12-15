@@ -72,7 +72,8 @@ RUN --mount=type=secret,id=$HF_TOKEN_SECRET \
  && cp -L "$HF_HOME/hub/models--$(echo "$FLUX_POLICY_REPO" | sed 's|/|--|g')/snapshots/$FLUX_POLICY_REVISION/LICENSE.md" \
       /opt/flux3_action/LICENSE.md
 
-FROM python:3.12-slim-bookworm
+# Pinned: the base of the image that Null Space submitted.
+FROM python:3.12-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64
 ARG FLUX_POLICY_REPO FLUX_POLICY_REVISION FLUX_POLICY_SUBFOLDER
 
 # git clones BFL's code. The compiler is for Triton and Inductor, which build their helpers at the first

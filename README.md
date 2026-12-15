@@ -32,35 +32,6 @@ You need Docker, about 120 GB of disk and a Hugging Face account with access to 
 non-commercial use only. The build takes about 25 minutes on a fast line and needs no GPU. Details: [Build the
 image](#build-the-image) and [Run and score it](#run-and-score-it).
 
-## Proof
-
-| | Submitted image | Rebuilt from this repository |
-|---|---|---|
-| Submission | `4f342bf4ca309735` (final entry, "v15" in the notebook) | None with a score yet |
-| Image digest | `sha256:b68df452ff35fe3979e74d910beaa3a351dc7e0e1bcdaeeaa792658389b40660` | `sha256:39b0adc2b38cf8f48ecf4e11f95101b30daed961cf85a648aed9b6632e9750a9` |
-| Source | tag [`final-entry`](https://github.com/adithyab94/nullspace-phail/tree/final-entry) | fresh clone at [`e5cf72a9`](https://github.com/adithyab94/nullspace-phail/tree/e5cf72a9), empty cache |
-| Total | **0.533** (MolmoSpaces 0.495, RoboLab 0.571). Mean of 10 runs: **0.499** | Not scored on the platform yet |
-| Result files | [`4f342bf4ca309735`](nullspace/results/4f342bf4ca309735-v15-rr7) | |
-
-These four files have the same SHA-256 in both images:
-
-| File | SHA-256 |
-|---|---|
-| `router/instructions.py` | `7d1ba14a327a399907830cf6a4a62c52359519e6faeb7c44caaa5379c3535e04` |
-| `router/model.py` | `706e6a79a4fc49148064e642c91d1b0c50237d2b1ccf35997a45e388884a6e27` |
-| `router/server.py` | `c9605bcc31d27f8bca765a94a53186d3505cf82b772936b79e5e8849fdeec5e9` |
-| MolmoBot weights, `model.pt` | `674fd8fb27624fa7b8eecb69d5e4466a1bbc6409fbb8c129af122f31c0f9fb10` |
-
-Check your own build against them:
-
-```bash
-docker run --rm --entrypoint sha256sum <image> \
-    /positronic/positronic/vendors/router/{instructions,model,server}.py /opt/molmobot-droid/model.pt
-```
-
-The installed Python packages also have the same versions. The digests differ because a Docker digest covers file dates
-too. We did not hash the FLUX weights in the two images; both builds download the same pinned commit.
-
 ## Read more
 
 The story is in [WRITEUP.md](nullspace/WRITEUP.md), also
@@ -230,9 +201,26 @@ meant pushing about 10 kB, not 34 GB. Every router version from v8 on is a new s
 The models, Black Forest Labs' and AllenAI's code and the Python base image are pinned by commit or digest. The Hugging
 Face token is passed as a build secret and ends up in no layer.
 
-**Compared with the submitted image:** the [checksums](#proof) match, and so does the rest of Positronic's source that
-the server runs. The `nullspace/` folder stays out of the build, because the server does not read it. `main` has three
-later router options (v16 to v18) that the final entry does not use.
+### Check your build
+
+These four files should have the same SHA-256 in your image as in the one we submitted. They did in our own build from a
+fresh clone:
+
+| File | SHA-256 |
+|---|---|
+| `router/instructions.py` | `7d1ba14a327a399907830cf6a4a62c52359519e6faeb7c44caaa5379c3535e04` |
+| `router/model.py` | `706e6a79a4fc49148064e642c91d1b0c50237d2b1ccf35997a45e388884a6e27` |
+| `router/server.py` | `c9605bcc31d27f8bca765a94a53186d3505cf82b772936b79e5e8849fdeec5e9` |
+| MolmoBot weights, `model.pt` | `674fd8fb27624fa7b8eecb69d5e4466a1bbc6409fbb8c129af122f31c0f9fb10` |
+
+```bash
+docker run --rm --entrypoint sha256sum <image> \
+    /positronic/positronic/vendors/router/{instructions,model,server}.py /opt/molmobot-droid/model.pt
+```
+
+The installed Python packages also had the same versions. The image digest will differ, because a Docker digest covers
+file dates too. We did not hash the FLUX weights; every build downloads the same pinned commit. `main` has three later
+router options (v16 to v18) that the final entry does not use.
 
 ### Keep it private
 

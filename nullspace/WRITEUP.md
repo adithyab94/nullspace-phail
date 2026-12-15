@@ -184,7 +184,7 @@ Its image digest is `sha256:b68df452ff35fe3979e74d910beaa3a351dc7e0e1bcdaeeaa792
 
 If you do fine-tune, use this as the baseline: run it a few times, run yours a few times, and compare the means. A single 0.55 doesn't beat it. We got one of those too.
 
-The [front page of this repository](../README.md) has the reason for each part, the image digests, the file checksums, and every stage-two run.
+The [front page of this repository](../README.md) has the reason for each part, the file checksums, and every stage-two run.
 
 ## What I'm keeping
 

@@ -1,5 +1,5 @@
 > **This is Null Space's fork for the Nebius × Positronic Physical AI Competition (2026).** Our entry, results,
-> lab notebook and write-up are in [`nullspace/`](nullspace/README.md). Everything else is upstream
+> lab notebook and write-up are in [`nullspace/`](nullspace/). Everything else is upstream
 > [Positronic](https://github.com/Positronic-Robotics/positronic).
 
 # Positronic — Python-native stack for real-life ML robotics

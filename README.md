@@ -71,7 +71,7 @@ README is now [README.positronic.md](README.positronic.md).
 [Build the image](#build-the-image) · [Run and score it](#run-and-score-it) · [Results](#results) ·
 [What did not work](#what-did-not-work) · [Use parts of this](#use-parts-of-this) ·
 [What we changed in Positronic](#what-we-changed-in-positronic) · [Files](#files) ·
-[Licence](#licence)
+[Licence](#licence) · [Thanks](#thanks)
 
 ## The problem
 
@@ -349,5 +349,10 @@ Code and write-up: Apache License 2.0 ([LICENSE](LICENSE)). This is a fork of
 This repository holds no policy weights. The build downloads them, each under its own licence: FLUX 3 Action under the
 FLUX Kommunity License v1.0, non-commercial (see the [notice](positronic/vendors/flux3_action/NOTICE)), and
 MolmoBot-DROID under Apache 2.0.
+
+## Thanks
+
+Thank you to [Nebius](https://nebius.com) and [Positronic Robotics](https://positronic.ro/) for the credits, and for
+running the competition.
 
 The robot evaluations in this work ran on the Positronic Robotics platform (<https://positronic.ro/>).

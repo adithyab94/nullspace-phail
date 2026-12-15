@@ -198,4 +198,6 @@ Next time I'd build a local eval bench in week one, put the policy on a real arm
 
 *Code and write-up are under the [Apache License 2.0](../LICENSE). The model weights keep their own licences; FLUX 3 Action is for non-commercial use only.*
 
+*Thank you to [Nebius](https://nebius.com) and [Positronic Robotics](https://positronic.ro/) for the credits, and for running the competition.*
+
 *The robot evaluations in this work ran on the Positronic Robotics platform (<https://positronic.ro/>).*

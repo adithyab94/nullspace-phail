@@ -1,7 +1,0 @@
-[Unit]
-Description=PhAIL durable submission %i (args in ~/nullspace-work/state/%i/args)
-
-[Service]
-Type=oneshot
-TimeoutStartSec=infinity
-ExecStart=/bin/bash -c '. %h/nullspace-work/state/%i/args && exec %h/nullspace-work/positronic/nullspace/tools/submit_durable.sh "$DIGEST" "$KEY" "%i" "$NOT_BEFORE"'

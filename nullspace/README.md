@@ -14,12 +14,13 @@ sentence such as "put the banana on the plate". We trained neither policy.
 
 This page says what is in the image, why each part is there, and how to build and run it. The story behind it is in
 [WRITEUP.md](WRITEUP.md), also [on the web](https://adithya.de/blog/how-far-a-robot-policy-gets-without-fine-tuning/).
-Every run, prediction and mistake is in the lab notebook, [journal.md](journal.md).
+The experiments, predictions and mistakes are in the lab notebook, [journal.md](journal.md).
 
 **Contents:** [The problem](#the-problem) · [What is in the image](#what-is-in-the-image) ·
 [How one request is served](#how-one-request-is-served) · [Why each part is there](#why-each-part-is-there) ·
 [Build the image](#build-the-image) · [Run and score it](#run-and-score-it) · [Results](#results) ·
-[What did not work](#what-did-not-work) · [Use parts of this](#use-parts-of-this) · [Files](#files) ·
+[What did not work](#what-did-not-work) · [Use parts of this](#use-parts-of-this) ·
+[What we changed in Positronic](#what-we-changed-in-positronic) · [Files](#files) ·
 [Licence](#licence)
 
 ## The problem
@@ -102,8 +103,8 @@ MolmoSpaces lab instructions.
 ### Why the one-step FLUX
 
 Speed was worth more than careful sampling here. Black Forest Labs publishes a distilled package that samples in one
-step instead of four. A call on the competition GPU went from 1.19 s to 0.34 s, and RoboLab from a mean of 0.474 to
-0.541 and 0.566 in two runs. Two steps with the same package scored lower (0.489, one run).
+step instead of four. A call on the competition GPU went from 1.19 s to 0.34 s, and RoboLab from a mean of 0.474 (3 runs)
+to 0.557 (4 runs). Two steps with the same package scored lower (0.489, one run).
 
 ### Why FP8, and the text encoder on the CPU
 
@@ -135,9 +136,12 @@ FLUX's grip command sags while it carries an object. In 325 moments where a held
 from about 0.82 to 0.60. Fingers closed on an object sit between 0.65 and 0.89, so a smaller command opens them.
 So we send only 0 or 1: close at 0.5 or above, then stay closed until the command falls to 0.15 or below.
 
-Two thresholds matter. With one cut at 0.5 the gripper flickers, and the one run we gave it scored 0.309 on the
-MolmoSpaces lab tasks, against about 0.40. With two, RoboLab went from a mean of 0.533 (8 runs without the snap) to
-0.563 (v14, 4 runs) and 0.560 (v15, 10 runs).
+Two thresholds, because with one cut at 0.5 the gripper flickers: the one run we gave it scored 0.309 on the MolmoSpaces
+lab tasks, against about 0.39.
+
+**The snap does not measurably raise the score.** Early runs suggested +0.03 on RoboLab. Over 14 runs the mean is 0.561,
+against 0.557 for the same image without it (4 runs). We kept it because the traces are clean, it cost nothing we could
+measure, and it had passed the real-robot check.
 
 ### Why this image and not v14
 
@@ -219,12 +223,14 @@ Means over all stage-2 board runs of each version:
 
 | Version | Change | Runs | MolmoSpaces | RoboLab | Total |
 |---|---|---|---|---|---|
-| v7t2 | The router without the snap | 1 | 0.486 | 0.544 | 0.515 |
+| v6 | Four-step FLUX, no snap | 3 | 0.448 | 0.474 | 0.461 |
+| v7, v7t, v7t2 | One-step FLUX, no snap | 4 | 0.457 | 0.557 | 0.507 |
 | v14 | Snap, reopen at 0.3 | 4 | 0.460 | 0.563 | 0.512 |
 | **v15** | **Snap, reopen at 0.15 (final entry)** | **10** | **0.439** | **0.560** | **0.499** |
 
-The snap helps RoboLab, but it does not show in the Total. MolmoBot's 50 standard tasks, which the snap never touches,
-swing from 20 to 30 successes between runs and drown it. That is why we judged FLUX changes on FLUX's tasks alone.
+The one-step FLUX is the last change that clearly helped. The last three rows are the same within noise. MolmoBot's 50
+standard tasks alone swing from 20 to 30 successes between runs of the same image, which is why we judged FLUX changes on
+FLUX's tasks. All 39 runs are in the [notebook](journal.md#all-stage-2-runs).
 
 On the real robot, the final image did 14 of 21 episodes over 18 tasks, with most successes in about 15 s. Our stage-1
 image, tuned for speed in one simulator, had done 1 of 30 there.
@@ -232,22 +238,23 @@ image, tuned for speed in one simulator, had done 1 of 30 there.
 ## What did not work
 
 In stage 2 each idea was one change, with a prediction and a keep-or-drop rule written down before the run. "Of 160"
-counts successes on the 160 board tasks that FLUX serves. Without the snap that was 78.4 on average over 8 runs.
+counts successes on the 160 board tasks that FLUX serves. One-step FLUX without any of these changes: 79.2 (4 runs).
 
 | Idea | Result | What we took from it |
 |---|---|---|
 | Twice the denoising steps, or replanning twice as often (stage 1) | 0.322 and 0.203, from 0.431 | The clock charges for every call |
 | Replan FLUX every 16 steps instead of 28 (v8) | 59.8 and 63.4 of 160 | FLUX needs its long chunks |
-| Two FLUX sampling steps instead of one (v9t2) | 70.3 of 160 | The extra step did not pay for its time |
+| Two FLUX sampling steps instead of one (v9t2) | 70.4 of 160 | The extra step did not pay for its time |
 | Blend each new chunk into the last command (v11) | 85.3, then 75.0 of 160 | The first run was luck. Run it twice |
 | Let a gripper that closed on nothing reopen early (v17) | 78.6 and 78.8 of 160 | It probably also lets go of thin objects |
 | Reopen only at 0.05 (v18) | 77.2 of 160, 3 runs | Waiting too long costs good placements |
+| Snap the gripper (v14, v15) | 80.3 of 160, 14 runs | A real flaw in the traces need not be what limits the score |
 | Fine-tune MolmoBot's action expert | 180, 188 and 180 of 320, from 195 | A little more data from the same simulator added no skill |
 
 ## Use parts of this
 
-- **The gripper snap** may help any policy with a continuous grip command. Plot your command against the measured finger
-  position first: if it sags while an object is held, try two thresholds. It is `_snap_grip` in
+- **The gripper snap** is cheap to try on a policy with a continuous grip command. Plot your command against the measured
+  finger position first, and compare several runs with and without it. It is `_snap_grip` in
   [`model.py`](../positronic/vendors/router/model.py).
 - **The router** takes any two models that speak the same action format. Give each its own queue (`inference_lane`).
 - **The camera classifier** can be refitted with
@@ -255,22 +262,37 @@ counts successes on the 160 board tasks that FLUX serves. Without the snap that 
 - **The method:** run the same image several times before testing any idea. Our same-image spread was wider than the
   effect of most of our ideas.
 
+## What we changed in Positronic
+
+This repository is a fork, not a wrapper around Positronic, because two changes go into its own server code. Everything
+else is in new folders. The [full diff](https://github.com/adithyab94/nullspace-phail/compare/824d8b8292...main) against the
+upstream commit we started from shows all of it.
+
+| Where | Change | Why |
+|---|---|---|
+| `positronic/offboard/server.py`, `spec.py` | One queue per model instead of one for the whole server; a log line with each session's waiting and model time | One lock made MolmoBot wait behind FLUX, and cost it half its score |
+| `positronic/vendors/flux3_action/` | Text encoder on the CPU, on its own thread; timing logs; a setting for the number of sampling steps | To fit beside MolmoBot in 24 GB |
+| `positronic/vendors/router/` | New | The router and the gripper snap |
+| `positronic/vendors/molmobot/` | New | MolmoBot's wrapper and the camera classifier |
+| `docker/Dockerfile.serve-molmobot-*`, `docker/Dockerfile.patch-*` | New | Our images |
+| `docker/Dockerfile.serve-flux3-action`, `.dockerignore` | Base image pinned by digest; `nullspace/` left out of the image | The same build every time |
+
 ## Files
 
 | Path | What |
 |---|---|
 | [`nullspace/build_final.sh`](build_final.sh) | Builds the final entry |
 | [`nullspace/WRITEUP.md`](WRITEUP.md) | The write-up |
-| [`nullspace/journal.md`](journal.md) | The lab notebook: every run, prediction, verdict, cost and mistake |
+| [`nullspace/journal.md`](journal.md) | The lab notebook: experiments, predictions, all stage-2 runs, mistakes |
 | [`nullspace/results/`](results) | Status and result files of our runs |
-| [`nullspace/tools/`](tools) | Submission, timing and episode-statistics scripts |
+| [`nullspace/tools/`](tools) | Scripts to download results and reduce them to timing and episode statistics |
 | [`nullspace/finetune/`](finetune), [`nullspace/datagen/`](datagen) | The fine-tunes that did not help |
 | [`positronic/vendors/router/`](../positronic/vendors/router) | The router |
 | [`positronic/vendors/flux3_action/`](../positronic/vendors/flux3_action) | FLUX 3 Action backend |
 | [`positronic/vendors/molmobot/`](../positronic/vendors/molmobot) | MolmoBot wrapper and camera classifier |
 
-The notebook is a working log: it names private images and paths on our machines that you cannot reach. You do not need
-them to build the final entry.
+The `docker/Dockerfile.patch-*` files other than `patch-molmobot-flux` are from earlier experiments. Their default base
+images are private to us, and you do not need them to build the final entry.
 
 ## Licence
 

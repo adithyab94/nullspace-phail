@@ -1,9 +1,0 @@
-[Unit]
-Description=PhAIL: submit v7t2 once (4 Dec), watch, save and push results
-Wants=network-online.target
-After=network-online.target
-
-[Service]
-Type=oneshot
-ExecStart=%h/nullspace-work/positronic/nullspace/tools/submit_v7t2_durable.sh
-TimeoutStartSec=infinity

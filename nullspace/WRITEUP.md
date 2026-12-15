@@ -14,7 +14,7 @@ Most of what I learned had nothing to do with that number.
 - Pick the model trained in the eval's own world. It gets you surprisingly far with no training.
 - In a robot eval, thinking time is wall-clock time.
 - One run is a rumour. The same container swung from 0.47 to 0.55.
-- Our best fix came from the gripper logs, not the model.
+- Our most convincing fix came from the gripper logs. Fourteen runs later, I can't show it won a single extra episode.
 
 ## The setup
 
@@ -104,9 +104,11 @@ FLUX's grip command sags. In 325 moments where a held object was lost, the comma
 
 The fix was three lines: snap to fully closed at 0.5 or above, and only reopen at 0.3 or below (0.15 in the final version).
 
-*Chart: RoboLab before and after the snap. All six snapped runs beat the old mean.* (interactive on [the blog post](https://adithya.de/blog/how-far-a-robot-policy-gets-without-fine-tuning/))
+*Chart: RoboLab before and after the snap. The first six snapped runs all beat the old mean. It didn't last.* (interactive on [the blog post](https://adithya.de/blog/how-far-a-robot-policy-gets-without-fine-tuning/))
 
-It added +0.03 on RoboLab and gave our best board run, 0.547. It was the only gain that held up across repeats.
+In the first six runs it looked like +0.03 on RoboLab, and one of them was our best board run, 0.547. I wrote it down as the one gain that held up.
+
+Then I kept running it. After fourteen runs RoboLab averages 0.561. The same image without the snap: 0.557. The sag is real and the fix does what it says. It just didn't win more episodes.
 
 ## The ceiling
 
@@ -154,7 +156,7 @@ One script builds it from the public weights. The [README](README.md) has the st
 - **Latency is part of the policy.** A slower, smarter model is a different robot.
 - **Read the actuators, not just the score.** The grip trace explained what the success rates couldn't.
 - **Chunks have seams.** Blending is policy, not plumbing.
-- **Know your noise first.** Predict, then run it twice. My best single run was luck.
+- **Know your noise first.** Predict, then run it twice. Then run it again. My best single run was luck.
 - **Wrappers have a ceiling.** The right pretrained model gets you far. The rest takes training.
 
 Next time I'd build a local eval bench in week one, put the policy on a real arm in week two instead of week six, measure the noise before the first idea, and spend the compute on data early.

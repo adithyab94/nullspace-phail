@@ -28,9 +28,9 @@ nullspace/build_final.sh docker.io/<you>/<private-repo>:nullspace-v15
 > **What to expect:** a Total of about **0.50**, usually between 0.45 and 0.55. Our entry's 0.533 was the best of ten
 > runs of that image, so one run of yours will probably score lower.
 
-You need Docker, about 120 GB of disk and a Hugging Face account with access to the FLUX weights. The build takes about
-25 minutes on a fast line and needs no GPU. Details: [Build the image](#build-the-image) and
-[Run and score it](#run-and-score-it).
+You need Docker, about 120 GB of disk and a Hugging Face account with access to the FLUX weights, which are for
+non-commercial use only. The build takes about 25 minutes on a fast line and needs no GPU. Details: [Build the
+image](#build-the-image) and [Run and score it](#run-and-score-it).
 
 ## Proof
 
@@ -39,7 +39,7 @@ You need Docker, about 120 GB of disk and a Hugging Face account with access to 
 | Submission | `4f342bf4ca309735` (final entry, "v15" in the notebook) | `70952911f30688a7` |
 | Image digest | `sha256:b68df452ff35fe3979e74d910beaa3a351dc7e0e1bcdaeeaa792658389b40660` | `sha256:39b0adc2b38cf8f48ecf4e11f95101b30daed961cf85a648aed9b6632e9750a9` |
 | Source | tag [`final-entry`](https://github.com/adithyab94/nullspace-phail/tree/final-entry) | fresh clone at [`e5cf72a9`](https://github.com/adithyab94/nullspace-phail/tree/e5cf72a9), empty cache |
-| Total | **0.533** (MolmoSpaces 0.495, RoboLab 0.571). Mean of 10 runs: **0.499** | Run started on 15 December, no score yet |
+| Total | **0.533** (MolmoSpaces 0.495, RoboLab 0.571). Mean of 10 runs: **0.499** | No score yet. The first run started on 15 December, and four more follow it. The mean of all finished runs goes here |
 | Result files | [`4f342bf4ca309735`](nullspace/results/4f342bf4ca309735-v15-rr7) | |
 
 These four files have the same SHA-256 in both images:
@@ -335,7 +335,7 @@ upstream commit we started from shows all of it.
 | [`nullspace/media/`](nullspace/media) | Charts and clips for this page and the write-up |
 | [`nullspace/results/`](nullspace/results) | Status and result files of our runs |
 | [`nullspace/tools/`](nullspace/tools) | Scripts to download results and reduce them to timing and episode statistics |
-| [`nullspace/finetune/`](nullspace/finetune), [`nullspace/datagen/`](nullspace/datagen) | The fine-tunes that did not help |
+| [`nullspace/finetune/`](nullspace/finetune), [`nullspace/datagen/`](nullspace/datagen) | The fine-tunes that did not help. Nothing from them is in the final image |
 | [`positronic/vendors/router/`](positronic/vendors/router) | The router |
 | [`positronic/vendors/flux3_action/`](positronic/vendors/flux3_action) | FLUX 3 Action backend |
 | [`positronic/vendors/molmobot/`](positronic/vendors/molmobot) | MolmoBot wrapper and camera classifier |

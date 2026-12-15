@@ -170,7 +170,7 @@ Everything above, as one image:
 
 ## Reproduce it
 
-One script builds the image from the public weights. You need Docker, about 120 GB of disk, and Hugging Face access to the FLUX weights.
+One script builds the image from the public weights. You need Docker, about 120 GB of disk, and Hugging Face access to the FLUX weights, which are for non-commercial use only.
 
 ```bash
 git clone https://github.com/adithyab94/nullspace-phail

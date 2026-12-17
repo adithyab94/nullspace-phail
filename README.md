@@ -281,7 +281,13 @@ counts successes on the 160 board tasks that FLUX serves. One-step FLUX without 
 | Let a gripper that closed on nothing reopen early (v17) | 78.6 and 78.8 of 160 | It probably also lets go of thin objects |
 | Reopen only at 0.05 (v18) | 77.2 of 160, 3 runs | Waiting too long costs good placements |
 | Snap the gripper (v14, v15) | 80.3 of 160, 14 runs | A real flaw in the traces need not be what limits the score |
+| Fine-tune MolmoBot on open and close demos (stage 1) | 0.513 and 0.500, from a mean of 0.614 | Too little of its original data in the mix: it lost picking skill |
 | Fine-tune MolmoBot's action expert | 180, 188 and 180 of 320, from 195 | A little more data from the same simulator added no skill |
+
+**Why we didn't train more.** We had about $140 in Nebius credits and did not want to add much of our own money. New
+demonstrations plus several training rounds looked like $500 to $1,500, a guess we never checked. A small LoRA on FLUX
+would have fit in the credits, and we did not try it. These two MolmoBot runs were small and say little about fine-tuning
+in general. The [write-up](nullspace/WRITEUP.md#why-i-stopped-there) has the longer version.
 
 ## Use parts of this
 
